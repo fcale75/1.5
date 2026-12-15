@@ -3,8 +3,6 @@ __pycache__/
 *.pyc
 *.o
 *.aux
-*.log
-*.out
 *.synctex.gz
 *.fls
 *.fdb_latexmk
