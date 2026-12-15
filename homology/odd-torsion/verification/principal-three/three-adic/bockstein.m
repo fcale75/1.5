@@ -1,0 +1,11 @@
+SetColumns(0);SetNthreads(1);
+f:=Open("rows-" cat job cat ".txt","r");n,tw:=Explode([StringToInteger(x):x in Split(Gets(f)," ")]);rows:=[];
+while true do line:=Gets(f);if IsEof(line) then break;end if;
+ v:=[StringToInteger(x):x in Split(line," ")];assert #v eq n;
+ a:=v;b:=v;for j in [1..n by 2] do a[j+1]:=-v[j+1];b[j]:=v[j+1];b[j+1]:=v[j]-v[j+1];end for;
+ Append(~rows,a);Append(~rows,b);
+end while;
+R:=Matrix(Integers(),rows);A:=ChangeRing(R,GF(2));N:=Nullspace(Transpose(A));assert Dimension(N) eq 2;
+L:=R*Transpose(ChangeRing(BasisMatrix(N),Integers()));assert &and[IsEven(x):x in Eltseq(L)];
+B:=ChangeRing(Matrix(Integers(),Nrows(L),Ncols(L),[x div 2:x in Eltseq(L)]),GF(2));
+print "BOCKSTEIN",job,Rank(A),Rank(HorizontalJoin(A,B))-Rank(A);quit;

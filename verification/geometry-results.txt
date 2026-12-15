@@ -1,0 +1,13 @@
+Primitive translation residues: 136
+row level stabilizer common unit unit_edges need_cone min_cones max_cones
+0 1 288 19706 222 4320 15448 2 25
+1 2 96 3408 52 532 3356 2 26
+2 3 3 1277 15 78 1262 1 10
+3 3 72 1348 25 120 1323 1 25
+4 3 72 1348 25 120 1323 1 25
+5 4 96 614 2 1 612 1 2
+6 4 24 718 8 28 710 1 6
+7 4 24 718 8 28 710 1 6
+8 4 288 814 24 96 790 2 24
+Total configurations: 29951; requiring a cone: 25534
+Unit triangle orbits, both tetrahedra, and generator identities verified.
