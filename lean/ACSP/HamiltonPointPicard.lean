@@ -1,0 +1,71 @@
+import ACSP.HamiltonPointDual
+import ACSP.DualPointPicard
+
+/-! # Theorem A with the algebraic Poincaré classes on geometric points
+
+The geometric hypotheses about sections, theta groups and the action on
+them now refer to the explicit maps and classes of the point construction.
+-/
+namespace ACSP.Arithmetic
+open Hermitian Hermitian.QuaternionModel Module Topology NumberField IsDedekindDomain Filter
+open Matrix SplitUnitary Sp Sp.Parameter
+open scoped Quaternion Matrix
+noncomputable section
+attribute [local instance] PrimeTopology.field PrimeTopology.charZero Regular.normed
+  Regular.algebra Regular.complete Regular.conjugation FiniteIdeles.proper
+
+namespace HamiltonSplit
+
+open Inversion Kernel TensorProduct
+attribute [local instance] OddProduct.symplectic_topology Kernel.conjugation Kernel.conjugation_continuous
+
+variable {F D W₀ : Type} [Field F] [NumberField F] [DivisionRing D] [StarRing D]
+    [Algebra F D] [CharZero D] [AddCommGroup W₀] [Module D W₀] [FiniteDimensional D W₀]
+    {B : QuaternionModel F D} {H : Form D W₀} {σ : F →+* ℝ} {e : W₀} {a : F} {m : ℕ}
+    (sig : Signature H σ e a) (dim : 3 + m = finrank D W₀)
+
+
+variable {k N Z : Type} [Field k] [AddCommGroup N] [Module k N] [AddCommGroup Z] [Module k Z]
+    {E : Evaluation k N Z} {i : Fin 3 ⊕ Fin m}
+
+variable {R T K U₀ L' J : Type} [CommRing R] [Algebra k R] [Group T] [Group K] [Group U₀] [Group L']
+    [Fintype J] [DecidableEq J] [Nonempty J]
+    {C : ThetaExtension R T K}
+    {C' : ThetaExtension (R ⊗[k] R) U₀ L'}
+    {T' K' : Type} [Group T'] [Group K'] {C'' : ThetaExtension (R ⊗[k] (R ⊗[k] R)) T' K'}
+    {Y₀ : ThetaBaseChange C C' C''} [FiniteDimensional k R]
+
+variable {Y : Type} [AddCommGroup Y] [Module k Y]
+    {V : Inversion.Cover k} {v : OddPlace F}
+
+variable [CharP k 2] [IsAlgClosed k]
+
+
+open Hermitian.QuaternionModel.Hamilton Inversion.Integrality
+variable {J₁ : Type} [Fintype J₁] [DecidableEq J₁]
+    (ha : B.a = -1) (hb : B.b = -1) (b : Basis J₁ ℚ F)
+section
+open scoped Classical
+variable [Algebra (ZMod 2) k] [Algebra.IsAlgebraic (ZMod 2) k]
+    {X₀ : Type} [AddCommGroup X₀] {T₁ : TateLevels F (Fin 3 ⊕ Fin m) k Z X₀}
+    (w : HamiltonCurve.Omega k)
+    (basis : OddPlace.IntegerBasis b)
+    (q : TateQuotient ((PrimeTate.transport ha hb (HamiltonCurve.DivisionBasis.all_primes w) basis (HamiltonCurve.torsion_bound k)).power
+      (Signature.diagonal sig m)) X₀)
+
+local notation "dual" => TateQuotient.dualMaps q w
+local notation "P₁" => PoincareImage.Classes (q.adjoint w) q.Dual
+
+set_option linter.defProp false in
+set_option maxHeartbeats 650000 in
+def hamilton_point_picard [IsTotallyReal F] :=
+  let pic := PrimeTate.pointPicard (sig.diagonal m) b ha hb
+    (HamiltonCurve.DivisionBasis.all_primes w) basis (HamiltonCurve.torsion_bound k) q
+  let step := hamilton_point_dual (Y₀ := Y₀) (T₁ := T₁) (E := E) (i := i) (Y := Y) (J := J)
+    (P₀ := P₁) sig dim ha hb b w basis q
+  step pic
+
+end
+end HamiltonSplit
+end
+end ACSP.Arithmetic

@@ -23,6 +23,11 @@ To run the two main checks:
 
 Each takes a few seconds. The Magma files need Magma; the C++ programs need only a C++17 compiler.
 
+## Lean formalisation
+
+The [Lean project](lean/) proves Theorem B from explicit hypotheses. Work on Theorem A continues.
+The [guide](lean/LeanSummary.pdf) lists the external hypotheses on page 1 and shows which deductions Lean checks on page 2.
+
 ## To come
 
-Further computations for the Hurwitz group, the other lattices, and a Lean formalisation.
+Further computations for the Hurwitz group and the other lattices.
