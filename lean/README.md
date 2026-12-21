@@ -1,6 +1,6 @@
 # The abelian congruence subgroup property in Lean
 
-Start with the [guide to the proofs](LeanSummary.pdf). Page 1 lists the results taken from the literature. Page 2 shows how the two arguments fit together.
+Start with [Assumptions.tex](Assumptions.tex). This five-page note states the hypotheses for each case, gives the relevant theorem numbers and links to the Lean definitions. To compile it, run `pdflatex Assumptions.tex` twice in this directory.
 
 **Theorem B.** Lean proves [both types](ACSP/TheoremBClassified.lean) from the explicit hypotheses A–H. The comparison of these hypotheses with the cited theorems was made by hand.
 
@@ -10,7 +10,7 @@ Start with the [guide to the proofs](LeanSummary.pdf). Page 1 lists the results 
 | Quaternion algebra split at every odd finite place, outside the Hamilton case | A–E, G | [split_away](ACSP/TheoremBQuaternionicCases.lean) |
 | Exceptional group | A–F, H | [exceptional_case](ACSP/TheoremBClassified.lean) |
 
-**Theorem A.** Given the four geometric statements in [GeometricInputs](ACSP/GeometricCubic.lean), Lean constructs the character, proves its survival and obtains the Weil action. Deriving those statements from the literature remains open in this formalisation. They concern the cubic curve, quotients by finite subgroups, Picard varieties and the theta pairing. See pages 7–8 of the guide.
+**Theorem A.** Given the four geometric statements in [GeometricInputs](ACSP/GeometricCubic.lean), Lean constructs the character, proves its survival and obtains the Weil action. Section I of [Assumptions.tex](Assumptions.tex) records the hypotheses on the cubic curve and the index theorem, finite quotients, Picard varieties and the theta pairing. This revision assumes their application to the schemes and maps in the proof.
 
 ## Checking the proofs
 

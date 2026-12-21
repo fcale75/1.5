@@ -25,8 +25,8 @@ Each takes a few seconds. The Magma files need Magma; the C++ programs need only
 
 ## Lean formalisation
 
-The [Lean project](lean/) proves Theorem B from explicit hypotheses. Work on Theorem A continues.
-The [guide](lean/LeanSummary.pdf) lists the external hypotheses on page 1 and shows which deductions Lean checks on page 2.
+The [Lean project](lean/) contains the conditional proofs of Theorems A and B.
+[Assumptions.tex](lean/Assumptions.tex) states the external hypotheses, with references to the literature and links to the formal statements.
 
 ## To come
 
