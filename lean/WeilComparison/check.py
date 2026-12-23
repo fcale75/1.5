@@ -66,6 +66,9 @@ CUBIC_LOCAL = ("RankFunctions", "FlatLower", "IndexMonomial", "IndexHomogeneous"
                "AmpleTrace", "NonampleIndex", "EffectiveGenerated", "CurveAdditive",
                "EulerSections", "SectionIndex", "CurveIndex", "HigherIndex",
                "SingleRow", "RowCech", "RowTensor", "RowProduct", "EulerExternal",
+               "Copies", "FilteredDescent", "DoubleBasis", "AffineGenerator",
+               "DoubleQuotient", "DoubleLine", "DoubleAction", "DoubleFixed",
+               "DoubleProjection", "DoubleCopies", "DoubleDescent",
                "SplitIndex", "PowerInduction", "CubicLaws")
 CUBIC_TARGETS = ("ACSP.Polarization.HigherIndexOnPowers.nonample",
                  "ACSP.Polarization.NonampleIndexOnPowers.pair",
@@ -184,6 +187,29 @@ def compile_sources(directory, sources, targets=TARGETS):
             audit(result.stdout, ("ACSP.Polarization.Snapper.concentrated_external",))
         if name == "EulerExternal.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.external_polynomial",))
+        if name == "Copies.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.Copies.descend",))
+        if name == "FilteredDescent.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.filtered_descent",))
+        if name == "DoubleBasis.lean":
+            audit(result.stdout, ("ACSP.Polarization.DoubleCover.restrict",))
+        if name == "AffineGenerator.lean":
+            audit(result.stdout, ("ACSP.Polarization.DoubleCover.affine_frame",))
+        if name == "DoubleQuotient.lean":
+            audit(result.stdout, ("ACSP.Polarization.DoubleCover.quotient_frame",))
+        if name == "DoubleLine.lean":
+            audit(result.stdout, ("ACSP.Polarization.DoubleCover.line",))
+        if name == "DoubleAction.lean":
+            audit(result.stdout, ("ACSP.Polarization.DoubleCover.quotient_pull",))
+        if name == "DoubleFixed.lean":
+            audit(result.stdout, ("ACSP.Polarization.DoubleCover.trivial_quotient",))
+        if name == "DoubleProjection.lean":
+            audit(result.stdout, ("ACSP.Polarization.DoubleCover.project_apply",))
+        if name == "DoubleCopies.lean":
+            audit(result.stdout, ("ACSP.Polarization.DoubleCover.copies",))
+        if name == "DoubleDescent.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.IsogenyTower.descend",
+                                  "ACSP.Polarization.Snapper.tower_power",))
         if name == "SplitIndex.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.SplitPair.index",))
         if name == "PowerInduction.lean":

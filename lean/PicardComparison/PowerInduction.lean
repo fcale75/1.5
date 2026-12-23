@@ -25,7 +25,10 @@ def UnsplitIndexOnPowers (E : Var) : Prop :=
 
 theorem UnsplitIndexOnPowers.pair {E : Var} [GrpObj E] [IsProper E.hom]
     [AlgebraicGeometry.IsIntegral E.left] (r : UnsplitIndexOnPowers E)
-    (u : Multiplicative (Points k) ≃* (pt ⟶ E)) (rank : Module.rank ℤ (curveEnd u) ≤ 4)
+    {u : Multiplicative (Points k) ≃* (pt ⟶ E)} {C : Type} [AddCommGroup C]
+    {R : PicardSystem E.left C} (O : OriginClass u R)
+    (pol : (invariants k).principal (X := E) (R.rep O.base))
+    (rank : Module.rank ℤ (curveEnd u) ≤ 4)
     (deg : dilation E) (Y : Var) [GrpObj Y] [IsProper Y.hom]
     [AlgebraicGeometry.IsIntegral Y.left] (pow : isPower E Y) (amp : HasAmple Y) :
     PairIndex Y := by
@@ -49,7 +52,7 @@ theorem UnsplitIndexOnPowers.pair {E : Var} [GrpObj E] [IsProper E.hom]
     intro B _ Q h ah sh gh a sa na p hp nz i pos le ne
     by_cases sp : SplitPair E Y Q a h
     · obtain ⟨T,⟨D⟩⟩ := pd Q
-      apply sp.index amp (scale_self D amp geo.1 geo.2) _ p hp nz i ne
+      apply sp.index amp (scale_self D amp geo.1 geo.2) (tower_power O pol pow D) _ p hp nz i ne
       intro X _ _ _ px ax small
       exact ih _ (small.trans_eq eq) X px ax rfl
     exact r Y pow amp big Q h ah sh gh a sa na sp p hp nz i pos le ne

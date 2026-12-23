@@ -12,7 +12,8 @@ algebraic closure of ℚ₂. The only remaining input is
 ## When the pair splits
 
 [SplitPair](SplitIndex.lean) asks for a common product decomposition, possibly
-after an odd-degree finite étale self-isogeny. The two factors are smaller
+after any composite of odd-degree étale self-isogenies and self-isogenies
+of degree two. The two factors are smaller
 powers of E. Each of L and H pulls back to an external product of symmetric
 classes, with the factors of H ample and generated. The identity is allowed.
 
@@ -27,12 +28,37 @@ classes, with the factors of H ample and generated. The identity is allowed.
 * [EulerExternal](EulerExternal.lean) proves that the two Euler polynomials
   multiply by checking sufficiently large twists. The numbers of positive
   roots therefore add, including multiplicities. Pullback multiplies the
-  original polynomial by the degree, and trace descends vanishing.
+  original polynomial by the degree.
+* [DoubleDescent](DoubleDescent.lean) descends concentration one isogeny
+  at a time. For odd étale isogenies we use the normalized trace. For
+  double isogenies we use the self-extension described below.
 * [PowerInduction](PowerInduction.lean) applies this argument recursively.
   In particular no index assumption is needed for classes already written
   as simultaneous external products on the elliptic factors. It remains
   possible that L alone splits while H does not. That case is still
   covered by the input.
+
+### Why degree two works in characteristic two
+
+Let f be a degree-two self-isogeny of a power X of the cubic. The map
+from the structure sheaf into the direct image of functions is injective.
+Its [cokernel is a line bundle](DoubleLine.lean). Locally one completes
+1 to a basis of the algebra of the cover. The second basis vector then
+generates the cokernel on all smaller affine opens.
+
+Translations and inversion [lift through f](DoubleAction.lean). Thus the
+cokernel gives a point of the dual fixed by negation. The product principal
+polarization identifies the dual with X, and on the cubic negation takes
+y to y+1 away from the origin. There are no nonzero points killed by two.
+So [the cokernel is trivial](DoubleFixed.lean).
+
+[The projection formula in a frame](DoubleProjection.lean) now gives a
+[short exact sequence](DoubleCopies.lean) with middle term `f_*(f^*L)`
+(direct image of the pullback) and both ends L. In the least degree of
+nonzero cohomology of L the first map is injective. In the greatest the
+last map is surjective. Both degrees must therefore survive upstairs,
+by [finite pushforward](FilteredDescent.lean). This also works for
+[longer filtrations](Copies.lean). No division by two is involved.
 
 ## Other proved cases
 

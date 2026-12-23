@@ -77,24 +77,16 @@ The [external product formula](PicardComparison/RowProduct.lean) now covers
 arbitrary cohomological degrees, including mixed signs. It uses OpenAI's
 [identification of the entire row](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/AbelianModuli/HilbertConstruction/Field/ExternalAllCechTensor.lean)
 and a [dimension-shifting argument](PicardComparison/SingleRow.lean).
-A common splitting of the two classes after an odd étale self-isogeny
-suffices to reduce the index assertion to smaller powers. Diagonalizing
-L alone would require a comparison for different ample directions.
+A common splitting after a composite of odd étale self-isogenies and
+degree-two self-isogenies suffices to reduce the assertion to smaller powers.
 
-There is a specific difficulty at 2. If the isogeny is inseparable,
-dividing the trace by its degree is unavailable. A useful separate lemma
-would handle a finite flat map f for which the direct image $f_*\mathcal O$ has a
-filtration with all factors 𝒪. In that situation the projection formula
-gives a filtration of $f_*(f^*L)$ with factors L. The least and greatest degrees
-of nonzero cohomology of L survive in this filtered bundle. For the least
-degree use the first copy of L as a subbundle, and for the greatest use
-the last copy as a quotient. The long exact sequences then give the
-assertion by induction. This would descend concentration in one degree.
-
-This is a plan. We still need the actual filtration for the relevant
-2-power factors, diagonalization, and a comparison of the root count for different ample directions.
-In particular, diagonalizing one form does not diagonalize a second
-arbitrary form.
+[Degree two](PicardComparison/README.md#why-degree-two-works-in-characteristic-two)
+now works without trace. The quotient of the direct image of functions
+by the structure sheaf is a translation-invariant symmetric line bundle.
+It is trivial because the dual has no nonzero point killed by two.
+The resulting self-extension detects both extremes of the cohomology.
+The next steps are to split L by isogenies and to compare the positive
+root counts for different ample directions. Splitting L need not split H.
 
 ## Theorem B
 

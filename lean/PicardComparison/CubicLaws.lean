@@ -106,7 +106,7 @@ theorem ample_cubic_of_curve (E : Over (Spec (CommRingCat.of k))) [g : GrpObj E]
   obtain ⟨F⟩ := PicardDual.hasDual_proved R T
   have deg := Snapper.cubic_degrees u F dim O.base pol.1
     (by rw [Snapper.origin_value O F dim pol.1 charts]; exact one_ne_zero) sq
-  have pairs : PairIndexOnPowers E := r.pair u rank deg
+  have pairs : PairIndexOnPowers E := r.pair O pol rank deg
   have laws := (pairs.products rr).toInputs u
   have idx : projectiveIndexLaws (E := E) (u := u) (R := R) O :=
     ample_cubic_index_on_powers (E := E) (u := u) (R := R) O T laws univ dim pol charts
