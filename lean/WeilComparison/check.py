@@ -63,11 +63,14 @@ CUBIC_LOCAL = ("RankFunctions", "FlatLower", "IndexMonomial", "IndexHomogeneous"
                "PowerFan", "SplitCoordinate", "OriginExternal", "OriginInduction",
                "CubicMultiplication", "CubicDilation", "OriginEulerValue",
                "TranslateIndex", "CubicRR", "AmpleIncreasing", "AmpleRoots",
-               "AmpleTrace", "NonampleIndex", "CubicLaws")
-CUBIC_TARGETS = ("ACSP.Polarization.NonampleIndexOnPowers.pair",
+               "AmpleTrace", "NonampleIndex", "EffectiveGenerated", "CurveAdditive",
+               "EulerSections", "SectionIndex", "CurveIndex", "HigherIndex", "CubicLaws")
+CUBIC_TARGETS = ("ACSP.Polarization.HigherIndexOnPowers.nonample",
+                 "ACSP.Polarization.NonampleIndexOnPowers.pair",
                  "ACSP.Polarization.PairIndexOnPowers.products",
                  "ACSP.Inversion.ProjectivePair.Cech.ample_cubic_of_curve")
-CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_from_nonample_index",
+CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_from_higher_index",
+                   "ACSP.Arithmetic.TheoremA.all_levels_from_nonample_index",
                    "ACSP.Arithmetic.TheoremA.all_levels_from_index",
                    "ACSP.Arithmetic.TheoremA.all_levels_from_symmetric_index")
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
@@ -156,6 +159,18 @@ def compile_sources(directory, sources, targets=TARGETS):
             audit(result.stdout, ("ACSP.Polarization.Snapper.ample_trace",))
         if name == "NonampleIndex.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.NonampleIndex.pair",))
+        if name == "EffectiveGenerated.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.effective_generated",))
+        if name == "CurveAdditive.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.curve_additive",))
+        if name == "EulerSections.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.generated_positive",))
+        if name == "SectionIndex.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.index_zero",))
+        if name == "CurveIndex.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.curve_index",))
+        if name == "HigherIndex.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.of_higher_index",))
         if name == "TranslateIndex.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.translated_index",))
         if name == "CubicRR.lean":

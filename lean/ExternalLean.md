@@ -5,7 +5,10 @@ The most promising source is [OpenAI’s Lean library](https://github.com/openai
 construction, the Weierstrass curve, and the universal Poincaré bundle.
 [DualExistence.lean](PicardComparison/DualExistence.lean) proves the rest of I.3.
 The [strongest version of Theorem A](PicardComparison/CubicTheoremA.lean)
-uses only the index theorem for nonample symmetric line bundles on powers of the projective cubic y² + y = x³.
+uses only the positive-degree vanishing assertion of the index theorem for
+nonample symmetric line bundles on Eⁿ, n ≥ 2, with E the projective cubic
+y² + y = x³. [Degree zero](PicardComparison/SectionIndex.lean) and
+[all degrees on the curve](PicardComparison/CurveIndex.lean) are proved.
 It requires no input on quotients. [Riemann–Roch](PicardComparison/CubicRRModel.lean) is independent of the index theorem. Its proof uses
 [Serre vanishing](PicardComparison/AmpleVanishing.lean),
 [the value at the origin](PicardComparison/OriginEulerValue.lean) and
@@ -68,9 +71,9 @@ The letters below refer to the [hypotheses](Assumptions.tex).
 
 ### What I would prove next for A
 
-I would start with the diagonal case on Eⁿ. Prove the cohomology formula
-for external products of line bundles of nonzero degrees on E, including
-negative degrees. In this case the predicted index for a diagonal ample
+I would start with the diagonal case on Eⁿ. The result for
+one factor, including negative degrees, is now proved. The next step is
+to pass to external products of these line bundles. In this case the predicted index for a diagonal ample
 direction counts the negative degrees. The current [external product
 proof](PicardComparison/ProductEuler.lean) only handles Euler characteristics
 when the factors have vanishing higher cohomology. The mixed signs need
