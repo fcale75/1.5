@@ -1,12 +1,12 @@
 # The abelian congruence subgroup property in Lean
 
-[Guide to the proofs](LeanSummary.pdf) · [LaTeX source](LeanSummary.tex) · [Detailed notes](Notes.md)
+[Guide to the proofs](LeanSummary.pdf) · [LaTeX source](LeanSummary.tex) · [Current assumptions](assumptions.txt) · [External Lean sources](ExternalLean.md)
 
 Page 1 maps the proofs of A, B and C. Click a bracket for the external results and references on page 2, or a numbered step for the Lean sources on page 3.
 
 | Result | Lean statement | Inputs and scope |
 |---|---|---|
-| Theorem A | [All integral levels](Weierstrass/TheoremA.lean) | The separate Weierstrass check constructs the curve. The geometric inputs are [Riemann–Roch for ample bundles, the index theorem and the dual variety](ACSP/AmpleInputs.lean), and [Picard representability](ACSP/PoincareRepresentability.lean). |
+| Theorem A | [All integral levels](PicardComparison/PowerTheoremA.lean) | Only [two laws](PicardComparison/SymmetricLaws.lean) on powers of the single cubic. The combined check proves Picard representability, existence of the dual, descent to the quotients, and the classical Weil lift. |
 | Theorem B | [faithful_matching](ACSP/TheoremBMatching.lean) | [Odd ramification and exceptional groups](ACSP/TheoremBEpsilon.lean) use the comparison of local constants. [When all odd places split](ACSP/TheoremBQuaternionicCases.lean), Lean derives the conductor formula from [matching of exponents](ACSP/InfiniteSplitTransfers.lean) using the [newvector theorem proved here](ACSP/WhittakerConductor.lean). |
 | Hurwitz group | [Presentations](ACSP/HurwitzPresentationTheorem.lean) and [simple connectivity](ACSP/HurwitzSimplyConnected.lean) | Lean assumes the open horoball cover and intersection bounds. The [covering calculation](../verification/verify-cover.cpp) is separate. |
 | Cohomology towers | [Powers of 3 and 5](ACSP/HurwitzExactBinary.lean) and [Section 4](ACSP/RightOddTowerMatching.lean) | Exact dimensions also use centrality, the surface results and transfer at odd places. |
@@ -28,5 +28,7 @@ lake env lean Audit.lean
 [ACSP.lean](ACSP.lean) imports 6,595 modules. The recorded [audit](Audit.lean) for revision 926 covers 20,664 distinct declarations. The only axioms reported were `propext`, `Classical.choice` and `Quot.sound`. External results appear as hypotheses in the statements. Comparing those hypotheses with the literature requires a separate mathematical check.
 
 The ordinary build takes the Weierstrass model as an argument to [Theorem A](ACSP/TheoremAAmple.lean). The [separate check](Weierstrass/README.md#rechecking) supplies that model using a pinned checkout of the FLT project. The three final statements in that check report the same three axioms.
+
+The [combined check for Theorem A](PicardComparison/README.md#recheck) uses the same pinned FLT sources and a pinned revision of OpenAI’s Lean library. With the path to the FLT checkout, run `lake env python3 WeilComparison/check.py --dual --theorem-a /path/to/fermats-last-theorem`. The [current list](assumptions.txt) records changes since the longer note.
 
 To compile the guide, run `pdflatex LeanSummary.tex` twice in this directory. The assumptions note also uses BibTeX. Run `pdflatex Assumptions.tex`, `bibtex Assumptions`, then `pdflatex Assumptions.tex` twice.
