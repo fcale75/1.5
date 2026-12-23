@@ -1,20 +1,22 @@
 # The abelian congruence subgroup property in Lean
 
-Start with [Assumptions.pdf](Assumptions.pdf) ([LaTeX source](Assumptions.tex)). This nine-page note states the hypotheses for each case, gives the relevant theorem numbers and links to the Lean definitions. To compile it with the [bibliography](Assumptions.bib), run `pdflatex Assumptions.tex`, then `bibtex Assumptions`, then `pdflatex Assumptions.tex` twice in this directory.
+[Guide to the proofs](LeanSummary.pdf) · [LaTeX source](LeanSummary.tex) · [Detailed notes](Notes.md)
 
-**Theorem B.** Lean proves [both types](ACSP/TheoremBClassified.lean) from the explicit hypotheses A–H. The comparison of these hypotheses with the cited theorems was made by hand.
+The diagrams in the guide distinguish the inputs from the deductions checked in Lean. Pages 1–2 give the hypotheses and the proof outline for A and B. Page 9 covers the Hurwitz results, the towers and Theorem C.
 
-| Case | Inputs | Proof |
+| Result | Lean statement | Inputs and scope |
 |---|---|---|
-| Quaternion algebra ramified at an odd finite place | A–F | [odd_place](ACSP/TheoremBOddPlace.lean) |
-| Quaternion algebra split at every odd finite place, outside the Hamilton case | A–E, G | [split_away](ACSP/TheoremBQuaternionicCases.lean) |
-| Exceptional group | A–F, H | [exceptional_case](ACSP/TheoremBClassified.lean) |
+| Theorem A | [All integral levels](Weierstrass/TheoremA.lean) | The separate Weierstrass check constructs the curve. The geometric inputs are [Riemann–Roch for ample bundles, the index theorem and the dual variety](ACSP/AmpleInputs.lean), and [Picard representability](ACSP/PoincareRepresentability.lean). |
+| Theorem B | [faithful_matching](ACSP/TheoremBMatching.lean) | [Odd ramification and exceptional groups](ACSP/TheoremBEpsilon.lean) use the comparison of local constants. [When all odd places split](ACSP/TheoremBQuaternionicCases.lean), Lean derives the conductor formula from [matching of exponents](ACSP/InfiniteSplitTransfers.lean) using the [newvector theorem proved here](ACSP/WhittakerConductor.lean). |
+| Hurwitz group | [Presentations](ACSP/HurwitzPresentationTheorem.lean) and [simple connectivity](ACSP/HurwitzSimplyConnected.lean) | Lean assumes the open horoball cover and intersection bounds. The [covering calculation](../verification/verify-cover.cpp) is separate. |
+| Cohomology towers | [Powers of 3 and 5](ACSP/HurwitzExactBinary.lean) and [Section 4](ACSP/RightOddTowerMatching.lean) | Exact dimensions also use centrality, the surface results and transfer at odd places. |
+| Theorem C | [ACSP and failure of CSP](ACSP/TheoremCFaithful.lean) and [the dihedral quotient](ACSP/TheoremC.lean) | The rational case uses the earlier odd-place assumptions, omitted-place vanishing and geometry in odd characteristic. Base change uses the metaplectic results over the larger field. |
 
-**Theorem A.** Given the four geometric statements in [GeometricInputs](ACSP/GeometricCubic.lean), Lean constructs the character, proves its survival and obtains the Weil action. Section 7 of [Assumptions.pdf](Assumptions.pdf) records the hypotheses on the cubic curve and the index theorem, finite quotients, Picard varieties and the theta pairing. This revision assumes their application to the schemes and maps in the proof.
+The [earlier assumptions note](Assumptions.pdf) ([source](Assumptions.tex), [bibliography](Assumptions.bib)) describes [revision 40a5390](https://github.com/fcale75/1.5/tree/40a539019b6f3c3dece220a8981d23f5ea9aaeb8/lean). Several results it takes as hypotheses are now proved in Lean. For the current inputs see the guide and the declarations above.
 
 ## Checking the proofs
 
-With Elan installed, run these commands from the repository root. The project pins Lean and Mathlib to v4.34.1.
+With Elan installed, run these commands from the repository root. Lean and Mathlib are pinned to v4.34.1.
 
 ```sh
 cd lean
@@ -23,6 +25,8 @@ lake --wfail build
 lake env lean Audit.lean
 ```
 
-[ACSP.lean](ACSP.lean) imports all 4,820 modules. [Audit.lean](Audit.lean) prints the axioms used by 13,911 declarations. The only axioms reported are `propext`, `Classical.choice` and `Quot.sound`. The external results appear as hypotheses of the theorems, so the audit does not establish them.
+[ACSP.lean](ACSP.lean) imports 6,595 modules. The recorded [audit](Audit.lean) for revision 926 covers 20,664 distinct declarations. The only axioms reported were `propext`, `Classical.choice` and `Quot.sound`. External results appear as hypotheses in the statements. Comparing those hypotheses with the literature requires a separate mathematical check.
 
-[Detailed notes](Notes.md) trace individual deductions and give references. The Hurwitz computations in the parent directory are independent of these proofs.
+The ordinary build takes the Weierstrass model as an argument to [Theorem A](ACSP/TheoremAAmple.lean). The [separate check](Weierstrass/README.md#rechecking) supplies that model using a pinned checkout of the FLT project. The three final statements in that check report the same three axioms.
+
+To compile the guide, run `pdflatex LeanSummary.tex` twice in this directory. The earlier assumptions note also uses BibTeX. Run `pdflatex Assumptions.tex`, `bibtex Assumptions`, then `pdflatex Assumptions.tex` twice.
