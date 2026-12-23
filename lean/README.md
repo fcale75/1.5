@@ -1,6 +1,6 @@
 # The abelian congruence subgroup property in Lean
 
-Start with [Assumptions.pdf](Assumptions.pdf) ([LaTeX source](Assumptions.tex)). This five-page note states the hypotheses for each case, gives the relevant theorem numbers and links to the Lean definitions. To compile it, run `pdflatex Assumptions.tex` twice in this directory.
+Start with [Assumptions.pdf](Assumptions.pdf) ([LaTeX source](Assumptions.tex)). This nine-page note states the hypotheses for each case, gives the relevant theorem numbers and links to the Lean definitions. To compile it with the [bibliography](Assumptions.bib), run `pdflatex Assumptions.tex`, then `bibtex Assumptions`, then `pdflatex Assumptions.tex` twice in this directory.
 
 **Theorem B.** Lean proves [both types](ACSP/TheoremBClassified.lean) from the explicit hypotheses A–H. The comparison of these hypotheses with the cited theorems was made by hand.
 
@@ -10,7 +10,7 @@ Start with [Assumptions.pdf](Assumptions.pdf) ([LaTeX source](Assumptions.tex)).
 | Quaternion algebra split at every odd finite place, outside the Hamilton case | A–E, G | [split_away](ACSP/TheoremBQuaternionicCases.lean) |
 | Exceptional group | A–F, H | [exceptional_case](ACSP/TheoremBClassified.lean) |
 
-**Theorem A.** Given the four geometric statements in [GeometricInputs](ACSP/GeometricCubic.lean), Lean constructs the character, proves its survival and obtains the Weil action. Section I of [Assumptions.pdf](Assumptions.pdf) records the hypotheses on the cubic curve and the index theorem, finite quotients, Picard varieties and the theta pairing. This revision assumes their application to the schemes and maps in the proof.
+**Theorem A.** Given the four geometric statements in [GeometricInputs](ACSP/GeometricCubic.lean), Lean constructs the character, proves its survival and obtains the Weil action. Section 7 of [Assumptions.pdf](Assumptions.pdf) records the hypotheses on the cubic curve and the index theorem, finite quotients, Picard varieties and the theta pairing. This revision assumes their application to the schemes and maps in the proof.
 
 ## Checking the proofs
 

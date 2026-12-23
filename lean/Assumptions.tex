@@ -1,407 +1,370 @@
-% Standalone source. Run pdflatex twice. No bibliography file is needed.
-\documentclass[11pt,letterpaper]{article}
-\usepackage[margin=.95in,top=.89in,bottom=.87in,headheight=14pt]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern,amsmath,amssymb,microtype,xcolor,fancyhdr}
-\definecolor{link}{RGB}{17,63,99}
-\usepackage[colorlinks,urlcolor=link,linkcolor=link,
- pdftitle={External hypotheses for Theorems A and B}]{hyperref}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{5.2pt}
-\setlength{\emergencystretch}{1.5em}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\small\textsc{The abelian congruence subgroup property}}
-\fancyhead[R]{\small External hypotheses\enspace\textbar\enspace\thepage}
-\newcommand{\parttitle}[1]{{\Large\bfseries #1\par}\smallskip}
-\newcommand{\itemtitle}[1]{\par\smallskip\textbf{#1.}\enspace}
-\newcommand{\refnote}[1]{\par{\small #1\par}}
-\newcommand{\lean}[2]{\href{https://github.com/fcale75/1.5/blob/40a539019b6f3c3dece220a8981d23f5ea9aaeb8/lean/ACSP/#1.lean}{\texttt{#2}}}
-\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}\newcommand{\C}{\mathbf C}
-\newcommand{\A}{\mathbf A}\newcommand{\Gm}{\mathbf G_m}
-\newcommand{\F}{\mathbf F}\newcommand{\GL}{\mathrm{GL}}\newcommand{\Gal}{\mathrm{Gal}}
-\newcommand{\WD}{\mathrm{WD}}\newcommand{\rec}{\mathrm{rec}}
-\newcommand{\Pic}{\mathrm{Pic}}\newcommand{\End}{\mathrm{End}}
-\newcommand{\OO}{\mathcal O}\newcommand{\pp}{\mathfrak p}
-\newcommand{\alg}{\overline{\Q}_2}
-\begin{document}
-\parttitle{External hypotheses for Theorems A and B}
-This note describes the hypotheses of \lean{TheoremBClassified}{TheoremB.both\_types}
-and \lean{TheoremA}{TheoremA.theoremA} in revision \texttt{40a5390}. Each linked name points to the file containing its formal definition. The comparison with the literature is external to Lean. A--H concern Theorem B.
-Theorem A uses I on page 5.
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem,microtype,xcolor,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
 
+% Hypotheses are lettered as in the Lean sources: \begin{hyp}{A} ... \end{hyp}.
+\theoremstyle{definition}
+\newtheorem{hypinner}{Hypothesis}
+\newcommand{\hypletter}{}
+\renewcommand{\thehypinner}{\textbf{\hypletter}}
+\newenvironment{hyp}[1]{\renewcommand{\hypletter}{#1}\begin{hypinner}}{\end{hypinner}}
+\newtheorem{convention}[equation]{Convention}
+
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\F}{\mathbf F}
+\newcommand{\A}{\mathbf A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\p}{\mathfrak{p}}
+\newcommand{\fr}{\mathfrak{r}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\m}{\mathfrak{m}}
+\newcommand{\Qtwobar}{\overline{\Q}_2}
+\newcommand{\et}{\mathrm{\acute et}}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\rec}{rec}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\End}{End}
+\DeclareMathOperator{\Pic}{Pic}
+\DeclareMathOperator{\WD}{WD}
+\DeclareMathOperator{\Art}{Art}
+\DeclareMathOperator{\ev}{ev}
+\DeclareMathOperator{\Sw}{Sw}
+\DeclareMathOperator{\Nrd}{Nrd}
+\DeclareMathOperator{\JL}{JL}
+\DeclareMathOperator{\St}{St}
+\DeclareMathOperator{\Fil}{Fil}
+\DeclareMathOperator{\codim}{codim}
+
+% links to the Lean sources at the revision described here
+\newcommand{\leanrev}{40a539019b6f3c3dece220a8981d23f5ea9aaeb8}
+\newcommand{\lean}[2]{\href{https://github.com/fcale75/1.5/blob/\leanrev/lean/ACSP/#1.lean}{\texttt{#2}}}
+
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\numberwithin{equation}{section}
+% a reference to an item of a numbered list prints with its parentheses, as in Hypothesis C(1)
+\setlist[enumerate,1]{label=(\arabic*),ref=(\arabic*)}
+
+\title{External hypotheses for the formalization of Theorems A and B}
+%\author{Frank Calegari}
+
+\begin{document}
+\begin{abstract}
+The Lean formalization of Theorems~A and~B of ``The abelian congruence subgroup property, Part I'' takes a number of results from the literature as hypotheses.
+This note states those hypotheses precisely, says where each one is used, and gives the published result that each is intended to match.
+\end{abstract}
+\maketitle
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+\setlength{\parskip}{\medskipamount}
+
+\section{Introduction}
+
+This note describes the hypotheses of the two Lean theorems \lean{TheoremBClassified}{TheoremB.both\_types} and \lean{TheoremA}{TheoremA.theoremA} in revision \texttt{40a5390} of the repository.
+Lean checks the deduction of Theorems~A and~B from these hypotheses.
+It does not check that a hypothesis agrees with the theorem in the literature that it is modelled on; that comparison is a separate mathematical task, and the purpose of this note is to make it possible.
+
+There are nine hypotheses, lettered \textbf{A} to \textbf{I} as in the Lean sources.
+Hypotheses \ref{hyp:A} to \ref{hyp:H} concern Theorem~B, whose conclusion is that there is an isomorphism of topological groups \(C/\overline{[C,C]}\simeq\Z/2\Z\), where \(C\) is the congruence kernel.
+Theorem~B is proved in Lean as three separate theorems, according to the type of the group, and each uses only some of the hypotheses:
 \begin{center}
-\begin{tabular}{@{}ll@{}}
-\textbf{Separate theorem for B} & \textbf{Hypotheses used}\\[2pt]
-\lean{TheoremBOddPlace}{odd\_place}\quad (some odd place ramifies) & A--F\\
-\lean{TheoremBQuaternionicCases}{split\_away}\quad (all odd places split) & A--E, G\\
-\lean{TheoremBClassified}{exceptional\_case}\quad (type \(F_4\)) & A--F, H
+\begin{tabular}{@{}lll@{}}
+\toprule
+Lean theorem & Case & Hypotheses\\
+\midrule
+\lean{TheoremBOddPlace}{odd\_place} & some odd place of \(F\) ramifies in \(D\) & \ref{hyp:A}--\ref{hyp:F}\\
+\lean{TheoremBQuaternionicCases}{split\_away} & every odd place of \(F\) splits in \(D\) & \ref{hyp:A}--\ref{hyp:E}, \ref{hyp:G}\\
+\lean{TheoremBClassified}{exceptional\_case} & type \(F_4\) & \ref{hyp:A}--\ref{hyp:F}, \ref{hyp:H}\\
+\bottomrule
 \end{tabular}
 \end{center}
-The combined theorem takes A--H. Its conclusion is
-\(C/\overline{[C,C]}\simeq\Z/2\Z\) topologically for the congruence kernel \(C\).
+The combined theorem \lean{TheoremBClassified}{TheoremB.both\_types} takes all of \ref{hyp:A} to \ref{hyp:H}.
+Theorem~A uses none of these; it uses only the four geometric hypotheses \ref{hyp:I1} to \ref{hyp:I4} of \S~\ref{sec:geometric}.
 
-\itemtitle{The groups}
-Let \(F\) be totally real and fix \(\sigma:F\hookrightarrow\mathbf R\).
-In type \(C_m\), \(m\ge3\), take the isometry group of a right hermitian
-form of signature \((m-1,1)\) at \(\sigma\), positive definite elsewhere,
-over a totally definite quaternion algebra \(D/F\) with canonical involution.
-Theorem B excludes \(D\simeq(-1,-1)_F\). The other case is type \(F_4\),
-of real rank one at \(\sigma\) and compact elsewhere.
-The integral group is affine of finite type over \(\Z\).
-The \lean{GenericFibreAction}{matrixModel} hypothesis identifies its rational
-points with \(G(F)\) in closed matrix coordinates on the generic fibre
-(the defining action and its inverse, in a rational basis). No choice of
-a smooth integral model is required.
+The hypotheses are grouped by subject rather than by letter.
+\S~\ref{sec:groups} fixes the groups.
+\S~\ref{sec:kernel} contains the hypotheses about the congruence kernel and the exceptional group (\ref{hyp:A}, \ref{hyp:B}, \ref{hyp:H}), \S~\ref{sec:picard} those about the cohomology of Picard modular surfaces (\ref{hyp:C}, \ref{hyp:D}), \S~\ref{sec:hilbert} those about Hilbert modular forms and their Galois representations (\ref{hyp:E}, \ref{hyp:F}), and \S~\ref{sec:parity} the further local hypotheses needed when every odd place splits (\ref{hyp:G}).
+After each hypothesis we name the Lean definition which states it (each name is a link to the file containing the definition) and the result in the literature it is intended to match, together with any remarks needed to compare the two.
 
-\itemtitle{A. Centrality with one finite place}
-Put \(S=S_\infty\cup\{v\}\).
-Write \(L_v(n)\) for rational elements congruent to 1 modulo \(n\)
-in the matrix and inverse matrix entries away from \(S\).
-In the arithmetic completion of \(G(F)\) defined by finite-index subgroups
-of \(L_v(1)\), assume
-\[
-             \bigcap_{n\ge1}\overline{L_v(n)}
-                \ \subseteq\ Z\bigl(\widehat{G(F)}^{\,S}\bigr).
-\]
-For \lean{TheoremBArithmetic}{arithmeticC} this is required for every \(C_m\), \(m\ge2\), with a split one-dimensional torus at \(\sigma\) and at \(v\).
-For \lean{AlbertGroupInputs}{arithmeticAlbert} the split torus at \(v\) has dimension at least two.
-\refnote{\href{https://uva.theopenscholar.com/files/andrei-rapinchuk/files/bass_conf_01.pdf\#page=8}{Rapinchuk,
-\emph{The congruence subgroup problem} (1999), p.~182, Thms.~3--4}.
-The sum of ranks suffices in type \(C\), with a finite place in \(S\)
-for \(C_3\). For anisotropic \(F_4\) one place must have rank at least two.
-For isotropic groups see \href{https://sites.lsa.umich.edu/gprasad/wp-content/uploads/sites/1346/2024/08/milnor090608.pdf\#page=11}{Prasad--Rapinchuk, \S5.1}.}
+Throughout, \(F\) is a totally real field, \(\A_F\) is its ring of adeles, and \(\A_{F,f}\) is the ring of finite adeles.
+An \emph{odd place} of \(F\) is a finite place not dividing \(2\).
 
-\itemtitle{B. The metaplectic kernel}
-For both types, including \(C_2\), assume
-\[
- \ker\bigl[H^2_{\rm Bor}(G(\A_F),\mathbf R/\Z)
-          \longrightarrow H^2(G(F),\mathbf R/\Z)\bigr]\simeq
-       \operatorname{Hom}(\mu(F),\mathbf R/\Z).
-\]
-Use Borel cochains with circle coefficients and restrict along the diagonal. In particular the group
-on the right has order two. See \lean{TheoremBArithmetic}{allPlacesC} and
-\lean{AlbertGroupInputs}{jordanRestriction}.
-\refnote{\href{https://numdam.org/articles/10.1007/BF02698836/}{Prasad--Rapinchuk, \emph{Computation of the metaplectic kernel} (1996)},
-as stated in \href{https://sites.lsa.umich.edu/gprasad/wp-content/uploads/sites/1346/2024/08/milnor090608.pdf\#page=10}{their 2010 survey, Thm.~3, p.~10},
-with the set of omitted places empty. The qualification for outer type \(A\) is irrelevant.}
+\section{The groups}\label{sec:groups}
 
-\itemtitle{H. The exceptional model}
-For every \(a\in F^\times\) negative just at \(\sigma\), assume the
-\lean{AlbertGroupInputs}{classifiedAlbert} identification with the automorphism
-group of the hermitian Albert algebra for \((1,1,a)\) over the octonions
-definite at every real place. This uses the classification by real forms,
-followed by the faithful action on the Jordan algebra.
-\refnote{\href{https://arxiv.org/pdf/2205.09896\#page=20}{Garibaldi--Petersson--Racine, \emph{Albert algebras over \(\Z\) and other rings},
-Thm.~9.3, Exx.~11.1--11.2}. For the real ranks see
-\href{https://perso.uclouvain.be/francois.thilmany/research/arithgrpLehmer/arithgrpLehmer.pdf\#page=15}{\emph{Arithmetic groups and the Lehmer conjecture}, \S\S5.9--5.10}.}
+Fix a real place \(\sigma:F\hookrightarrow\R\).
+Theorem~B concerns two families of groups \(G\) over \(F\).
 
-\newpage
-\parttitle{The Picard surface in Theorem B}
-The common hypothesis \lean{TheoremBSpectral}{spectralInputs} concerns
-ordinary degree-one cohomology of an auxiliary surface. It is used in all
-three cases of Theorem B. The prime \(p\) on this page is an auxiliary
-split prime. It is independent of the division place on page 3.
+The first family is of type \(C_m\) with \(m\ge3\).
+Let \(D/F\) be a totally definite quaternion algebra with its canonical involution.
+Then \(G\) is the isometry group of a right hermitian form over \(D\) in \(m\) variables which has signature \((m-1,1)\) at \(\sigma\) and is positive definite at every other real place.
+Theorem~B excludes the algebras \(D\simeq(-1,-1)_F\).
 
-\itemtitle{C. The tower and its cohomology}
-Let \(E=F(\sqrt b)\) with \(b\) totally negative. On \(E^3\) use
-\(\operatorname{diag}(c,1,1)\) with \(c\) negative just at \(\sigma\).
-Let \(G'\) denote the unitary similitude group with common rational
-multiplier. For the polarized PEL datum of this type and its conjugacy
-class \(X\) of Hodge structures, assume separated finite-type complex
-models with
-\[
- Y_K(\C)\simeq G'(\Q)\backslash
-       \bigl(X\times G'(\A_f)/K\bigr)
-\]
-in the analytic topology, compatibly with projections and right
-translations, which are algebraic. For every prime \(\ell\) and every
-separated finite-type complex scheme \(Y\), assume finiteness and
-functorial comparison
-\(H^1_{\rm \acute et}(Y,\F_\ell)\simeq H^1_{\rm sing}(Y(\C),\F_\ell)\).
-\refnote{\lean{PicardHamannLee}{ordinaryModels} and \lean{ComplexSchemeTower}{PrimeArtin}.
-See \href{https://www.jmilne.org/math/xnotes/svi.pdf\#page=65}{Milne,
-\emph{Introduction to Shimura Varieties}, Def.~5.14, Rem.~5.29(a,b)}
-and \href{https://grothendiecksga.com/read/sga4/en/XVI-4.html}{SGA 4, Exp.~XVI, Cor.~1.6 and Thm.~4.1(ii)}.
-The latter comparison applies to the open surface.}
+The second family is of type \(F_4\): the group \(G\) has real rank one at \(\sigma\) and is compact at every other real place.
 
-\itemtitle{C continued. The spectral character}
-Fix \(k=\overline{\F}_\ell\), \(p>3\), \(p\ne\ell\).
-At a prime \(p\) split completely in \(E\) write
-\(L=\Q_p^\times\times\prod_{v\mid p}\GL_3(\Q_p)\) and let \(T\) be
-its diagonal torus. Assume natural central actions of commutative rings on smooth
-\(k\)-representations of \(L\) and \(T\), evaluation at toral Weil
-parameters invariant under dual conjugacy, and restriction from the
-group centre to the torus centre compatible with parabolic induction.
+In both cases the integral structure is given by an affine group scheme of finite type over \(\Z\).
+The hypothesis \lean{GenericFibreAction}{matrixModel} identifies the rational points of this scheme with \(G(F)\) in closed matrix coordinates on the generic fibre, that is, by the matrices of the defining action and of its inverse in a rational basis.
+No choice of a smooth integral model is required.
 
-More precisely, write \(\operatorname{Art}(w)=p^{d(w)}/\chi_p(w)\),
-where \(d\) is arithmetic Frobenius degree and \(\chi_p\) is cyclotomic.
-For a smooth torus character \(\eta\), evaluate each coordinate at
-\(\operatorname{Art}(w)^{-1}\) to obtain \(\phi_\eta(w)\).
-For unnormalized upper-triangular induction, restriction multiplies the
-parameter in each three-dimensional factor by
-\(\operatorname{diag}(p,1,p^{-1})^{-d(w)}\), leaving the multiplier alone.
-For normalized induction the two modulus factors cancel. Thus if
-\(Z_L\) acts on the principal series induced from \(\eta\), the scalar
-by which \(z\in Z_L\) acts is \(\mathrm{ev}_{\phi_\eta}(z)\).
-This specifies the ideal used below, including the choice of reciprocity.
-\refnote{\lean{SplitSpectralDiagram}{SplitSpectralDiagram} and
-\lean{TheoremBSpectral}{SpectralDiagrams.laws}.
-\href{https://arxiv.org/pdf/2102.13459\#page=333}{Fargues--Scholze, \emph{Geometrization of the local Langlands correspondence},
-IX.6.4--5} (tori) and \href{https://arxiv.org/pdf/2102.13459\#page=337}{Cor.~IX.7.3}
-(induction). The inverse in the torus formula converts arithmetic to geometric reciprocity.}
+\section{The congruence kernel and the exceptional group}\label{sec:kernel}
 
-\itemtitle{D. Localized vanishing}
-For each \(\ell\) take \(p\) sufficiently large as above, with
-the split coordinates respecting the integral model.
-Assume there is an open subgroup \(N\subset G'(\A_f)\) such that
-for any compact open \(K^p\) with \(K^pK_p^0\subset N\) for some
-compact open \(K_p^0\subset L\),
-\[
- \left(\varinjlim_{K_p} H^1_{\rm \acute et}(Y_{K^pK_p},k)\right)_
-                 {\mathfrak m_{\phi_\eta}}=0 .
-\]
-Here \(K_p\) runs through compact open subgroups,
-\(\mathfrak m_{\phi_\eta}\) is the kernel of spectral evaluation,
-and \(\phi_\eta\) is smooth, semisimple and nontrivial on inertia.
-Require that the stabilizer of \(\eta\) in \(\prod_{v\mid p} S_3\) be trivial and
-\(R\Gamma_{\rm cont}(W_{\Q_p},k(\phi_{v,i}/\phi_{v,j}))=0\)
-for each \(v\mid p\) and each ordered pair \(i\ne j\).
-\refnote{\lean{HamannLeeDegreeOne}{ramifiedVanishing}.
-\href{https://arxiv.org/pdf/2309.08705\#page=76}{Hamann--Lee, \emph{Torsion vanishing for some Shimura varieties}, Thm.~5.3 and proof, pp.~76--77}.
-Use Assumptions 1.8, 1.15 and 4.35. Table~1 and Rem.~1.9 give \(s(G')=0\)
-in this split case, allowing \(\ell=2\). Rem.~1.16 applies since the adjoint
-group is \(\Q\)-simple and the dimension is two. The theorem places ordinary cohomology in degrees 2 through 4. We use the tower localized at the spectral ideal, so no identification with a particular maximal Hecke ideal is needed here.}
+\subsection{Centrality}
 
-\newpage
-\parttitle{The classical forms and the odd division place}
-In \lean{OddPlaceInputs}{OddPlaceInputs}, the same Galois representation must work at all odd places for each form and coefficient identification.
-The quantifier in \lean{TheoremBOddPlace}{oddPlaceInputs} ranges over
-all definite \(D\) and all odd division places \(r\). For
-\lean{TheoremBOddPlace}{odd\_place} the input at a single \(r\) suffices.
+Let \(v\) be a finite place of \(F\), and let \(S=S_\infty\cup\{v\}\), where \(S_\infty\) is the set of real places.
+For an integer \(n\ge1\) let \(L_v(n)\subset G(F)\) be the subgroup of elements whose matrix entries, and the matrix entries of whose inverse, are congruent to those of the identity modulo \(n\) at every place outside \(S\).
+Let \(\widehat{G(F)}^{\,S}\) be the completion of \(G(F)\) for the topology in which the subgroups of finite index of \(L_v(1)\) are a basis of neighbourhoods of the identity, and let \(\overline{L_v(n)}\) be the closure of \(L_v(n)\) in this completion.
 
-\itemtitle{E. Transfer from a definite quaternion algebra}
-Let \(D/F\) be totally definite. Let \(\tau\) be an irreducible, smooth,
-admissible, infinite-dimensional complex subrepresentation of the
-right regular representation on functions on
-\[
-       D^\times(F)\backslash D^\times(\A_{F,f}).
-\]
-Its central character is locally constant, of finite order and trivial
-on \(F^\times\). Assume a cuspidal transfer \(\pi\) to
-\(\GL_2(\A_F)\) of parallel weight two. At every split place \(w\nmid2\), after identifying \(D_w^\times\) with \(\GL_2(F_w)\), the
-representation \(\pi_w\) is the local tensor factor of \(\tau\).
-At the chosen finite division place \(r\nmid2\) require a
-finite-dimensional smooth irreducible factor \(\tau_r\) with
-\(\pi_r=\mathrm{JL}(\tau_r)\).
-A local factor entails an equivariant tensor decomposition with an
-irreducible smooth admissible representation of the group away from
-that place. Lean asks for a set of finite factor systems
-\((\pi_w)_w\) satisfying the local and Galois conditions. Hilbert
-eigenforms supply that set.
-\refnote{\lean{HilbertJacquetLanglands}{GlobalJL} and
-\lean{HilbertSplitTransfer}{splitTransfer}. See the
-\href{https://virtualmath1.stanford.edu/~conrad/JLseminar/Notes/L20.pdf\#page=2}{Stanford Jacquet--Langlands seminar, Lecture 20, \S1.3 and Thm.~2.1}.
-Extend trivially at infinity. The trivial representation of the real
-division algebra corresponds to discrete series of weight two.
-Infinite dimension excludes automorphic characters through the norm.}
+\begin{hyp}{A}\label{hyp:A}
+There is an inclusion
+\[\bigcap_{n\ge1}\overline{L_v(n)}\ \subseteq\ Z\left(\widehat{G(F)}^{\,S}\right)\]
+in each of the following cases:
+\begin{enumerate}
+\item\label{hyp:A:C} \(G\) is of type \(C_m\) for some \(m\ge2\), defined as in \S~\ref{sec:groups}, and \(G\) contains a split torus of dimension one both over \(F_\sigma\) and over \(F_v\).
+\item\label{hyp:A:F} \(G\) is of type \(F_4\) as in \S~\ref{sec:groups}, and \(G\) contains a split torus of dimension at least two over \(F_v\).
+\end{enumerate}
+\end{hyp}
 
-\itemtitle{The local convention}
-Use geometric Frobenius, corresponding to a uniformizer \(\varpi_w\).
-Let \(\rec_w(\pi_w)=(r_w,N_w)\) be the Frobenius-semisimple
-Weil--Deligne parameter in the normalization for which a spherical
-representation in normalized induction of unramified \(\chi_1,\chi_2\)
-has trivial inertia, \(N_w=0\), and Frobenius conjugate to
-\(\operatorname{diag}(\chi_1(\varpi_w),\chi_2(\varpi_w))\).
-\refnote{\lean{HilbertCompatibility}{PrincipalParameter}.
-\href{https://math.stanford.edu/~conrad/JLseminar/Notes/L19.pdf\#page=4}{Stanford seminar, Lecture 19, Rem.~9 and Thm.~15}.}
+Part~\ref{hyp:A:C} is \lean{TheoremBArithmetic}{arithmeticC} and part~\ref{hyp:A:F} is \lean{AlbertGroupInputs}{arithmeticAlbert}.
+The source is \cite[Theorems~3 and~4, p.~182]{Rap99}.
+In type \(C\) the condition there is on the sum of the ranks at the places of \(S\), with a finite place in \(S\) for \(C_3\).
+For anisotropic groups of type \(F_4\), one place of \(S\) must have rank at least two.
+For isotropic groups see \cite[\S5.1]{PrasadRapinchukSurvey}.
 
-\itemtitle{The global representation}
-For each isomorphism \(\iota:\alg\simeq\C\) assume there is a
-continuous \(\rho_{\pi,\iota}:\Gal(\overline F/F)\to\GL_2(\alg)\)
-such that, simultaneously for all \(w\nmid2\),
-\[
- \iota\,\WD(\rho_{\pi,\iota}|_{G_{F_w}})^{F\text{-}\mathrm{ss}}
-       \simeq \rec_w\!\left(\pi_w\otimes|\det|_w^{-1/2}\right).
-\]
-Thus the eigenvalues above are multiplied by \(q_w^{1/2}\), where
-\(q_w\) is the residue cardinality. Inertia and monodromy are unchanged
-by this twist. Frobenius semisimplification allows a commuting unipotent
-factor in the original Frobenius matrix.
-\refnote{\lean{OddPlaceInputs}{weightTwoAway} and
-\lean{HilbertFrobeniusSemisimplification}{LocalOperators.compatible}.
-\href{https://arxiv.org/pdf/1409.6535\#page=1}{Newton, Thm.~1.1, discrete-series case}
-and \href{https://arxiv.org/pdf/1010.2561\#page=33}{Barnet-Lamb--Gee--Geraghty--Taylor (BLGGT),
-\emph{Potential automorphy and change of weight}, Thm.~2.1.1(2)}
-for the normalization.}
+\subsection{The metaplectic kernel}
 
-\itemtitle{F. Positive depth}
-For the maximal order of \(D_r\) write \(\mathfrak P\) for its radical.
-If \(j=\min\{a\ge0:\tau_r^{1+\mathfrak P^{a+1}}\ne0\}>0\),
-assume the last upper ramification break of \(r_r\) is \(j/2\).
-For a finite Galois quotient with lower groups \(G_i\) realizing
-the inertia action, the last positive lower index \(b\) acting
-nontrivially therefore satisfies
-\[
-                    \frac{1}{|G_0|}\sum_{i=1}^b |G_i|=\frac{j}{2}.
-\]
-The factor \(1/2\) comes from \([D_r:F_r]=2^2\).
-\refnote{\lean{HilbertDivisionDepth}{DivisionJL.depth} and
-\lean{WildParameterDepth}{WildUpperBreak}.
-\href{https://www.math.ru.nl/~solleveld/depthLLC.pdf\#page=9}{Aubert--Baum--Plymen--Solleveld, \emph{Depth and the local Langlands correspondence},
-(18)--(19), Prop.~2.5} and
-\href{https://www.math.ru.nl/~solleveld/depthLLC.pdf\#page=13}{Thm.~2.9}
-applied to \(\GL_1(D_r)\). This is the depth of the full two-dimensional parameter.}
+\begin{hyp}{B}\label{hyp:B}
+For \(G\) of either type as in \S~\ref{sec:groups}, and also for type \(C_2\), there is an isomorphism
+\[\ker\left[H^2_{\mathrm{Bor}}\left(G(\A_F),\R/\Z\right)\longrightarrow H^2\left(G(F),\R/\Z\right)\right]\simeq\Hom\left(\mu(F),\R/\Z\right).\]
+Here \(H^2_{\mathrm{Bor}}\) is cohomology defined by Borel cochains with coefficients in the circle \(\R/\Z\), the map is restriction along the diagonal embedding \(G(F)\to G(\A_F)\), and \(\mu(F)=\{\pm1\}\) is the group of roots of unity of \(F\). In particular, the kernel has order two.
+\end{hyp}
 
-\newpage
-\parttitle{G. When every odd finite place splits}
-The hypothesis \lean{ParityInputs}{ParityInputs} is quantified over
-every \(v\mid2\) and every definite \(D\) split away from 2 and infinity.
-Use E with split transfer at all odd finite places and at \(v\) if split.
-When \(D_v\) is division use local transfer at \(v\). The assertions
-below must hold for this same transfer and the same \(\rho_{\pi,\iota}\).
+The Lean statements are \lean{TheoremBArithmetic}{allPlacesC} and \lean{AlbertGroupInputs}{jordanRestriction}.
+The source is \cite{PrasadRapinchuk1996}, in the form stated in \cite[Theorem~3, p.~10]{PrasadRapinchukSurvey} with the set of omitted places empty.
+The qualification made there for outer forms of type \(A\) is irrelevant here.
 
-\itemtitle{Conductors at \(w\nmid2\)}
-Let \(a(\pi_w)\) be the least integer \(a\ge0\) for which the local
-factor has a nonzero vector fixed by
-\[
- K_1(\pp_w^a)=\{g\in\GL_2(\OO_w)\mid
-                 (g_{21},g_{22})\equiv(0,1)\pmod{\pp_w^a}\}.
-\]
-Assume this minimum exists and, with \(V=\C^2\),
-\[
- a(\pi_w)=2-\dim(\ker N_w)^{I_w}+\operatorname{Sw}(r_w).
-\]
-For a finite Galois quotient realizing inertia with lower
-groups \(G_i\), the Swan term means
-\(\sum_{i\ge1}(|G_i|/|G_0|)\operatorname{codim} V^{G_i}\). In E the inertia formula is now
-required with a nonzero tame logarithm \(t_2\), so that
-\(\rho(g)=r(g)(1+t_2(g)N)\) in compatible coordinates. The properties of \lean{TameLogarithm}{TameLog} required here are \(t_2(g^n)=nt_2(g)\) for \(n\ge0\), nonvanishing somewhere, and vanishing on wild inertia.
-\refnote{\lean{HilbertAuxiliaryTransfer}{NewvectorLevels},
-\lean{WeightTwoConductors}{LocalConductors}, \lean{TameCompatibility}{tameCompatible}.
-See \href{https://math.unt.edu/~schmidt/papers/gl2.pdf\#page=5}{Schmidt, \emph{Some remarks on local newforms for \(\mathrm{GL}(2)\)}, (1), Thm.~1.1.2 and (9)}
-and \href{https://www.cambridge.org/core/journals/journal-of-the-institute-of-mathematics-of-jussieu/article/archimedean-newform-theory-for-operatorname-mathrm-gln/5B8EF22457D0AAB4E6282B6ABEAC5032}{Humphries, Thm.~3.1 and Rem.~3.4}.
-The finite factors of a cuspidal \(\GL_2\) representation are generic.}
+\subsection{The exceptional group}
 
-\itemtitle{Two local identifications}
-At \(F_w\simeq\Q_p\), for an embedding in induction of
-\((\chi_1,\chi_2)\), require \(r_w|_{I_w}\) conjugate to the sum
-of the characters obtained by geometric reciprocity on units.
-Explicitly, \(g\in I_w\) gives the two eigencharacters
-\(\chi_i(\chi_{\rm cyc,p}(g))\), with the cyclotomic unit viewed
-in \(F_w^\times\). Normalization of induction has no effect on units.
-At a division \(v\mid2\), a character \(\chi\circ\mathrm{Nrd}\)
-with \(\chi\) unramified and \(\chi^2=1\) transfers to
-\(\mathrm{St}\otimes(\chi\circ\det)\), with \(N_v\ne0\).
-\refnote{\lean{HilbertAuxiliaryInertia}{PrincipalInertia} and
-\lean{HilbertSteinberg}{NormToSpecial}. See
-\href{https://math.stanford.edu/~conrad/JLseminar/Notes/L19.pdf}{Stanford seminar, Lecture 19, Thm.~15},
-\href{https://virtualmath1.stanford.edu/~conrad/JLseminar/Notes/L20.pdf\#page=2}{Lecture 20, \S1.4.1} and
-\href{https://math.berkeley.edu/~apaulin/NumberTheoryNotes.pdf\#page=78}{local reciprocity over \(\Q_p\), Ch.~8}.}
+\begin{hyp}{H}\label{hyp:H}
+For every \(a\in F^\times\) which is negative at \(\sigma\) and positive at every other real place, the group \(G\) of type \(F_4\) of \S~\ref{sec:groups} is identified with the automorphism group of the hermitian Albert algebra attached to the diagonal matrix \((1,1,a)\) over the octonion algebra over \(F\) which is definite at every real place.
+\end{hyp}
 
-\itemtitle{Comparison at \(v\mid2\)}
-If \(\pi_v\) has nonzero Iwahori invariants, assume semistability, filtration
-jumps \(0,1\) at every embedding, and the compatibility of E at \(v\)
-for the monodromy operator. In the spherical case assume crystallinity.
-For semistable \(V=\rho|_{G_{F_v}}\), require full faithfulness of
-\(D_{\rm st}\) on maps \(V\to V(-n)\), \(n\ge0\), respecting twisted
-composition. In coordinates the corresponding filtered maps satisfy
-\[
- T\varphi=2^n\varphi T,\qquad TN=NT,\qquad
- T(\mathrm{Fil}^i)\subseteq \mathrm{Fil}^{i-n}.
-\]
-Every such filtered map lifts uniquely to a Galois map,
-and composition corresponds to adding the twist indices.
-For example Lean checks that \(N\) itself satisfies these three
-conditions for \(n=1\), using the two filtration jumps.
-\refnote{\lean{WeightTwoConductors}{WeightTwoCompatibility} and
-\lean{SemistableLattice}{TateComparison}.
-\href{https://arxiv.org/pdf/1010.2561\#page=34}{BLGGT, Thm.~2.1.1(3)--(4)} at highest weight zero.
-\href{https://ncatlab.org/nlab/files/BrinonConrad-AdicHodgeTheory.pdf\#page=146}{Brinon--Conrad, \emph{CMI Summer School Notes on \(p\)-adic Hodge Theory}, Prop.~9.2.14}.
-Apply over finite coefficient fields and extend scalars.}
+The Lean statement is \lean{AlbertGroupInputs}{classifiedAlbert}.
+The identification uses the classification of groups of type \(F_4\) by their real forms, followed by the faithful action on the Jordan algebra.
+The sources are \cite[Theorem~9.3, Examples~11.1--11.2]{GPR}, and \cite[\S\S5.9--5.10]{PhamThilmany} for the real ranks.
 
-\itemtitle{Integral comparison}
-Use weights with \(\Q_2(1)\) of weight \(-1\). The dual of a crystalline
-representation with weights in \([0,1]\) is crystalline of weights in
-\([-1,0]\). Every stable full \(\Z_2\)-lattice in the latter range is
-the covariant Tate module of a 2-divisible group over \(\OO_{F_v}\).
-\refnote{\lean{LiuIntegralComparison}{Liu}.
-\href{https://www.numdam.org/item/10.5802/jtnb.852.pdf\#page=7}{T. Liu,
-\emph{The correspondence between Barsotti--Tate groups and Kisin modules when \(p=2\)}, Thm.~2.2.1}.
-Liu counts the cyclotomic weight as \(+1\).}
+\section{Picard modular surfaces}\label{sec:picard}
 
-\newpage
-\parttitle{I. The four geometric hypotheses for Theorem A}
-Now \(D=(-1,-1)_F\) and \(k=\overline{\F}_2\).
-The four fields of \lean{GeometricCubic}{GeometricInputs} imply
-\lean{CubicGeometry}{CubicTheorems} in Lean. Each field combines
-several assertions. The references give the ingredients. This revision assumes their application to the indicated schemes, line bundles and maps.
+The hypotheses of this section concern the cohomology in degree one of an auxiliary Picard modular surface.
+They are combined in Lean as \lean{TheoremBSpectral}{spectralInputs}, and they are used in all three cases of Theorem~B.
+The prime \(p\) of this section is an auxiliary prime which splits completely; it is unrelated to the place \(\fr\) of \S~\ref{sec:hilbert} at which \(D\) ramifies.
 
-\itemtitle{I.1. The cubic and the index}
-Take the smooth proper group curve \(E\) with affine chart
-\(y^2+y=x^3\), the usual group law on its points, and origin \(O\)
-at infinity. Assume \(\operatorname{rank}_{\Z}\End E\le4\).
-The class of \(O\) identifies \(E\) with its dual by
-\(x\mapsto[t_x^*\OO(O)\otimes\OO(O)^{-1}]\).
-On \(Y=E^r\) use the symmetric product principal polarization \(H\).
-For \(L\in\Pic Y\) put \(\lambda_L(x)=t_x^*L\otimes L^{-1}\) and
-\(M_L=\lambda_H^{-1}\lambda_L\). Its entries are obtained by restricting
-to coordinate axes. Assume
-\[
-  \chi(Y,L)^2=\deg M_L,\qquad
-  \deg\operatorname{diag}([n_1],\ldots,[n_r])=\prod_i n_i^2 .
-\]
-Degree is zero off isogenies for homomorphisms in equal dimensions.
-It is multiplicative, agrees with kernel length for isogenies and is
-unchanged on dualizing. More precisely, for \(f:Y\to Z\) an isogeny,
-the dual \(f^\vee:Z^\vee\to Y^\vee=Y\) is specified by pullback
-along \(f\) and the coordinate axes. The equality of degrees follows
-from \(\ker(f^\vee)\simeq(\ker f)^D\). For a finite étale surjection \(f:Y\to Z\)
-of abelian varieties require
-\(\chi(Y,f^*L)=\deg(f)\chi(Z,L)\).
-A finite étale surjection can be translated to send zero to zero
-before applying the isogeny formula (Milne, I, Cor.~1.2).
-Cohomology of line bundles is finite dimensional and
-\(P(t)=\chi(Z,L\otimes B^t)\) is polynomial. When
-\(f^*B=H^m\), \(m>0\), and \(P(0)\ne0\), cohomology of \(L\)
-vanishes outside the degree equal to the number of positive roots
-of \(P\) counted with multiplicity.
-\refnote{\lean{GeometricIndexLaws}{geometricIndexLaws} and
-\lean{CoherentQuotientIndex}{CoherentIndex}.
-Silverman, \emph{The Arithmetic of Elliptic Curves}, III, \S\S1--3, Cor.~7.5.
-\href{https://www.jmilne.org/math/CourseNotes/AV.pdf}{Milne, \emph{Abelian Varieties}, I,
-\S\S7--9, Thms.~9.1 and 11.1}.
-\href{https://www.math.ru.nl/~bmoonen/BookAV/CohomLB.pdf\#page=14}{van der Geer--Moonen, \emph{Abelian Varieties}, IX, 9.10--14 and 9.25}. See
-\href{https://stacks.math.columbia.edu/tag/02O3}{Stacks, 02O3} and
-\href{https://stacks.math.columbia.edu/tag/0B5V}{0B5V} for finiteness and descent of ampleness.}
+Let \(E=F(\sqrt b)\) with \(b\in F\) totally negative.
+On \(E^3\) take the hermitian form \(\diag(c,1,1)\), where \(c\in F^\times\) is negative at \(\sigma\) and positive at every other real place.
+Let \(G'\) be the group of unitary similitudes of this form whose multiplier is rational; it is a group over \(\Q\).
+Let \(X\) be the conjugacy class of Hodge structures of the corresponding polarized PEL datum.
 
-\itemtitle{I.2. Quotients}
-For a proper integral commutative group variety \(Y/k\) and any finite
-\(U\subset Y(k)\) which is a subgroup, assume a projective quotient
-\(Y\to Z\), surjective on points with kernel \(U\) there. Every
-\(U\)-invariant morphism \(Y\to Y\) factors through it. This uses
-the constant finite subgroup scheme, even when \(2\mid |U|\).
-\refnote{\lean{CubicPowerInputs}{projectiveQuotients}.
-\href{https://www.jmilne.org/math/CourseNotes/AV.pdf\#page=44}{Milne, I, Thm.~6.4, Prop.~8.10, Rem.~8.12}.
-Over this perfect field, translating the smooth locus shows that the group is smooth, hence an abelian variety. The subgroup acts freely, giving an étale isogeny.}
+\begin{hyp}{C}\label{hyp:C}\leavevmode
+\begin{enumerate}
+\item\label{hyp:C:models} For every compact open subgroup \(K\subset G'(\A_f)\) there is a separated scheme \(Y_K\) of finite type over \(\C\) with an isomorphism
+\[Y_K(\C)\simeq G'(\Q)\backslash\left(X\times G'(\A_f)/K\right)\]
+of analytic spaces. These isomorphisms are compatible with the projections \(Y_{K'}\to Y_K\) for \(K'\subset K\) and with right translation by elements of \(G'(\A_f)\), and the projections and translations are morphisms of schemes.
+\item\label{hyp:C:artin} For every prime \(l\) and every separated scheme \(Y\) of finite type over \(\C\), the group \(H^1_{\et}(Y,\F_l)\) is finite, and there is an isomorphism \(H^1_{\et}(Y,\F_l)\simeq H^1_{\mathrm{sing}}(Y(\C),\F_l)\) which is functorial in \(Y\).
+\item\label{hyp:C:spectral} Let \(k=\overline{\F}_l\), and let \(p>3\) be a prime different from \(l\) which splits completely in \(E\). Let
+\[L=\Q_p^\times\times\prod_{v\mid p}\GL_3(\Q_p),\]
+where \(v\) runs over the places of \(F\) above \(p\), and let \(T\subset L\) be the diagonal torus. There are commutative rings \(Z_L\) and \(Z_T\) with natural central actions on the smooth \(k\)-representations of \(L\) and of \(T\) respectively. For each Weil parameter \(\phi\) with values in the dual torus there are evaluation homomorphisms \(\ev_\phi\) from \(Z_T\) and from \(Z_L\) to \(k\), and \(\ev_\phi\) on \(Z_L\) is unchanged when \(\phi\) is conjugated in the dual group of \(L\). There is a restriction homomorphism \(Z_L\to Z_T\) which is compatible with parabolic induction from \(T\) to \(L\), in the sense made precise in Convention~\ref{conv:spectral}.
+\end{enumerate}
+\end{hyp}
 
-\itemtitle{I.3. Picard varieties}
-For every such \(Z\), use line bundle classes with tensor product
-and pullback on \(Z\), its square and its cube. Assume representability
-of the relative Picard functor with a universal bundle. Families on
-\(Z\times T\) are taken modulo bundles from \(T\). The dual is the
-closed identity component and its points are the translation-invariant
-classes. Use this identification also for the dual maps in I.1.
-\refnote{\lean{CubicPowerInputs}{picardVarieties}, \lean{ClosedDual}{closedDual}.
-\href{https://arxiv.org/pdf/math/0504020\#page=27}{Kleiman, \emph{The Picard scheme}, Thm.~4.8 and Exercise~4.3}
-(the origin gives a section), and Milne, I, \S8.}
+\begin{convention}\label{conv:spectral}
+For \(w\) in the Weil group of \(\Q_p\) write \(\Art(w)=p^{d(w)}/\chi_p(w)\in\Q_p^\times\), where \(d(w)\) is the degree of \(w\) as a power of the arithmetic Frobenius and \(\chi_p\) is the cyclotomic character.
+For a smooth character \(\eta\) of \(T\), the parameter \(\phi_\eta\) is obtained by evaluating each coordinate of \(\eta\) at \(\Art(w)^{-1}\).
+For unnormalized induction from the upper triangular Borel subgroup, restriction multiplies the parameter in each three-dimensional factor by \(\diag(p,1,p^{-1})^{-d(w)}\) and leaves the multiplier coordinate unchanged.
+For normalized induction the two modulus factors cancel.
+Thus, if \(Z_L\) acts on the principal series representation induced from \(\eta\), then \(z\in Z_L\) acts by the scalar \(\ev_{\phi_\eta}(z)\).
+This determines the ideal \(\m_{\phi_\eta}=\ker\left(\ev_{\phi_\eta}\right)\) of \(Z_L\) used in Hypothesis~\ref{hyp:D}, including the choice of reciprocity map: the inverse in the formula for \(\phi_\eta\) converts arithmetic to geometric reciprocity.
+\end{convention}
 
-\itemtitle{I.4. The theta pairing}
-If the scheme of translations fixing a line bundle \(L\) is finite
-and local, the commutator of lifts in the theta group separates points
-of \(K=\ker\lambda_L\) over every \(k\)-algebra. Precisely, if
-\(x,y\in K(S)\) have equal pairing with all \(z\in K(T)\) for all
-\(S\)-algebras \(T\), then \(x=y\). This includes nonreduced rings.
-\refnote{\lean{ThetaDuality}{thetaDuality}.
-\href{https://math.berkeley.edu/~swshin/AV-Weil.pdf\#page=6}{Shin, \emph{Abelian varieties and Weil representations}, Lemma 2.8},
-which gives the stronger isomorphism \(K\simeq K^D\) with the Cartier dual. Finiteness of the stabilizer makes \(\lambda_L\) an isogeny, so the nondegeneracy hypothesis of that lemma holds.}
+Parts~\ref{hyp:C:models} and~\ref{hyp:C:artin} are \lean{PicardHamannLee}{ordinaryModels} and \lean{ComplexSchemeTower}{PrimeArtin}.
+The sources are \cite[Definition~5.14, Remark~5.29(a,b)]{MilneSV} and \cite[Exp.~XVI, Corollaire~1.6 and Th\'eor\`eme~4.1(ii)]{SGA4}; the comparison theorem of the latter applies to the open surface.
+Part~\ref{hyp:C:spectral} is \lean{SplitSpectralDiagram}{SplitSpectralDiagram} and \lean{TheoremBSpectral}{SpectralDiagrams.laws}.
+The sources are \cite[\S IX.6.4--5]{FS} for tori and \cite[Corollary~IX.7.3]{FS} for induction.
+
+\begin{hyp}{D}\label{hyp:D}
+For each prime \(l\) and each sufficiently large prime \(p\) as in Hypothesis~\ref{hyp:C}\ref{hyp:C:spectral}, with the splitting of \(G'(\Q_p)\) as \(L\) chosen compatibly with the integral model, there is an open subgroup \(N\subset G'(\A_f)\) with the following property.
+Let \(K^p\) be a compact open subgroup of the points of \(G'\) over the finite adeles away from \(p\) such that \(K^pK_p^0\subset N\) for some compact open subgroup \(K_p^0\subset L\).
+Let \(\eta\) be a smooth character of \(T\) such that:
+\begin{enumerate}
+\item\label{hyp:D:param} the parameter \(\phi_\eta\) is smooth, semisimple, and nontrivial on inertia;
+\item\label{hyp:D:stab} the stabilizer of \(\eta\) in the Weyl group \(\prod_{v\mid p}S_3\) is trivial;
+\item\label{hyp:D:generic} for each \(v\mid p\) and each ordered pair \(i\ne j\), the complex \(R\Gamma_{\mathrm{cont}}\left(W_{\Q_p},k\left(\phi_{v,i}/\phi_{v,j}\right)\right)\) is zero, where \(\phi_{v,1},\phi_{v,2},\phi_{v,3}\) are the characters of the Weil group \(W_{\Q_p}\) which are the diagonal entries of \(\phi_\eta\) in the factor at \(v\).
+\end{enumerate}
+Then
+\[\left(\varinjlim_{K_p}H^1_{\et}\left(Y_{K^pK_p},k\right)\right)_{\m_{\phi_\eta}}=0,\]
+where \(K_p\) runs through the compact open subgroups of \(L\).
+\end{hyp}
+
+The Lean statement is \lean{HamannLeeDegreeOne}{ramifiedVanishing}.
+The source is \cite[Theorem~5.3 and its proof, pp.~76--77]{HL}, with Assumptions~1.8, 1.15 and~4.35 of that paper.
+Table~1 and Remark~1.9 there give \(s(G')=0\) in this split case, which allows \(l=2\).
+Remark~1.16 there applies because the adjoint group is \(\Q\)-simple and the dimension is two.
+The theorem places the ordinary cohomology in degrees two to four.
+Since we use the cohomology of the tower localized at the ideal \(\m_{\phi_\eta}\), no identification of this ideal with a particular maximal ideal of a Hecke algebra is needed.
+
+\section{Hilbert modular forms and an odd place of ramification}\label{sec:hilbert}
+
+Let \(D/F\) be a totally definite quaternion algebra.
+In this section \(\fr\) is an odd place of \(F\) at which \(D\) is a division algebra.
+The hypotheses of this section are combined in Lean as \lean{OddPlaceInputs}{OddPlaceInputs}.
+In \lean{TheoremBOddPlace}{oddPlaceInputs} they are assumed for every totally definite \(D\) and every such \(\fr\); for the theorem \lean{TheoremBOddPlace}{odd\_place} it is enough to assume them at a single place \(\fr\).
+
+\begin{convention}\label{conv:rec}
+Let \(w\) be a finite place of \(F\).
+We use geometric Frobenius elements, which correspond to uniformizers \(\varpi_w\) under local reciprocity.
+For an irreducible smooth representation \(\pi_w\) of \(\GL_2(F_w)\), we write \(\rec_w(\pi_w)=(r_w,N_w)\) for its Frobenius-semisimple Weil--Deligne parameter, normalized as follows: if \(\pi_w\) is the spherical representation which is a constituent of the normalized induction of unramified characters \(\chi_1,\chi_2\), then \(r_w\) is trivial on inertia, \(N_w=0\), and the image of Frobenius under \(r_w\) is conjugate to \(\diag\left(\chi_1(\varpi_w),\chi_2(\varpi_w)\right)\).
+\end{convention}
+
+This convention is \lean{HilbertCompatibility}{PrincipalParameter}; see \cite[Lecture~19, Remark~9 and Theorem~15]{JLSeminar}.
+
+\begin{hyp}{E}\label{hyp:E}
+Let \(\tau\) be an irreducible, smooth, admissible, infinite-dimensional complex subrepresentation of the right regular representation of \(D^\times(\A_{F,f})\) on the space of functions on \(D^\times(F)\backslash D^\times(\A_{F,f})\), whose central character is locally constant, of finite order, and trivial on \(F^\times\).
+\begin{enumerate}
+\item\label{hyp:E:transfer} There is a cuspidal automorphic representation \(\pi\) of \(\GL_2(\A_F)\) of parallel weight two with the following local components.
+At every odd place \(w\) at which \(D\) splits, after identifying \(D_w^\times\) with \(\GL_2(F_w)\), the representation \(\pi_w\) is the local factor of \(\tau\) at \(w\).
+At the place \(\fr\), the representation \(\tau\) has a local factor \(\tau_\fr\) which is finite-dimensional, smooth and irreducible, and \(\pi_\fr=\JL(\tau_\fr)\) is its Jacquet--Langlands transfer.
+Here a \emph{local factor} of \(\tau\) at a place is a representation of the local group together with an equivariant isomorphism of \(\tau\) with its tensor product with an irreducible smooth admissible representation of the group of points away from that place.
+\item\label{hyp:E:galois} For each isomorphism \(\iota:\Qtwobar\simeq\C\) there is a continuous representation \(\rho_{\pi,\iota}:\Gal(\overline F/F)\to\GL_2(\Qtwobar)\) such that, simultaneously for all odd places \(w\),
+\[\iota\,\WD\left(\rho_{\pi,\iota}|_{G_{F_w}}\right)^{F\text{-}\mathrm{ss}}\simeq\rec_w\left(\pi_w\otimes|\det|_w^{-1/2}\right).\]
+\end{enumerate}
+\end{hyp}
+
+Part~\ref{hyp:E:transfer} is \lean{HilbertJacquetLanglands}{GlobalJL} and \lean{HilbertSplitTransfer}{splitTransfer}.
+Lean does not define automorphic representations of \(\GL_2(\A_F)\): it asks for a set of systems of local factors \((\pi_w)_w\) at the finite places which satisfy the local conditions of~\ref{hyp:E:transfer} and the Galois conditions of~\ref{hyp:E:galois}, and Hilbert modular eigenforms supply such a set.
+The source is \cite[Lecture~20, \S1.3 and Theorem~2.1]{JLSeminar}.
+To apply it, extend \(\tau\) by the trivial representation at the infinite places; the trivial representation of the multiplicative group of the real quaternions corresponds to the discrete series of weight two.
+The condition that \(\tau\) be infinite-dimensional excludes the automorphic characters which factor through the reduced norm.
+
+Part~\ref{hyp:E:galois} is \lean{OddPlaceInputs}{weightTwoAway} and \lean{HilbertFrobeniusSemisimplification}{LocalOperators.compatible}.
+The sources are \cite[Theorem~1.1]{Newton} in the discrete series case, and \cite[Theorem~2.1.1(2)]{BLGGTPotential} for the normalization.
+Because of the twist by \(|\det|_w^{-1/2}\), the Frobenius eigenvalues of Convention~\ref{conv:rec} are multiplied by \(q_w^{1/2}\), where \(q_w\) is the cardinality of the residue field at \(w\); the action of inertia and the monodromy operator are unchanged.
+The Frobenius semisimplification allows the image of Frobenius under \(\rho_{\pi,\iota}\) to have a unipotent factor commuting with its semisimple part.
+
+\begin{hyp}{F}\label{hyp:F}
+Let \(\fP\) be the radical of the maximal order of \(D_\fr\), and let \(\tau_\fr\) and \(\pi_\fr\) be as in Hypothesis~\ref{hyp:E}\ref{hyp:E:transfer}, with \(\rec_\fr(\pi_\fr)=(r_\fr,N_\fr)\).
+Let \(j\) be the least integer \(a\ge0\) such that \(\tau_\fr\) has a nonzero vector fixed by \(1+\fP^{a+1}\).
+If \(j>0\), then the last break in the upper numbering filtration of the inertia group acting through \(r_\fr\) is \(j/2\).
+Explicitly, let the action of inertia through \(r_\fr\) factor through a finite Galois group with lower numbering ramification groups \(G_i\), and let \(b\) be the largest positive index for which \(G_b\) acts nontrivially. Then
+\[\frac{1}{|G_0|}\sum_{i=1}^b|G_i|=\frac{j}{2}.\]
+\end{hyp}
+
+The Lean statements are \lean{HilbertDivisionDepth}{DivisionJL.depth} and \lean{WildParameterDepth}{WildUpperBreak}.
+The source is \cite[(18)--(19), Proposition~2.5 and Theorem~2.9]{ABPS}, applied to \(\GL_1(D_\fr)\).
+The factor \(1/2\) arises because \(D_\fr\) has dimension \(2^2\) over \(F_\fr\).
+The break is the depth of the full two-dimensional parameter.
+
+\section{When every odd place splits}\label{sec:parity}
+
+In this section \(D/F\) is a totally definite quaternion algebra which splits at every odd place, and \(v\) is a place of \(F\) above \(2\).
+The hypotheses of this section are combined in Lean as \lean{ParityInputs}{ParityInputs}, and they are assumed for every such \(D\) and every \(v\).
+
+Hypothesis~\ref{hyp:E} is used in the following form: the transfer \(\pi\) of \(\tau\) has the local factor of \(\tau\) as its component at every odd place, and also at \(v\) if \(D\) splits at \(v\); if \(D_v\) is a division algebra then \(\pi_v=\JL(\tau_v)\) for a local factor \(\tau_v\) of \(\tau\).
+All the assertions of Hypothesis~\ref{hyp:G} are required to hold for this same \(\pi\) and for the same representations \(\rho_{\pi,\iota}\) as in Hypothesis~\ref{hyp:E}\ref{hyp:E:galois}.
+
+\begin{hyp}{G}\label{hyp:G}\leavevmode
+\begin{enumerate}
+\item\label{hyp:G:conductor} Let \(w\) be an odd place, with ring of integers \(\OO_w\) and maximal ideal \(\p_w\). There is a least integer \(a(\pi_w)\ge0\) such that \(\pi_w\) has a nonzero vector fixed by
+\[K_1\left(\p_w^{a}\right)=\left\{g\in\GL_2(\OO_w)\ \middle|\ (g_{21},g_{22})\equiv(0,1)\bmod\p_w^{a}\right\}\]
+for \(a=a(\pi_w)\), and, writing \(\rec_w(\pi_w)=(r_w,N_w)\) acting on \(V=\C^2\),
+\[a(\pi_w)=2-\dim\left(\ker N_w\right)^{I_w}+\Sw(r_w).\]
+Here, if the action of the inertia group \(I_w\) through \(r_w\) factors through a finite Galois group with lower numbering ramification groups \(G_i\), then
+\[\Sw(r_w)=\sum_{i\ge1}\frac{|G_i|}{|G_0|}\codim V^{G_i}.\]
+\item\label{hyp:G:tame} For an odd place \(w\), the isomorphism of Hypothesis~\ref{hyp:E}\ref{hyp:E:galois} is realized on inertia as follows: there is a function \(t_2\) on \(I_w\) (the tame logarithm) such that \(\rho_{\pi,\iota}(g)=r_w(g)\left(1+t_2(g)N_w\right)\) for \(g\in I_w\), in compatible coordinates. The properties of \(t_2\) which are used are that \(t_2(g^n)=n\,t_2(g)\) for \(n\ge0\), that \(t_2\) is not identically zero, and that \(t_2\) vanishes on wild inertia.
+\item\label{hyp:G:principal} Let \(w\) be an odd place with \(F_w\simeq\Q_p\), and suppose that \(\pi_w\) embeds in the induction of a pair of characters \((\chi_1,\chi_2)\) of \(\Q_p^\times\). Then \(r_w|_{I_w}\) is conjugate to the sum of the two characters \(g\mapsto\chi_i\left(\chi_{\mathrm{cyc},p}(g)\right)\), where the value \(\chi_{\mathrm{cyc},p}(g)\in\Z_p^\times\) of the cyclotomic character is regarded as an element of \(F_w^\times\). (This is geometric reciprocity on units; the normalization of the induction has no effect on units.)
+\item\label{hyp:G:steinberg} If \(D_v\) is a division algebra and \(\tau_v=\chi\circ\Nrd\) for an unramified character \(\chi\) with \(\chi^2=1\), then \(\pi_v=\St\otimes(\chi\circ\det)\), and \(N_v\ne0\).
+\item\label{hyp:G:padic} If \(\pi_v\) has a nonzero vector fixed by an Iwahori subgroup, then \(\rho_{\pi,\iota}|_{G_{F_v}}\) is semistable, with Hodge filtration jumps \(0\) and \(1\) at every embedding of \(F_v\), and the isomorphism of Hypothesis~\ref{hyp:E}\ref{hyp:E:galois} holds at \(v\) for the monodromy operator. If \(\pi_v\) is spherical, then \(\rho_{\pi,\iota}|_{G_{F_v}}\) is crystalline.
+\item\label{hyp:G:dst} Let \(V=\rho_{\pi,\iota}|_{G_{F_v}}\) be semistable. For each \(n\ge0\), the functor \(D_{\mathrm{st}}\) is fully faithful on maps \(V\to V(-n)\), compatibly with composition of such maps. In coordinates, the maps \(T\) of filtered \((\varphi,N)\)-modules which correspond to maps \(V\to V(-n)\) are those satisfying
+\[T\varphi=2^n\varphi T,\qquad TN=NT,\qquad T\left(\Fil^i\right)\subseteq\Fil^{i-n}.\]
+Every such \(T\) comes from a unique map of Galois representations \(V\to V(-n)\), and composition of maps corresponds to addition of the indices \(n\).
+\item\label{hyp:G:liu} Normalize Hodge--Tate weights so that \(\Q_2(1)\) has weight \(-1\). The dual of a crystalline representation of \(G_{F_v}\) with weights in \([0,1]\) is crystalline with weights in \([-1,0]\), and every \(G_{F_v}\)-stable \(\Z_2\)-lattice of full rank in a crystalline representation with weights in \([-1,0]\) is the covariant Tate module of a \(2\)-divisible group over \(\OO_{F_v}\).
+\end{enumerate}
+\end{hyp}
+
+Parts~\ref{hyp:G:conductor} and~\ref{hyp:G:tame} are \lean{HilbertAuxiliaryTransfer}{NewvectorLevels}, \lean{WeightTwoConductors}{LocalConductors}, \lean{TameCompatibility}{tameCompatible} and \lean{TameLogarithm}{TameLog}.
+The sources are \cite[(1), Theorem~1.1.2 and (9)]{Schmidt} and \cite[Theorem~3.1 and Remark~3.4]{Humphries}; they apply because the local components at finite places of a cuspidal automorphic representation of \(\GL_2\) are generic.
+
+Parts~\ref{hyp:G:principal} and~\ref{hyp:G:steinberg} are \lean{HilbertAuxiliaryInertia}{PrincipalInertia} and \lean{HilbertSteinberg}{NormToSpecial}.
+The sources are \cite[Lecture~19, Theorem~15, and Lecture~20, \S1.4.1]{JLSeminar}, and \cite[Chapter~8]{Paulin} for local reciprocity over \(\Q_p\).
+
+Parts~\ref{hyp:G:padic} and~\ref{hyp:G:dst} are \lean{WeightTwoConductors}{WeightTwoCompatibility} and \lean{SemistableLattice}{TateComparison}.
+The sources are \cite[Theorem~2.1.1(3)--(4)]{BLGGTPotential} at highest weight zero, and \cite[Proposition~9.2.14]{BrinonConrad}, which is applied over finite extensions of \(\Q_2\) as coefficient fields, followed by extension of scalars.
+As an example of~\ref{hyp:G:dst}, Lean checks that \(N\) itself satisfies the three displayed conditions with \(n=1\), using the two filtration jumps of~\ref{hyp:G:padic}.
+
+Part~\ref{hyp:G:liu} is \lean{LiuIntegralComparison}{Liu}.
+The source is \cite[Theorem~2.2.1]{LiuBT}, where the cyclotomic character is given weight \(+1\).
+
+\section{The geometric hypotheses for Theorem A}\label{sec:geometric}
+
+In this section \(D=(-1,-1)_F\) and \(k=\overline{\F}_2\).
+Theorem~A uses four hypotheses, which are the four fields of the Lean structure \lean{GeometricCubic}{GeometricInputs}; Lean deduces from them the statements \lean{CubicGeometry}{CubicTheorems} about the cubic curve which are used in the proof.
+Each of the four combines several standard assertions.
+The references give those assertions in general; the hypotheses assume them for the particular schemes, line bundles and maps which occur.
+
+Let \(E\) be the smooth proper curve over \(k\) with affine equation \(y^2+y=x^3\), with its usual group law, whose origin \(O\) is the point at infinity.
+The class of \(\OO(O)\) identifies \(E\) with its dual by \(x\mapsto\left[t_x^*\OO(O)\otimes\OO(O)^{-1}\right]\), where \(t_x\) is translation by \(x\).
+For \(r\ge1\) let \(Y=E^r\), and let \(H\) be the line bundle on \(Y\) defining the product principal polarization.
+For \(L\in\Pic Y\) let \(\lambda_L(x)=t_x^*L\otimes L^{-1}\), and let \(M_L=\lambda_H^{-1}\lambda_L\), an \(r\times r\) matrix with entries in \(\End E\) whose entries are obtained by restricting to the coordinate axes.
+
+\begin{hyp}{I.1}\label{hyp:I1}\leavevmode
+\begin{enumerate}
+\item\label{hyp:I1:rank} The ring \(\End E\) has rank at most \(4\) over \(\Z\).
+\item\label{hyp:I1:deg} There is a degree function on homomorphisms between abelian varieties of equal dimension, which is zero on homomorphisms which are not isogenies, is multiplicative, is equal to the length of the kernel for isogenies, and is unchanged by passing to the dual homomorphism. Here, for an isogeny \(f:Y\to Z\), the dual \(f^\vee:Z^\vee\to Y^\vee=Y\) is defined by pullback of line bundles along \(f\) followed by restriction to the coordinate axes.
+\item\label{hyp:I1:rr} For \(L\in\Pic Y\) and integers \(n_1,\ldots,n_r\),
+\[\chi(Y,L)^2=\deg M_L,\qquad\deg\diag\left([n_1],\ldots,[n_r]\right)=\prod_i n_i^2.\]
+\item\label{hyp:I1:etale} If \(f:Y\to Z\) is a finite \'etale surjection of abelian varieties and \(L\in\Pic Z\), then \(\chi(Y,f^*L)=\deg(f)\,\chi(Z,L)\).
+\item\label{hyp:I1:index} Let \(f:Y\to Z\) be a finite \'etale surjection of abelian varieties. The cohomology groups of line bundles on \(Z\) are finite-dimensional, and for \(L,B\in\Pic Z\) the function \(P(t)=\chi\left(Z,L\otimes B^t\right)\) is a polynomial in \(t\). If \(f^*B=H^m\) with \(m>0\) and \(P(0)\ne0\), then the cohomology of \(L\) vanishes outside a single degree, which is the number of positive roots of \(P\) counted with multiplicity.
+\end{enumerate}
+\end{hyp}
+
+The Lean statements are \lean{GeometricIndexLaws}{geometricIndexLaws} and \lean{CoherentQuotientIndex}{CoherentIndex}.
+The sources are \cite[Chapter~III, \S\S1--3 and Corollary~7.5]{Silverman}, \cite[Chapter~I, \S\S7--9, Theorems~9.1 and~11.1]{MilneAV} and \cite[Chapter~IX, 9.10--9.14 and~9.25]{GeerMoonen}, together with \cite[Tags 02O3 and 0B5V]{Stacks} for finiteness of cohomology and descent of ampleness.
+The invariance of the degree under duality in~\ref{hyp:I1:deg} follows from the isomorphism of \(\ker(f^\vee)\) with the Cartier dual of \(\ker f\).
+For~\ref{hyp:I1:etale}, a finite \'etale surjection can be composed with a translation so that it sends zero to zero, and then it is an isogeny \cite[Chapter~I, Corollary~1.2]{MilneAV}.
+
+\begin{hyp}{I.2}\label{hyp:I2}
+Let \(Y\) be a proper integral commutative group variety over \(k\), and let \(U\subset Y(k)\) be a finite subgroup.
+Then there is a projective variety \(Z\) and a morphism \(Y\to Z\) which is surjective on \(k\)-points and whose fibres on \(k\)-points are the cosets of \(U\), such that every morphism \(Y\to Y\) which is invariant under translation by \(U\) factors through \(Y\to Z\).
+\end{hyp}
+
+The Lean statement is \lean{CubicPowerInputs}{projectiveQuotients}.
+The source is \cite[Chapter~I, Theorem~6.4, Proposition~8.10 and Remark~8.12]{MilneAV}.
+The quotient is by the constant finite group scheme attached to \(U\), also when the order of \(U\) is even.
+Since \(k\) is perfect, translating the smooth locus shows that \(Y\) is smooth, and hence an abelian variety; the subgroup \(U\) acts freely, so that \(Y\to Z\) is an \'etale isogeny.
+
+\begin{hyp}{I.3}\label{hyp:I3}
+Let \(Z\) be a quotient as in Hypothesis~\ref{hyp:I2}.
+Consider line bundles up to isomorphism on \(Z\), on \(Z^2\) and on \(Z^3\), with tensor product and pullback.
+The relative Picard functor of \(Z\), in which line bundles on \(Z\times T\) are taken modulo pullbacks of line bundles on \(T\), is representable and has a universal line bundle.
+The dual \(Z^\vee\) is the identity component of the representing scheme, it is closed, and its points are the classes of line bundles which are invariant under translation.
+The dual homomorphisms of Hypothesis~\ref{hyp:I1}\ref{hyp:I1:deg} are defined with this identification.
+\end{hyp}
+
+The Lean statements are \lean{CubicPowerInputs}{picardVarieties} and \lean{ClosedDual}{closedDual}.
+The sources are \cite[Theorem~4.8 and Exercise~4.3]{Kleiman}, where the origin of \(Z\) provides the section which is needed, and \cite[Chapter~I, \S8]{MilneAV}.
+
+\begin{hyp}{I.4}\label{hyp:I4}
+Let \(L\) be a line bundle on an abelian variety over \(k\) such that the group scheme \(K=\ker\lambda_L\) of translations fixing \(L\) is finite and local.
+Then the commutator pairing on \(K\), defined by commutators of lifts to the theta group of \(L\), separates points over every \(k\)-algebra: if \(S\) is a \(k\)-algebra, which need not be reduced, and \(x,y\in K(S)\) have the same pairing with every \(z\in K(T)\) for every \(S\)-algebra \(T\), then \(x=y\).
+\end{hyp}
+
+The Lean statement is \lean{ThetaDuality}{thetaDuality}.
+The source is \cite[Lemma~2.8]{Shin}, which gives the stronger statement that the pairing identifies \(K\) with its Cartier dual.
+The nondegeneracy hypothesis of that lemma holds because the finiteness of \(K\) makes \(\lambda_L\) an isogeny.
+
+\bibliographystyle{amsalpha}
+\bibliography{Assumptions}
 \end{document}
