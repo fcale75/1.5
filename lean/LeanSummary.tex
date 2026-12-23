@@ -7,13 +7,13 @@
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks,pdftitle={The congruence kernel in Lean. A guide to Theorems A, B and C}]{hyperref}
 \pdfstringdefDisableCommands{\def\quad{ }}
-\newcommand{\revision}{a164bb54a74d7bba69ab9aa4413c14d76077d8ae}
+\newcommand{\revision}{6b9b579b089cc5cb90430ffcc095ad1cb6c285a1}
 \newcommand{\git}[2]{\href{https://github.com/fcale75/1.5/blob/\revision/lean/#1}{#2}}
 \newcommand{\file}[1]{\git{ACSP/#1.lean}{\texttt{\fontsize{10.7}{13}\selectfont #1}}}
 \newcommand{\pg}[2]{\hyperlink{pg#1}{#2}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\bfseries THE CONGRUENCE KERNEL\qquad / \qquad LEAN}
-\fancyhead[R]{\small Lean source\qquad\href{https://github.com/fcale75/1.5/tree/\revision/lean}{\texttt{a164bb5}}\qquad 23 December 2026}
+\fancyhead[R]{\small Lean source\qquad\href{https://github.com/fcale75/1.5/tree/\revision/lean}{\texttt{6b9b579}}\qquad 23 December 2026}
 \fancyfoot[L]{\small\pg{1}{\textbf{1}\enspace Proof map}\qquad\pg{2}{\textbf{2}\enspace Assumptions}\qquad\pg{3}{\textbf{3}\enspace Lean statements and checks}}
 \fancyfoot[R]{\small\thepage\enspace/\enspace3}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\setlength{\emergencystretch}{1em}
@@ -99,7 +99,7 @@ edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \step{}{The statements behind the map}
 \begin{tabular*}{\linewidth}{@{}>{\RaggedRight}p{.17\linewidth}@{\extracolsep{\fill}}>{\RaggedRight}p{.34\linewidth}>{\RaggedRight}p{.435\linewidth}@{}}
 \textbf{Result}&\textbf{Lean source}&\textbf{Scope}\\ \midrule
-\hypertarget{step1}{}\hypertarget{step2}{}\hypertarget{step3}{}A\quad 1--3 &\git{PicardComparison/CubicTheoremA.lean}{\texttt{CubicTheoremA}}\par\git{PicardComparison/CubicLaws.lean}{\texttt{CubicLaws}}&\texttt{all\_levels\_from\_unsplit\_index} uses only I.1 for \(E\colon y^2+y=x^3\) in characteristic \(2\). \git{PicardComparison/PowerInduction.lean}{Induction} removes pairs that split after an odd étale self-isogeny.\\[7pt]
+\hypertarget{step1}{}\hypertarget{step2}{}\hypertarget{step3}{}A\quad 1--3 &\git{PicardComparison/CubicTheoremA.lean}{\texttt{CubicTheoremA}}\par\git{PicardComparison/CubicLaws.lean}{\texttt{CubicLaws}}&\texttt{all\_levels\_from\_unsplit\_index} uses only I.1 for \(E\colon y^2+y=x^3\) in characteristic \(2\). \git{PicardComparison/PowerInduction.lean}{Induction} removes pairs that split after any composite of odd étale isogenies and \git{PicardComparison/DoubleDescent.lean}{double isogenies}.\\[7pt]
 \hypertarget{step4}{}\hypertarget{step5}{}B\quad 4--7 &\file{TheoremBMatching}\par\file{TheoremBFaithful}&\texttt{faithful\_matching} uses a faithful generic fibre. The two cases below use the closed matrix formulation.\\[7pt]
 \hypertarget{step6}{}Odd and \(F_4\)&\file{TheoremBEpsilon}&\texttt{odd\_epsilon} and \texttt{exceptional\_epsilon} use local constants. Neither uses the argument at \(2\) in step 7.\\[7pt]
 \hypertarget{step7}{}All odd split&\file{TheoremBQuaternionicCases}\par\file{TheoremBLocalEpsilon}&Apply \texttt{split\_away} after converting \texttt{MatchingParity} to \texttt{ParityInputs}.\\[7pt]
@@ -107,7 +107,7 @@ edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \bottomrule
 \end{tabular*}
 \vspace{12pt}
-\textbf{Now proved in A.}\enspace{\raggedright A \git{PicardComparison/SplitIndex.lean}{splitting} writes \(L,H\) as external products of symmetric classes on smaller powers of \(E\), with both factors of \(H\) ample and globally generated. The \git{PicardComparison/RowProduct.lean}{cohomological degrees} and \git{PicardComparison/EulerExternal.lean}{root counts} add. The index theorem is proved on \git{PicardComparison/CurveIndex.lean}{the curve}, for \git{PicardComparison/AmpleTrace.lean}{ample bundles} and in \git{PicardComparison/SectionIndex.lean}{degree zero}, and \git{PicardComparison/CubicRRModel.lean}{Riemann--Roch} holds for all \(L\).\par}
+\textbf{Now proved in A.}\enspace{\raggedright In a \git{PicardComparison/SplitIndex.lean}{splitting}, \(L,H\) become external products of symmetric classes on smaller powers of \(E\), with both factors of \(H\) ample and globally generated. The \git{PicardComparison/RowProduct.lean}{cohomology degrees} and \git{PicardComparison/EulerExternal.lean}{root counts} add. For a double isogeny \(f\), \git{PicardComparison/DoubleCopies.lean}{\(f_*f^*L\) is an extension of \(L\) by \(L\)}. The first and last nonzero degrees survive, so concentration descends even in characteristic \(2\). \git{PicardComparison/CubicRRModel.lean}{Riemann--Roch} holds for all \(L\).\par}
 \sep
 \step{}{Independent checks and applications}
 \pair{\textbf{Hurwitz presentations and simple connectivity.}\par
