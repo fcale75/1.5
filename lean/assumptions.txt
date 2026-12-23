@@ -1,9 +1,9 @@
 Remaining assumptions in the Lean proofs
 23 December 2026  |  Lean sources 6b9b579
 
-The letters follow Assumptions.tex, which describes the earlier revision
-d19eac0. The ordinary build and the separate proof using OpenAI and FLT
-sources have different hypotheses. The list below uses the stronger proof.
+The letters follow Assumptions.tex for revision 6b9b579. The ordinary
+build and the separate proof using OpenAI and FLT sources have different
+hypotheses. The list below uses the stronger proof.
 
 THEOREM A    PicardComparison/CubicTheoremA.lean
              TheoremA.all_levels_from_unsplit_index

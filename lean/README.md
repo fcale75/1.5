@@ -12,7 +12,7 @@ Page 1 maps the proofs of A, B and C. Click a bracket for the external results a
 | Cohomology towers | [Powers of 3 and 5](ACSP/HurwitzExactBinary.lean) and [Section 4](ACSP/RightOddTowerMatching.lean) | Exact dimensions also use centrality, the surface results and transfer at odd places. |
 | Theorem C | [ACSP and failure of CSP](ACSP/TheoremCFaithful.lean) and [the dihedral quotient](ACSP/TheoremC.lean) | The rational case uses the earlier odd-place assumptions, omitted-place vanishing and geometry in odd characteristic. Base change uses the metaplectic results over the larger field. |
 
-The [external hypotheses for Theorems A and B](Assumptions.pdf) ([source](Assumptions.tex), [bibliography](Assumptions.bib)) describe the inputs to [revision d19eac0](https://github.com/fcale75/1.5/tree/d19eac0bd618e7d734f5cd2e980f8a9f70674d39/lean). The note identifies each result assumed from the literature and explains what Lean proves from it.
+The [external hypotheses for Theorems A and B](Assumptions.pdf) ([source](Assumptions.tex), [bibliography](Assumptions.bib)) describe the inputs to [revision 6b9b579](https://github.com/fcale75/1.5/tree/6b9b579b089cc5cb90430ffcc095ad1cb6c285a1/lean). The note identifies each result assumed from the literature and explains what Lean proves from it.
 
 ## Checking the proofs
 

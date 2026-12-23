@@ -44,10 +44,13 @@
 \DeclareMathOperator{\codim}{codim}
 
 % links to the Lean sources at the revision described here
-\newcommand{\leanrev}{d19eac0bd618e7d734f5cd2e980f8a9f70674d39}
+\newcommand{\leanrev}{6b9b579b089cc5cb90430ffcc095ad1cb6c285a1}
 \newcommand{\lean}[2]{\href{https://github.com/fcale75/1.5/blob/\leanrev/lean/ACSP/#1.lean}{\texttt{#2}}}
 % the same for the separate project in lean/Weierstrass
 \newcommand{\leanw}[2]{\href{https://github.com/fcale75/1.5/blob/\leanrev/lean/Weierstrass/#1.lean}{\texttt{#2}}}
+% and for the proofs which use external Lean libraries, in lean/PicardComparison and lean/WeilComparison
+\newcommand{\leanp}[2]{\href{https://github.com/fcale75/1.5/blob/\leanrev/lean/PicardComparison/#1.lean}{\texttt{#2}}}
+\newcommand{\leanc}[2]{\href{https://github.com/fcale75/1.5/blob/\leanrev/lean/WeilComparison/#1.lean}{\texttt{#2}}}
 
 \setcounter{secnumdepth}{2}
 \raggedbottom
@@ -72,8 +75,8 @@ This note states those hypotheses precisely, says where each one is used, and gi
 
 \section{Introduction}
 
-This note describes the hypotheses of the Lean proofs of Theorems~A and~B in revision \texttt{d19eac0} of the repository.
-The two theorems are \leanw{TheoremA}{with\_weierstrass\_all\_levels} for Theorem~A and \lean{TheoremBMatching}{faithful\_matching} for Theorem~B.
+This note describes the hypotheses of the Lean proofs of Theorems~A and~B in revision \texttt{6b9b579} of the repository.
+The two theorems are \leanp{CubicTheoremA}{all\_levels\_from\_unsplit\_index} for Theorem~A and \lean{TheoremBMatching}{faithful\_matching} for Theorem~B.
 Lean checks the deduction of Theorems~A and~B from these hypotheses.
 It does not check that a hypothesis agrees with the theorem in the literature that it is modelled on; that comparison is a separate mathematical task, and the purpose of this note is to make it possible.
 
@@ -98,8 +101,8 @@ The combined theorem \lean{TheoremBMatching}{faithful\_matching} takes the union
 The three separate theorems are stated for integral models given in closed matrix coordinates, and the combined theorem for faithful models; both notions are explained in \S~\ref{sec:groups}, and the combined theorem for closed matrix coordinates is \lean{TheoremBMatching}{both\_types\_matching}.
 
 Theorem~A uses none of \ref{hyp:A} to \ref{hyp:H}.
-Its geometric inputs are Hypotheses~\ref{hyp:I1} and~\ref{hyp:I3} of \S~\ref{sec:geometric}.
-The statements which were Hypotheses \textbf{I.2} and \textbf{I.4} in the earlier revision \texttt{40a5390} are now proved in Lean, and they are recorded in \S~\ref{sec:geometric} as consequences.
+Its only remaining input is Hypothesis~\ref{hyp:I1} of \S~\ref{sec:geometric}, which is a part of the index theorem for line bundles on the powers of one elliptic curve.
+The statements which were Hypotheses \textbf{I.2}, \textbf{I.3} and \textbf{I.4} in earlier revisions are now proved in Lean; the proof of \textbf{I.3} and the reduction of \textbf{I.1} to its present form use external Lean libraries, as explained in \S~\ref{sec:geometric}.
 
 The hypotheses are grouped by subject rather than by letter.
 \S~\ref{sec:groups} fixes the groups and their integral models.
@@ -365,7 +368,7 @@ Without it the exponent would not be determined: multiplying \(A\) and \(B\) by 
 \begin{enumerate}
 \item\label{hyp:G:conductor} Let \(w\) be an odd place. For every Kirillov model of \(\pi_w\), every exponent of the model is equal to the Artin exponent \(a\left(\rec_w(\pi_w)\right)\) of Convention~\ref{conv:rec}.
 \item\label{hyp:G:tame} For an odd place \(w\), the isomorphism of Hypothesis~\ref{hyp:E}\ref{hyp:E:galois} is realized on inertia as follows: there is a function \(t_2\) on \(I_w\) (the tame logarithm) such that \(\rho_{\pi,\iota}(g)=r_w(g)\left(1+t_2(g)N_w\right)\) for \(g\in I_w\), in compatible coordinates. The properties of \(t_2\) which are used are that \(t_2(g^n)=n\,t_2(g)\) for \(n\ge0\), that \(t_2\) is not identically zero, and that \(t_2\) vanishes on wild inertia.
-\item\label{hyp:G:principal} Let \(w\) be a finite place with \(F_w\simeq\Q_p\), where \(p=2\) is allowed, let \(\pi_w\) be any irreducible smooth representation of \(\GL_2(F_w)\) for which \(\rec_w\) is defined, and suppose that \(\pi_w\) embeds in the induction of a pair of locally constant characters \((\chi_1,\chi_2)\) of \(\Q_p^\times\). Then \(r_w|_{I_w}\) is conjugate to the sum of the two characters \(g\mapsto\chi_i\left(\chi_{\mathrm{cyc},p}(g)\right)\), where the value \(\chi_{\mathrm{cyc},p}(g)\in\Z_p^\times\) of the cyclotomic character is regarded as an element of \(F_w^\times\). (This is geometric reciprocity on units; the normalization of the induction has no effect on units.) This is a condition on the correspondence \(\rec\) alone: \(\pi_w\) need not be a component of a member of the chosen set of systems of local factors.
+\item\label{hyp:G:principal} Let \(w\) be an odd place of degree one, that is, a place above an odd prime \(p\) at which \(F_w\simeq\Q_p\). Let \(\pi_w\) be any irreducible smooth representation of \(\GL_2(F_w)\) for which \(\rec_w\) is defined, and suppose that \(\pi_w\) embeds in the induction of a pair of locally constant characters \((\chi_1,\chi_2)\) of \(\Q_p^\times\). Then \(r_w|_{I_w}\) is conjugate to the sum of the two characters \(g\mapsto\chi_i\left(\chi_{\mathrm{cyc},p}(g)\right)\), where the value \(\chi_{\mathrm{cyc},p}(g)\in\Z_p^\times\) of the cyclotomic character is regarded as an element of \(F_w^\times\). (This is geometric reciprocity on units; the normalization of the induction has no effect on units.) This is a condition on the correspondence \(\rec\) alone: \(\pi_w\) need not be a component of a member of the chosen set of systems of local factors.
 \item\label{hyp:G:steinberg} If \(D_v\) is a division algebra and \(\tau_v=\chi\circ\Nrd\) for an unramified character \(\chi\) with \(\chi^2=1\), then \(\pi_v=\St\otimes(\chi\circ\det)\). For every finite place \(w\) and every twist \(\pi_w\) of the Steinberg representation by a character, the monodromy operator of \(\rec_w(\pi_w)\) is nonzero.
 \item\label{hyp:G:padic} If \(\pi_v\) has a nonzero vector fixed by an Iwahori subgroup, then \(\rho_{\pi,\iota}|_{G_{F_v}}\) is semistable, with Hodge filtration jumps \(0\) and \(1\) at every embedding of \(F_v\), and the isomorphism of Hypothesis~\ref{hyp:E}\ref{hyp:E:galois} holds at \(v\) for the monodromy operator. If \(\pi_v\) is spherical, then \(\rho_{\pi,\iota}|_{G_{F_v}}\) is crystalline.
 \item\label{hyp:G:dst} Let \(V=\rho_{\pi,\iota}|_{G_{F_v}}\) be semistable. For each \(n\ge0\), the functor \(D_{\mathrm{st}}\) is fully faithful on maps \(V\to V(-n)\), compatibly with composition of such maps. In coordinates, the maps \(T\) of filtered \((\varphi,N)\)-modules which correspond to maps \(V\to V(-n)\) are those satisfying
@@ -391,7 +394,7 @@ The function \(t_2\) is obtained from the \(2\)-adic component of the tame chara
 Parts~\ref{hyp:G:principal} and~\ref{hyp:G:steinberg} are \lean{HilbertAuxiliaryInertia}{PrincipalInertia}, \lean{HilbertSteinberg}{NormToSpecial} and \lean{HilbertIwahoriCompatibility}{SteinbergParameter}.
 The sources are \cite[Lecture~19, Theorem~15, and Lecture~20, \S1.4.1]{JLSeminar}, and \cite[Chapter~8]{Paulin} for local reciprocity over \(\Q_p\).
 In Lean the unit attached to an element of inertia is the inverse of its cyclotomic character, and \lean{HilbertAuxiliaryInertia}{PrincipalInertia} inverts it once more, so that the formula of~\ref{hyp:G:principal} has the cyclotomic character itself.
-The hypothesis is applied only at odd places.
+The places of degree one are defined in \lean{ParityFrobenius}{degreeOne}; these are the only places at which the formula is applied, and in earlier revisions it was assumed at all finite places \(w\) with \(F_w\simeq\Q_p\).
 The nonvanishing of the monodromy operator in~\ref{hyp:G:steinberg} is needed, and not only an upper bound for it: at a place \(v\) where \(D_v\) is a division algebra the argument transports the operator \(N\) itself through part~\ref{hyp:G:dst}, and it must be nonzero for the conclusion.
 
 Parts~\ref{hyp:G:padic} and~\ref{hyp:G:dst} are \lean{WeightTwoConductors}{WeightTwoCompatibility} and \lean{SemistableLattice}{TateComparison}.
@@ -403,73 +406,61 @@ The source is \cite[Theorem~2.2.1]{LiuBT}, where the cyclotomic character is giv
 This is the reason for the duality in the statement: the representation \(\rho_{\pi,\iota}|_{G_{F_v}}\) has weights in \([0,1]\) in the convention of \cite{BLGGTPotential}, and the theorem of \cite{LiuBT} applies to a lattice in its dual.
 The lattice which is the Tate module of a \(2\)-divisible group is therefore a lattice in the dual of \(\rho_{\pi,\iota}|_{G_{F_v}}\), and not in \(\rho_{\pi,\iota}|_{G_{F_v}}\) itself.
 
-\section{The geometric hypotheses for Theorem A}\label{sec:geometric}
+\section{The geometric hypothesis for Theorem A}\label{sec:geometric}
 
-In this section \(D=(-1,-1)_F\), and \(k\) is the residue field of the ring of integers of \(\Qtwobar\), an algebraic closure of \(\F_2\).
-The Lean theorem \leanw{TheoremA}{with\_weierstrass\_all\_levels} states that, for a right hermitian form over \(D\) in at least three variables with the signature of \S~\ref{sec:groups} and every faithful model \(\mathcal G\) of its isometry group, the congruence kernel \(C\) and its abelianization are infinite, and that the Weil representations modulo \(2\) occur in the completed cohomology in the sense of Theorem~A.
-It has two geometric hypotheses, \lean{AmpleInputs}{AmpleInputs} and \lean{PoincareRepresentability}{poincareExistence}, which are Hypotheses~\ref{hyp:I1} and~\ref{hyp:I3} below.
-The theorem \lean{TheoremAAmple}{all\_levels\_of\_ample\_rr} of the ordinary build has in addition an argument \lean{WeierstrassGroupScheme}{weierstrassModel}: for every elliptic curve given by a Weierstrass equation over \(k\), a proper geometrically integral group scheme of dimension one whose affine part and whose points, with their group law, are those given by the equation.
-The separate Lean project \texttt{Weierstrass} constructs this model.
+In this section \(D=(-1,-1)_F\), \(k\) is the residue field of the ring of integers of \(\Qtwobar\), an algebraic closure of \(\F_2\), and \(E\) is the projective cubic curve \(y^2+y=x^3\) over \(k\), with its group law.
 
-The lettering \textbf{I.1} to \textbf{I.4} is that of the earlier revision, in which there were four hypotheses.
-The statements which were \textbf{I.2} and \textbf{I.4} are now theorems of Lean for the objects which occur in the proof, and they are described at the end of this section.
+There are two Lean proofs of Theorem~A, with different hypotheses.
+The ordinary build proves \leanw{TheoremA}{with\_weierstrass\_all\_levels}, whose two geometric hypotheses were described in the previous revision of this note: the first is the Riemann--Roch formula for ample line bundles together with the index theorem for every line bundle \(L\) with \(\chi(L)\ne0\), with respect to an ample line bundle \(H\), and the second is the existence of the Picard scheme and the dual.
+The second proof, \leanp{CubicTheoremA}{all\_levels\_from\_unsplit\_index}, also uses Lean libraries from outside the project; the file \texttt{ExternalLean.md} in the repository says which.
+It has one geometric hypothesis, and it is the proof described here.
+The theorem states that, for a right hermitian form over \(D\) in at least three variables with the signature of \S~\ref{sec:groups} and every faithful model \(\mathcal G\) of its isometry group, the congruence kernel \(C\) and its abelianization are infinite, and that the Weil representations modulo \(2\) occur in the completed cohomology in the sense of Theorem~A.
 
-A \emph{group variety} below is a group scheme \(X\) over \(k\) which is proper and integral.
-Such an \(X\) is an abelian variety \cite[Tag 047P]{Stacks}, \cite[Chapter~I, Corollary~1.4 and Theorem~6.4]{MilneAV}, but smoothness, commutativity and projectivity are not part of the Lean hypotheses unless they are mentioned.
-For a line bundle \(L\) on \(X\) we write \(\chi(L)\) for its Euler characteristic, defined by Zariski sheaf cohomology, and \(t_x\) for translation by a point \(x\).
-Line bundles on a scheme are taken up to isomorphism, with tensor product and pullback.
-
-\begin{hyp}{I.3}\label{hyp:I3}\leavevmode
+Let \(X=E^n\).
+A line bundle \(L\) on \(X\) is \emph{symmetric} if \([-1]^*L\simeq L\).
+We write \(\chi(L)\) for the Euler characteristic of \(L\), defined by Zariski sheaf cohomology, \(X^\vee\) for the dual of \(X\), and
+\[\varphi_L:X\to X^\vee,\qquad x\mapsto t_x^*L\otimes L^{-1},\]
+for the polarization map of \(L\), where \(t_x\) is translation by \(x\).
+Let \(L\) and \(H\) be symmetric line bundles on \(X\), with \(H\) ample and generated by its global sections.
+The pair \((L,H)\) \emph{splits} if there are
 \begin{enumerate}
-\item\label{hyp:I3:poincare} Let \(X\) be a commutative group variety. There are a scheme \(Z\) over \(k\), separated and locally of finite type, and a line bundle \(\mathcal P\) on \(X\times Z\), with the following property: for every scheme \(Y\) over \(k\) and every line bundle \(M\) on \(X\times Y\), there is a unique morphism \(f:Y\to Z\) over \(k\) such that \(M\) is isomorphic to the tensor product of \((1\times f)^*\mathcal P\) with the pullback of a line bundle on \(Y\).
-\item\label{hyp:I3:dual} Let \(X\) be a group variety, and let \((Z,\mathcal P)\) be a pair with the universal property of~\ref{hyp:I3:poincare} for \(X\). There is a group variety \(X^\vee\) of the same dimension as \(X\) and a closed immersion \(j:X^\vee\to Z\), such that \(x\mapsto\mathcal P|_{X\times j(x)}\) is an isomorphism of groups from \(X^\vee(k)\) to the group of line bundles \(L\) on \(X\) with \(t_x^*L\simeq L\) for all \(x\in X(k)\).
+\item an endomorphism \(f\) of \(X\) which is a composite of finitely many isogenies \(X\to X\), each of which is either \'etale of odd degree or of degree two (the identity is allowed);
+\item a decomposition \(X\simeq X_1\times X_2\), in which \(X_1\) and \(X_2\) are powers of \(E\) of dimension less than \(n\);
+\item symmetric line bundles \(L_1,H_1\) on \(X_1\) and \(L_2,H_2\) on \(X_2\), with \(H_1\) and \(H_2\) ample and generated by their global sections,
 \end{enumerate}
-\end{hyp}
-
-Part~\ref{hyp:I3:poincare} is \lean{PoincareRepresentability}{poincareExistence}; the property of \(M\) is \lean{PicardFamilyTwist}{FamilyTwist}.
-The schemes \(Y\) are arbitrary, and need not be reduced or Noetherian.
-Part~\ref{hyp:I3:dual} is the field \texttt{dual} of \lean{AmpleInputs}{AmpleInputs}, that is, \lean{DualDegreeExtension}{HasDual}, which asserts the existence of a \lean{DualVarietyPoints}{DualVariety}; the closed immersion is \lean{ClosedDual}{closedDual}.
-In Lean, part~\ref{hyp:I3:dual} is stated for every choice of universal family for line bundles on \(X\), \(X^2\) and \(X^3\) (\texttt{PicardProducts}), which Lean constructs from part~\ref{hyp:I3:poincare} when \(X\) is commutative.
-The source for~\ref{hyp:I3:poincare} is \cite[Theorem~4.8 and Exercise~4.3]{Kleiman}; it applies because \(X\) is projective and geometrically integral with a rational point, the origin.
-The theorem on the sheafified Picard functor alone would not give the statement for all \(Y\).
-The sources for~\ref{hyp:I3:dual} are \cite[Chapter~VI, 6.18--6.19, and Chapter~VII, 7.21--7.22]{GeerMoonen}: the identity component of the Picard scheme is an abelian variety of the same dimension, it is closed, and its points are the translation-invariant classes.
-Lean deduces that, for a line bundle \(L\) on \(X\), there is a unique homomorphism \(\varphi_L:X\to X^\vee\) which is \(x\mapsto t_x^*L\otimes L^{-1}\) on points.
+such that \(f^*L\simeq L_1\boxtimes L_2\) and \(f^*H\simeq H_1\boxtimes H_2\), where \(\boxtimes\) is the tensor product of the pullbacks from the two factors.
 
 \begin{hyp}{I.1}\label{hyp:I1}
-Let \(X\) be a group variety which has an ample line bundle.
-\begin{enumerate}
-\item\label{hyp:I1:rr} For every dual \(X^\vee\) of \(X\) as in Hypothesis~\ref{hyp:I3}\ref{hyp:I3:dual} and every ample line bundle \(L\) on \(X\),
-\[\chi(L)^2=\deg\varphi_L,\]
-where the degree of a finite flat surjective morphism is its rank, so that it includes the inseparable degree.
-\item\label{hyp:I1:index} Let \(H\) be an ample line bundle on \(X\), let \(L\) be any line bundle on \(X\), and let \(P\) be a polynomial with real coefficients such that \(P(n)=\chi\left(L\otimes H^n\right)\) for all integers \(n\ge0\). If \(P(0)\ne0\), then \(H^i(X,L)=0\) for all \(i\) different from the number of positive real roots of \(P\), counted with multiplicity.
-\end{enumerate}
+Let \(n\ge2\) and \(X=E^n\).
+Let \(H\) be a symmetric ample line bundle on \(X\) which is generated by its global sections, and let \(L\) be a symmetric line bundle on \(X\) which is not ample, such that the pair \((L,H)\) does not split.
+Let \(P\) be a polynomial with real coefficients such that \(P(m)=\chi\left(L\otimes H^m\right)\) for all integers \(m\ge0\), and suppose that \(P(0)\ne0\).
+Then \(H^i(X,L)=0\) for every \(i\) with \(1\le i\le n\) which is different from the number of positive real roots of \(P\), counted with multiplicity.
 \end{hyp}
 
-The Lean statement is \lean{AmpleInputs}{AmpleLaws}, with part~\ref{hyp:I1:rr} defined in \lean{AmpleEulerSquares}{ampleRR}.
-The source for~\ref{hyp:I1:rr} is \cite[Chapter~IX, 9.11]{GeerMoonen}, which gives the formula for every line bundle, ample or not.
-The source for~\ref{hyp:I1:index} is \cite[Chapter~IX, 9.14 and~9.25]{GeerMoonen}; note that the nondegeneracy of \(L\) which is needed there follows from \(P(0)\ne0\) by the formula of 9.11 for all line bundles, and not from part~\ref{hyp:I1:rr}.
+The Lean statement is \leanp{PowerInduction}{UnsplitIndexOnPowers}, and the definition of a pair which splits is \leanp{SplitIndex}{SplitPair}.
+The source is the index theorem \cite[Chapter~IX, 9.14 and~9.25]{GeerMoonen}, which gives the vanishing for every line bundle \(L\) with \(\chi(L)\ne0\) on every abelian variety, in every degree, and with no condition on \(H\) other than ampleness.
+The nondegeneracy of \(L\) which is needed there follows from \(P(0)=\chi(L)\ne0\) by the formula \(\chi(L)^2=\deg\varphi_L\) \cite[Chapter~IX, 9.11]{GeerMoonen}.
 
-The line bundle of index one which is used in the proof of Theorem~A is not ample.
-From Hypotheses~\ref{hyp:I1} and~\ref{hyp:I3}, Lean proves what is needed for it and for the other objects of the proof, namely:
-the formula \(\chi(L)^2=\deg\varphi_L\) for all line bundles on a group variety which has a principal polarization and on which multiplication by \(n\) has degree \(n^{2\dim X}\) (\lean{AmpleToPrincipalRR}{principal\_rr});
-the finiteness of the cohomology of line bundles and the polynomiality of \(n\mapsto\chi\left(L\otimes H^n\right)\);
-that the endomorphism ring of the cubic curve has rank at most \(4\) over \(\Z\) (\lean{CurveEndRankProof}{curveEnd.rank\_bound});
-that the degree of a homomorphism is unchanged by passing to the dual, and the degrees of the homomorphisms which occur;
-and the formula \(\chi(f^*L)=\deg(f)\,\chi(L)\) for the finite \'etale covers \(f\) which occur (\lean{AmpleCoverRR}{transfer\_rr}, \lean{PicardIndexInputs}{PicardIndexInputs}).
-In the earlier revision these were part of Hypothesis~\textbf{I.1}.
+The rest of the index theorem, as far as it is used, is proved in Lean, in the files of the directory \texttt{PicardComparison} named below.
+For a pair which splits, the vanishing is reduced to the corresponding statements for the pairs \((L_1,H_1)\) and \((L_2,H_2)\) on the two smaller factors, by induction on \(n\); if one of these smaller pairs does not split and satisfies the conditions of Hypothesis~\ref{hyp:I1}, the proof invokes the hypothesis for that pair.
+The reduction uses three facts: the cohomology of an external product of line bundles whose cohomology is concentrated in degrees \(r\) and \(s\) is concentrated in degree \(r+s\) (\leanp{RowProduct}{RowProduct}), the Euler polynomials multiply, so that the numbers of positive roots add (\leanp{EulerExternal}{EulerExternal}), and concentration in one degree descends along the isogenies allowed in \(f\) (\leanp{DoubleDescent}{DoubleDescent}).
+A splitting of \(L\) alone does not suffice for this, since it need not be a splitting of \(H\).
+The vanishing of \(H^0(X,L)\) when \(P\) has a positive root is proved for all \(n\) (\leanp{SectionIndex}{SectionIndex}), and the whole statement is proved for \(n=1\) (\leanp{CurveIndex}{CurveIndex}).
+If \(L\) is ample and symmetric, then its higher cohomology vanishes and \(P\) has no positive root (\leanp{AmpleTrace}{AmpleTrace}, \leanp{AmpleRoots}{AmpleRoots}).
+The restriction to symmetric \(L\) loses nothing: if \(\chi(L)\ne0\), then a translate of \(L\) is symmetric, and it has the same cohomology and the same polynomial \(P\) (\leanp{TranslateIndex}{TranslateIndex}).
 
-The statement which was Hypothesis~\textbf{I.2} is now \lean{FreeQuotientExistence}{proved\_separable\_quotients}: if \(Y\) is a commutative group variety and \(U\subset Y(k)\) is a finite subgroup, then there are a group variety \(Z\) and a homomorphism \(Y\to Z\) which is \'etale and surjective and whose kernel on \(k\)-points is \(U\).
-This is the quotient by a finite group of points, also when its order is even; quotients by arbitrary finite group schemes are not constructed, and are not needed.
+The other geometric statements which were hypotheses in earlier revisions are now proved in Lean.
+The formula \(\chi(L)^2=\deg\varphi_L\), which with the index theorem made up Hypothesis~\textbf{I.1}, is proved for every line bundle on every power of \(E\), including those with \(\chi(L)=0\), and the degree includes the inseparable degree (\leanp{CubicRRModel}{CubicRRModel}).
+Hypothesis~\textbf{I.3} had two parts.
+The first was the existence, for a proper integral commutative group scheme \(X\) over \(k\), of a scheme \(Z\), separated and locally of finite type, and a line bundle \(\mathcal P\) on \(X\times Z\) such that every line bundle on \(X\times Y\), for every scheme \(Y\) over \(k\), is isomorphic to the tensor product of \((1\times f)^*\mathcal P\) with the pullback of a line bundle on \(Y\), for a unique \(f:Y\to Z\); this is now \leanp{Poincare}{poincare\_proved}.
+The second was the existence of the dual: a proper integral group scheme \(X^\vee\) of the same dimension as \(X\), with a closed immersion into \(Z\), whose points are the line bundles on \(X\) which are invariant under translation; this is now \leanp{DualExistence}{hasDual\_proved}.
+Hypothesis~\textbf{I.2} is \lean{FreeQuotientExistence}{proved\_separable\_quotients}: if \(Y\) is a proper integral commutative group scheme over \(k\) and \(U\subset Y(k)\) is a finite subgroup, then there are a proper integral group scheme \(Z\) and a homomorphism \(Y\to Z\) which is \'etale and surjective and whose kernel on \(k\)-points is \(U\).
+Hypothesis~\textbf{I.4} concerned the commutator pairing on the kernel \(K\) of \(\varphi_L\) when \(K\) is finite and local; the proof uses only that a nonzero tangent vector of \(K\) at the origin is separated from zero by its pairing with the universal point of \(K\), and Lean proves this for the line bundle which occurs (\lean{ThetaOddStabilizer}{DualVariety.detects\_stabilizer}).
+The general statement that the pairing identifies \(K\) with its Cartier dual \cite[Lemma~2.8]{Shin} is stronger, and it is not proved in Lean.
 
-The statement which was Hypothesis~\textbf{I.4} concerned the theta group of a line bundle \(L\) for which the group scheme \(K=\ker\varphi_L\) is finite and local: the commutator pairing on \(K\) separates points over every \(k\)-algebra.
-The proof of Theorem~A uses only that a nonzero tangent vector of \(K\) at the origin is separated from zero by its pairing with the universal point of \(K\).
-Lean proves this for the line bundle on the quotient by a subgroup of odd order which occurs in the proof (\lean{ThetaOddStabilizer}{DualVariety.detects\_stabilizer}).
-The general statement, that the pairing identifies \(K\) with its Cartier dual \cite[Lemma~2.8]{Shin}, is stronger, and it is not proved in Lean.
-
-Finally, there is one comparison in Theorem~A which is outside Lean.
-The Weil representation modulo \(2\) of the Lean statement is defined directly on the space of locally constant functions with compact support and values in \(k\).
-Lean proves that it is the reduction of every action in characteristic zero, on the functions with values in \(\Qtwobar\), of a group mapping onto the symplectic group whose kernel acts by signs and which is compatible with the Heisenberg group (\lean{WeilIsometry}{SignedAction}).
-That such an action exists, so that the representation of the Lean statement is the reduction modulo \(2\) of the Weil representation in the usual sense, is not proved in Lean; see \cite[\S0A, Propositions~3.2 and~4.3, Theorem~C(d)]{Trias}.
+Finally, the Weil representation modulo \(2\) of the Lean statement is defined directly on the space of locally constant functions with compact support and values in \(k\).
+In the previous revision its identification with the reduction of the Weil representation in characteristic zero depended on the existence of the latter, which was not proved in Lean.
+The second proof includes this: at every odd place it constructs the Weil representation on functions with values in \(\Qtwobar\), as a representation of a double cover of the symplectic group, and proves that its reduction is the representation of the statement (\leanc{TheoremALifts}{realizedIntegralModel}).
 
 \bibliographystyle{amsalpha}
 \bibliography{Assumptions}

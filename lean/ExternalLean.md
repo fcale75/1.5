@@ -26,8 +26,7 @@ The letters below refer to the [hypotheses](Assumptions.tex).
   double cover at every odd place and the reduction formula. I compiled the 132
   external files and the nine comparison files. All five final theorems report
   only propext, Classical.choice and Quot.sound. The last paragraph of
-  Assumptions.tex describes the ordinary build before adding this optional proof.
-  This comparison is separate from the two geometric hypotheses.
+  [Assumptions.tex](Assumptions.tex) describes this construction.
 * **I.3, Picard scheme.** The [gluing theorem](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/NumberTheory/Transcendence/PeriodRelations/Picard/Moduli/Gluing.lean#L197-L209)
   represents the entire Picard functor modulo twists, including families over
   nonreduced schemes in characteristic two. [Poincare.lean](PicardComparison/Poincare.lean)
@@ -109,8 +108,8 @@ compatibility is available. The integral comparison at 2 is separate.
 
 **Change made to G.** [PrincipalInertia](ACSP/HilbertAuxiliaryInertia.lean)
 now requires the formula only at [degree-one places away from 2](ACSP/ParityFrobenius.lean),
-with the rational prime fixed by the place. The corresponding paragraph in
-Assumptions.tex still states the earlier, stronger sufficient hypothesis.
+with the rational prime fixed by the place. This is Hypothesis G(3) in
+[Assumptions.tex](Assumptions.tex).
 The separate semistable and integral comparison theorems at 2 are unchanged.
 The modified file and its first application were compiled from source.
 Lean's kernel then rechecked 2,295 declarations from the 157 affected modules,

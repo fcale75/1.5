@@ -27,7 +27,7 @@ Each takes a few seconds. The Magma files need Magma; the C++ programs need only
 
 The [Lean project](lean/) contains proofs of Theorems A, B and C from stated hypotheses, the Hurwitz presentations, simple connectivity and the cohomology towers. The [guide to the proofs](lean/LeanSummary.pdf) shows which steps are checked in Lean and which results are assumed. [LaTeX source](lean/LeanSummary.tex)
 
-The [current assumptions](lean/assumptions.txt) and [source comparison](lean/ExternalLean.md) record the subsequent reductions. The [external hypotheses for Theorems A and B](lean/Assumptions.pdf) give the precise statements used in Lean revision `d19eac0` and their references in the literature. [LaTeX source](lean/Assumptions.tex) · [Bibliography](lean/Assumptions.bib)
+The [current assumptions](lean/assumptions.txt) and [source comparison](lean/ExternalLean.md) summarize the remaining inputs and the Lean libraries used. The [external hypotheses for Theorems A and B](lean/Assumptions.pdf) give the precise statements used in Lean revision [`6b9b579`](https://github.com/fcale75/1.5/tree/6b9b579b089cc5cb90430ffcc095ad1cb6c285a1/lean) and their references in the literature. [LaTeX source](lean/Assumptions.tex) · [Bibliography](lean/Assumptions.bib)
 
 ## To come
 
