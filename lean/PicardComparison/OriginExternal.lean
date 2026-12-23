@@ -51,14 +51,13 @@ variable [CharP k 2]
 
 theorem chi_external_ample (u : Y ⟶ X) (v : Y ⟶ Z) (sq : IsPullback u.left v.left X.hom Z.hom)
     (a : A) (b : T) (ax : ample (P.rep a)) (az : ample (R.rep b))
-    (ay : HasAmple Y) (ix : SymmetricIndex X) (iz : SymmetricIndex Z)
-    (nx : chi P a ≠ 0) (nz : chi R b ≠ 0) :
+    (ay : HasAmple Y) :
     chi Q (P.pullClass Q u.left a + R.pullClass Q v.left b) = chi P a * chi R b := by
   obtain ⟨p,hp⟩ := euler_line (P := P) ⟨_,ax⟩ a 0
   obtain ⟨r,hr⟩ := euler_line (P := R) ⟨_,az⟩ b 0
   obtain ⟨q,hq⟩ := euler_line (P := Q) ay (P.pullClass Q u.left a + R.pullClass Q v.left b) 0
-  obtain ⟨m,hm⟩ := eventually_atTop.1 ((index_vanishing P ix a ax nx).and
-    (index_vanishing R iz b az nz))
+  obtain ⟨m,hm⟩ := eventually_atTop.1 ((serre_vanishing P a ax).and
+    (serre_vanishing R b az))
   have eq : q = p * r := by
     apply agree_large m
     intro n hn

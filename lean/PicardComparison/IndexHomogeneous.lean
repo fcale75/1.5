@@ -1,6 +1,6 @@
 import IndexMonomial
 
-/-! # Euler homogeneity from the index theorem and the degree of [3] -/
+/-! # Euler homogeneity from Serre vanishing and the degree of [3] -/
 namespace ACSP.Polarization.Snapper
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonObj
 open Inversion Inversion.ProjectivePair.Cech LocalFrameMap PicardSystem Euler
@@ -11,18 +11,18 @@ variable {k : Type} [Field k] [CharP k 2] [IsAlgClosed k]
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X]
     [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left]
     {A : Type} [AddCommGroup A] {P : PicardSystem X.left A} {S : PicardProducts X}
-    (D : DualVariety P S) (idx : SymmetricIndex X)
+    (D : DualVariety P S)
 attribute [local instance] PicardProducts.c PicardProducts.a DualVariety.grp
   DualVariety.proper DualVariety.integral DualVariety.groupW
 
 
-include S idx in
+include S in
 theorem symmetric_ray (dg : threeDegree X) (a : A)
     (amp : ample (P.rep a)) (sym : P.pullClass P (inverseMap X) a = a)
     (n : ℕ) (hn : 0 < n) :
     chi P (n • a) = chi P a * (n:ℤ)^numericalDimension X := by
   by_cases nz : chi P a ≠ 0
-  · exact symmetric_exponent (P := P) (S := S) idx dg a amp sym nz n
+  · exact symmetric_exponent (P := P) (S := S) dg a amp sym nz n
   rw [not_ne_iff.mp nz,zero_mul]
   by_contra bad
   obtain ⟨p,hp⟩ := euler_line (P := P) ⟨_,amp⟩ a 0
@@ -32,7 +32,7 @@ theorem symmetric_ray (dg : threeDegree X) (a : A)
     apply agree_large 0
     intro t _
     rw [eval_comp,eval_mul,eval_C,eval_X,← Nat.cast_mul,hp,Nat.mul_comm,← smul_smul,
-      symmetric_exponent (S := S) idx dg _ (ample_power P _ amp n hn)
+      symmetric_exponent (S := S) dg _ (ample_power P _ amp n hn)
         (by rw [map_nsmul,sym]) bad,eval_mul,eval_C,eval_pow,eval_X,Int.cast_mul,Int.cast_pow,
       Int.cast_natCast]
   have e := congrArg (fun q : Polynomial ℝ => q.eval (n:ℝ)⁻¹) eq
@@ -41,17 +41,17 @@ theorem symmetric_ray (dg : threeDegree X) (a : A)
   simp only [eval_comp,eval_mul,eval_C,eval_X,mul_inv_cancel₀ hn',z,eval_pow] at e
   exact mul_ne_zero (Int.cast_ne_zero.mpr bad) (pow_ne_zero _ (inv_ne_zero hn')) e.symm
 
-include D idx in
+include D in
 theorem ample_index_homogeneous (dg : threeDegree X) (a : A) (amp : ample (P.rep a))
     (n : ℕ) (hn : 0 < n) :
     chi P (n • a) = chi P a * (n:ℤ)^numericalDimension X := by
   obtain ⟨b,f,sym,am⟩ := symmetric_choice D a
-  have eq := symmetric_ray (S := S) idx dg _ (am amp) sym n hn
+  have eq := symmetric_ray (S := S) dg _ (am amp) sym n hn
   rw [nsmul_add,add_comm (n • a),chi_fixed D ⟨_,amp⟩ _ (n • b) (fun x => by rw [map_nsmul,f]),
     add_comm a b,chi_fixed D ⟨_,amp⟩ _ b f] at eq
   exact eq
 
-include D idx in
+include D in
 theorem index_homogeneous (dg : threeDegree X) (h : A) (amp : ample (P.rep h)) :
     homogeneous P := by
   have := QuasiCompact.compactSpace_of_compactSpace X.hom
@@ -64,7 +64,7 @@ theorem index_homogeneous (dg : threeDegree X) (h : A) (amp : ample (P.rep h)) :
       apply agree_large m
       intro t ht
       rw [hp,eval_mul,eval_C,hq,smul_comm t n h,← nsmul_add]
-      exact_mod_cast ample_index_homogeneous D idx dg _ (large t ht) n hn
+      exact_mod_cast ample_index_homogeneous D dg _ (large t ht) n hn
     have t := hp 0
     rw [e,eval_mul,eval_C,hq,zero_smul,zero_add,zero_smul,zero_add] at t
     exact_mod_cast t.symm

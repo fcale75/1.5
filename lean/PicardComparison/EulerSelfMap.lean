@@ -16,7 +16,7 @@ variable {k : Type} [Field k] [CharP k 2] [IsAlgClosed k]
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X]
     [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left]
     {A : Type} [AddCommGroup A] {P : PicardSystem X.left A} {S : PicardProducts X}
-    (D : DualVariety P S) (idx : SymmetricIndex X)
+    (D : DualVariety P S)
 attribute [local instance] PicardProducts.c PicardProducts.a DualVariety.grp
   DualVariety.proper DualVariety.integral DualVariety.groupW
 
@@ -25,7 +25,7 @@ def hasComplements (X : Over (Spec (CommRingCat.of k))) [GrpObj X] : Prop :=
   ∀ (f : X ⟶ X) [IsMonHom f] [IsFinite f.left],
     ∃ (g : X ⟶ X) (_ : IsMonHom g) (m : ℕ), 0 < m ∧ g ≫ f = (𝟙 X)^m ∧ f ≫ g = (𝟙 X)^m
 
-include D idx in
+include D in
 theorem scale_self (amp : HasAmple X) (deg : dilation X) (comp : hasComplements X)
     (f : X ⟶ X) [IsMonHom f] (a : A) :
     chi P (P.pullClass P f.left a) = (degree f.left : ℤ) * chi P a := by
@@ -34,7 +34,7 @@ theorem scale_self (amp : HasAmple X) (deg : dilation X) (comp : hasComplements 
   obtain ⟨_,G,_,R,w,_,aw⟩ := amp
   obtain ⟨h,⟨i⟩⟩ := P.onto (R.rep w) (R.line w)
   have ah : ample (P.rep h) := ⟨G,_,R,w,⟨i.symm⟩,aw⟩
-  have hom := index_homogeneous D idx (deg 3 (by decide)) h ah
+  have hom := index_homogeneous D (deg 3 (by decide)) h ah
   by_cases fin : IsFinite f.left
   · by_cases nz : ∃ b, chi P b ≠ 0
     · obtain ⟨b,hb⟩ := nz
@@ -42,7 +42,7 @@ theorem scale_self (amp : HasAmple X) (deg : dilation X) (comp : hasComplements 
       have non : chi P (P.pullClass P f.left (P.pullClass P g.left b)) ≠ 0 := by
         rw [← P.pull_comp P P,← Over.comp_left,fg,chi_multiple D hom ax]
         exact mul_ne_zero (by positivity) hb
-      exact continue_ample_scale ax _ _ (complementary_ample D idx hom deg f g m pos gf)
+      exact continue_ample_scale ax _ _ (complementary_ample D hom deg f g m pos gf)
         b hb _ non a
     push Not at nz
     rw [nz,nz,mul_zero]

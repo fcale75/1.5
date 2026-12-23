@@ -82,13 +82,13 @@ theorem euler_of_cut (dim : numericalDimension X = 1) (fin : lineFinite X)
 variable {P} {u : Multiplicative (Points k) ≃* (Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ X)}
     {S : PicardProducts X}
 
-theorem origin_value (O : OriginClass u P) (D : DualVariety P S) (idx : SymmetricIndex X)
+theorem origin_value (O : OriginClass u P) (D : DualVariety P S)
     (dim : numericalDimension X = 1) (am : ample (P.rep O.base))
     (charts : curveCharts u P.rep O.base) : chi P O.base = 1 := by
   have dg : threeDegree X := by
     unfold threeDegree
     rw [dim,pow_one,odd_cubic u 3 (by decide)]
-  have hom := index_homogeneous D idx dg _ am
+  have hom := index_homogeneous D dg _ am
   obtain ⟨s,cut⟩ := chart_divisor O S charts
   exact euler_of_cut P dim (Finiteness.line_finite X am) hom _ cut
 

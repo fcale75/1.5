@@ -16,7 +16,7 @@ variable {k : Type} [Field k] [CharP k 2] [IsAlgClosed k]
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X]
     [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left]
     {A : Type} [AddCommGroup A] {P : PicardSystem X.left A} {S : PicardProducts X}
-    (D : DualVariety P S) (idx : SymmetricIndex X)
+    (D : DualVariety P S)
 attribute [local instance] PicardProducts.c PicardProducts.a DualVariety.grp
   DualVariety.proper DualVariety.integral DualVariety.groupW
 

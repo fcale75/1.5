@@ -26,7 +26,7 @@ variable [GrpObj (X ⊗ X)] [IsProper (X ⊗ X).hom] [AlgebraicGeometry.IsIntegr
 variable {P S} (D : DualVariety P S)
 attribute [local instance] DualVariety.grp DualVariety.proper DualVariety.integral DualVariety.groupW
 
-theorem rr_from_cross (idx : SymmetricIndex X)
+theorem rr_from_cross
     (h : A) (pr : (invariants k).principal (X := X) (P.rep h))
     (fixed : P.pullClass P (inverseMap X) h = h) (unit : chi P h ^ 2 = 1)
     (scale : ∀ g : X ⟶ X, IsMonHom g →
@@ -34,8 +34,7 @@ theorem rr_from_cross (idx : SymmetricIndex X)
       (degree g.left : ℤ) * chi Q (crossClass P Q h))
     (a : A) (am : ample (P.rep a)) (sym : P.pullClass P (inverseMap X) a = a) :
     chi P a ^ 2 = (degree (D.polar a).left : ℤ) := by
-  have nz : chi P h ≠ 0 := fun e => by rw [e] at unit; norm_num at unit
-  have sq := cross_square P Q S idx h pr.1 fixed nz
+  have sq := cross_square P Q S
   obtain ⟨g,hg,fac⟩ := polar_factor D h a pr
   have eq := scale g hg
   rw [cross_pull Q D h a g fac,degree_normalization D h a pr g fac] at eq

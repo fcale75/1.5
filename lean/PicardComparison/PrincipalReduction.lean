@@ -24,9 +24,7 @@ open Inversion.Index
 variable {P S} (D : DualVariety P S)
 attribute [local instance] DualVariety.grp DualVariety.proper DualVariety.integral DualVariety.groupW
 
-theorem rr_from_principal (idx : SymmetricIndex X)
-    (sq : ∀ [IsProper (X ⊗ X).hom] [AlgebraicGeometry.IsIntegral (X ⊗ X).left],
-      HasAmple (X ⊗ X) → SymmetricIndex (X ⊗ X))
+theorem rr_from_principal
     (deg : dilation X) (comp : hasComplements (X ⊗ X))
     (h : A) (pr : (invariants k).principal (X := X) (P.rep h))
     (fixed : P.pullClass P (inverseMap X) h = h) (unit : chi P h ^ 2 = 1) :
@@ -45,10 +43,10 @@ theorem rr_from_principal (idx : SymmetricIndex X)
       apply CartesianMonoidalCategory.hom_ext
       · rw [Category.assoc,secondMap,CartesianMonoidalCategory.lift_fst]
       · rw [Category.assoc,secondMap,CartesianMonoidalCategory.lift_snd,← Category.assoc,one_comp,one_comp]
-    rw [scale_self F (sq amp) amp (square_dilation deg) comp,second_degree]
+    rw [scale_self F amp (square_dilation deg) comp,second_degree]
   intro a am
   obtain ⟨b,f,sym,am'⟩ := symmetric_choice D a
-  have eq := rr_from_cross R D idx h pr fixed unit scale _ (am' am) sym
+  have eq := rr_from_cross R D h pr fixed unit scale _ (am' am) sym
   rw [polar_fixed_add D a b f,add_comm a,chi_fixed D ⟨_,am⟩ _ b f] at eq
   exact eq
 

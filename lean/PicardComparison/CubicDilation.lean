@@ -1,5 +1,5 @@
 import CubicMultiplication
-import EulerSelfMap
+import EulerComplement
 
 /-! # The degree of multiplication from one nonzero Euler value
 
@@ -23,15 +23,15 @@ variable {A : Type} [AddCommGroup A] {P : PicardSystem X.left A}
     {S : PicardProducts X} (D : DualVariety P S)
 
 include D u in
-theorem cubic_degrees (idx : SymmetricIndex X) (dim : numericalDimension X = 1)
+theorem cubic_degrees (dim : numericalDimension X = 1)
     (a : A) (am : ample (P.rep a)) (nz : chi P a ≠ 0)
     (sq : ∃ d : ℕ, degree ((𝟙 X)^2).left = d^2) : dilation X := by
   have := PrimeProduct.commutes X 2
   have dg : threeDegree X := by
     unfold threeDegree
     rw [dim,pow_one,odd_cubic u 3 (by decide)]
-  have hom := index_homogeneous D idx dg a am
-  have pos := index_pos idx hom a am nz
+  have hom := index_homogeneous D dg a am
+  have pos := index_pos hom a am nz
   have two : degree ((𝟙 X)^2).left = 4 := by
     let f := (𝟙 X)^2
     have mf := power_hom (X := X) 2
@@ -41,7 +41,7 @@ theorem cubic_degrees (idx : SymmetricIndex X) (dim : numericalDimension X = 1)
     have h : chi P (P.pullClass P f.left a) = 4 * chi P a := by
       rw [show f = (𝟙 X)^2 from rfl,chi_multiple D hom ⟨_,am⟩,dim]
       norm_num
-    have bound := flat_lower_euler idx hom f a am nz (by rw [h]; positivity)
+    have bound := flat_lower_euler hom f a am nz (by rw [h]; positivity)
     rw [h] at bound
     have le : degree f.left ≤ 4 := by exact_mod_cast le_of_mul_le_mul_right bound pos
     have notOne : degree f.left ≠ 1 := by

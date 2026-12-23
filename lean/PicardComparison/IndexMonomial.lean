@@ -18,7 +18,7 @@ variable {k : Type} [Field k] [CharP k 2] [IsAlgClosed k]
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X]
     [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left]
     {A : Type} [AddCommGroup A] {P : PicardSystem X.left A} {S : PicardProducts X}
-    (D : DualVariety P S) (idx : SymmetricIndex X)
+    (D : DualVariety P S)
 attribute [local instance] PicardProducts.c PicardProducts.a DualVariety.grp
   DualVariety.proper DualVariety.integral DualVariety.groupW
 
@@ -26,13 +26,13 @@ attribute [local instance] PicardProducts.c PicardProducts.a DualVariety.grp
 def threeDegree (X : Over (Spec (CommRingCat.of k))) [GrpObj X] : Prop :=
   degree ((𝟙 X)^3 : X ⟶ X).left = (3 ^ numericalDimension X)^2
 
-include S idx in
+include S in
 theorem symmetric_exponent (dg : threeDegree X) (a : A)
     (amp : ample (P.rep a)) (sym : P.pullClass P (inverseMap X) a = a)
     (nz : chi P a ≠ 0) (n : ℕ) :
     chi P (n • a) = chi P a * (n:ℤ)^numericalDimension X := by
   have := PrimeProduct.commutes X 2
-  obtain ⟨r,hr⟩ := symmetric_monomial P S a amp sym (index_vanishing P idx _ amp nz)
+  obtain ⟨r,hr⟩ := symmetric_monomial P S a amp sym (serre_vanishing P _ amp)
   let j : OddIndex := ⟨3,by decide⟩
   let f := (𝟙 X)^j.n
   have et := SquareZero.odd_etale_reduced X
@@ -50,8 +50,8 @@ theorem symmetric_exponent (dg : threeDegree X) (a : A)
     ring
   have up := non (m*9) (by positivity)
   obtain ⟨scale,_⟩ := monomial_scale P P finite finite _ _ _ bd up
-    (index_vanishing P idx _ (ample_power P _ amp _ (by positivity)) up)
-    (index_vanishing P idx _ (ample_power P _ amp m hm) (non m hm)) (power _) (power _)
+    (serre_vanishing P _ (ample_power P _ amp _ (by positivity)))
+    (serre_vanishing P _ (ample_power P _ amp m hm)) (power _) (power _)
   have deg : degree f.left = 9 ^ numericalDimension X := by
     change degree ((𝟙 X)^3 : X ⟶ X).left = _
     rw [show degree ((𝟙 X)^3 : X ⟶ X).left = _ from dg,← pow_mul,Nat.mul_comm,pow_mul]

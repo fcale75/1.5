@@ -15,7 +15,7 @@ variable {k : Type} [Field k] [CharP k 2] [IsAlgClosed k]
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X]
     [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left]
     {A : Type} [AddCommGroup A] {P : PicardSystem X.left A} {S : PicardProducts X}
-    (D : DualVariety P S) (idx : SymmetricIndex X)
+    (D : DualVariety P S)
 attribute [local instance] PicardProducts.c PicardProducts.a DualVariety.grp
   DualVariety.proper DualVariety.integral DualVariety.groupW
 
@@ -32,7 +32,7 @@ theorem chi_multiple (hom : homogeneous P) (amp : HasAmple X)
   rw [← fixed,add_comm,← map_add,DualVariety.pull_symmetric_multiple (S := S) _ sym,
     hom,add_comm a b,chi_fixed D amp a b h,Nat.cast_pow,← pow_mul,Nat.mul_comm,pow_mul,_root_.mul_comm]
 
-include D idx in
+include D in
 theorem complementary_ample (hom : homogeneous P) (deg : dilation X)
     (f g : X ⟶ X) [IsMonHom f] [IsMonHom g]
     (m : ℕ) (pos : 0 < m) (gf : g ≫ f = (𝟙 X)^m)
@@ -44,7 +44,7 @@ theorem complementary_ample (hom : homogeneous P) (deg : dilation X)
   have nn : degree g.left * degree f.left ≠ 0 := by rw [total]; positivity
   obtain ⟨fg,bg,sg,_⟩ := of_nonzero (f := g.left) (left_ne_zero_of_mul nn)
   obtain ⟨ff,bf,sf,_⟩ := of_nonzero (f := f.left) (right_ne_zero_of_mul nn)
-  refine le_antisymm ?_ (flat_lower_euler idx hom f a am nz nz')
+  refine le_antisymm ?_ (flat_lower_euler hom f a am nz nz')
   have exact_mul : chi P (P.pullClass P g.left (P.pullClass P f.left a)) =
       (degree g.left : ℤ) * ((degree f.left : ℤ) * chi P a) := by
     rw [← P.pull_comp P P,← Over.comp_left,gf,chi_multiple D hom ⟨_,am⟩,
@@ -54,7 +54,7 @@ theorem complementary_ample (hom : homogeneous P) (deg : dilation X)
     exact mul_ne_zero (Nat.cast_ne_zero.mpr nn) nz
   apply le_of_mul_le_mul_left _ (show 0 < (degree g.left : ℤ) by exact_mod_cast degree_pos g.left)
   rw [← exact_mul]
-  exact flat_lower_euler idx hom g _ (ample_finite_pull P P f.left _ am) nz' nz''
+  exact flat_lower_euler hom g _ (ample_finite_pull P P f.left _ am) nz' nz''
 
 end
 end ACSP.Polarization.Snapper

@@ -12,21 +12,19 @@ variable {k : Type} [Field k] [CharP k 2] [IsAlgClosed k]
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X]
     [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left]
     {A : Type} [AddCommGroup A] {P : PicardSystem X.left A} {S : PicardProducts X}
-    (D : DualVariety P S) (idx : SymmetricIndex X)
+    (D : DualVariety P S)
 attribute [local instance] PicardProducts.c PicardProducts.a DualVariety.grp
   DualVariety.proper DualVariety.integral DualVariety.groupW
 
 
-include idx in
 theorem index_pos (hom : homogeneous P) (a : A) (am : ample (P.rep a)) (nz : chi P a ≠ 0) :
     0 < chi P a := by
-  have ev := high_sections P (Finiteness.line_finite X am) a (index_vanishing P idx a am nz)
+  have ev := high_sections P (Finiteness.line_finite X am) a (serre_vanishing P a am)
   obtain ⟨n,hn,big⟩ := (ev.and (eventually_ge_atTop 1)).exists
   rw [hom] at hn
   have pos : 0 ≤ chi P a * (n:ℤ)^numericalDimension X := hn.symm ▸ Int.natCast_nonneg _
   exact lt_of_le_of_ne (nonneg_of_mul_nonneg_left pos (by positivity)) nz.symm
 
-include idx in
 theorem flat_lower_euler (hom : homogeneous P) (f : X ⟶ X)
     [IsFinite f.left] [Flat f.left] [Surjective f.left]
     (a : A) (am : ample (P.rep a)) (nz : chi P a ≠ 0)
@@ -37,12 +35,10 @@ theorem flat_lower_euler (hom : homogeneous P) (f : X ⟶ X)
   obtain ⟨j,hj,r,bd⟩ := flat_lower_sections P P f fin fin a am
   rw [map_nsmul] at bd
   let b := P.pullClass P f.left a
-  have nzj (c : A) (h : chi P c ≠ 0) : chi P (j • c) ≠ 0 := by
-    rw [hom]; exact mul_ne_zero h (by positivity)
-  have vlo := high_sections P fin _ (index_vanishing P idx _ (ample_power P a am j hj) (nzj _ nz))
-  have vhi := high_sections P fin _ (index_vanishing P idx _ (ample_power P b up j hj) (nzj _ nz'))
-  have ha := index_pos idx hom _ am nz
-  have hb : 0 < chi P b := index_pos idx hom _ up nz'
+  have vlo := high_sections P fin _ (serre_vanishing P _ (ample_power P a am j hj))
+  have vhi := high_sections P fin _ (serre_vanishing P _ (ample_power P b up j hj))
+  have ha := index_pos hom _ am nz
+  have hb : 0 < chi P b := index_pos hom _ up nz'
   have h (n : ℕ) (c : A) : chi P (n • j • c) =
       (chi P c * (n:ℤ)^numericalDimension X) * (j:ℤ)^numericalDimension X := by
     rw [hom,hom];ring

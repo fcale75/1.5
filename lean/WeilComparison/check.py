@@ -39,6 +39,11 @@ POWER_LOCAL = ("DivisiblePolynomial", "EulerInvariant", "SymmetricChoice",
 POWER_TARGETS = ("ACSP.Polarization.lawsOnPowers.toInputs",)
 TRACE_LOCAL = ("QuotientIndex", "TraceDescent")
 TRACE_TARGETS = ("ACSP.Polarization.trace_descent",)
+SERRE_LOCAL = ("HighTwist", "TwistMonomials", "TwistResolution", "CoverVanish",
+               "ChartTensor", "ChartPowers", "UniformSections", "SerreDiagram",
+               "AmpleVanishing")
+SERRE_TARGETS = ("ACSP.Polarization.Finiteness.ample_high",
+                 "ACSP.Polarization.Euler.serre_vanishing")
 SQUARE_LOCAL = ("TensorComparison", "ProductEuler", "SquareMonomial", "SquareChange",
                 "EulerGrid", "SquareFormula", "SquareGeometry", "ShiftedMonomials",
                 "HighVanishing", "MonomialScale", "SquareHomogeneity", "SymmetricScale",
@@ -56,10 +61,12 @@ CUBIC_LOCAL = ("RankFunctions", "FlatLower", "IndexMonomial", "IndexHomogeneous"
                "EulerLower", "EulerComplement", "EulerContinuation", "EulerSelfMap",
                "SquareDegree", "PrincipalReduction", "RankComplement", "MatrixComplement",
                "PowerFan", "SplitCoordinate", "OriginExternal", "OriginInduction",
-               "CubicMultiplication", "CubicDilation", "OriginEulerValue", "CubicLaws")
-CUBIC_TARGETS = ("ACSP.Polarization.IndexOnPowers.products",
+               "CubicMultiplication", "CubicDilation", "OriginEulerValue",
+               "TranslateIndex", "CubicRR", "CubicLaws")
+CUBIC_TARGETS = ("ACSP.Polarization.PairIndexOnPowers.products",
                  "ACSP.Inversion.ProjectivePair.Cech.ample_cubic_of_curve")
-CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_from_index",)
+CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_from_index",
+                   "ACSP.Arithmetic.TheoremA.all_levels_from_symmetric_index")
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -138,6 +145,10 @@ def compile_sources(directory, sources, targets=TARGETS):
             audit(result.stdout, ("ACSP.Polarization.Snapper.cubic_degrees",))
         if name == "OriginEulerValue.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.origin_value",))
+        if name == "TranslateIndex.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.translated_index",))
+        if name == "CubicRR.lean":
+            audit(result.stdout, ("ACSP.Polarization.rr_of_origin",))
         if name == sources[-1]:
             audit(result.stdout, targets)
 
@@ -184,7 +195,12 @@ if __name__ == "__main__":
             descent = stage(directory, args.checkout, here, TRACE_LOCAL, "trace.txt")
             compile_sources(directory, descent, TRACE_TARGETS)
             square = stage(directory, args.checkout, here, SQUARE_LOCAL, "square.txt")
-            compile_sources(directory, square, SQUARE_TARGETS)
+            # HighVanishing supplies the statement shared by both approaches.
+            split = square.index("HighVanishing.lean") + 1
+            compile_sources(directory, square[:split], ("ACSP.Polarization.Euler.image_vanishing",))
+            serre = stage_local(directory, here, SERRE_LOCAL)
+            compile_sources(directory, serre, SERRE_TARGETS)
+            compile_sources(directory, square[split:], SQUARE_TARGETS)
             cubic = stage_local(directory, here, CUBIC_LOCAL)
             compile_sources(directory, cubic, CUBIC_TARGETS)
         if args.theorem_a:
@@ -202,5 +218,7 @@ if __name__ == "__main__":
                 compile_sources(directory, variant, DUAL_A_TARGETS)
                 restricted = stage_local(directory, here, ("PowerTheoremA",))
                 compile_sources(directory, restricted, POWER_A_TARGETS)
+                model = stage_local(directory, here, ("CubicRRModel",))
+                compile_sources(directory, model, ("ACSP.Polarization.cubic_riemann_roch",))
                 normalized = stage_local(directory, here, ("CubicTheoremA",))
                 compile_sources(directory, normalized, CUBIC_A_TARGETS)

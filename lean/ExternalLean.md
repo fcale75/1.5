@@ -5,8 +5,9 @@ The most promising source is [OpenAI’s Lean library](https://github.com/openai
 construction, the Weierstrass curve, and the universal Poincaré bundle.
 [DualExistence.lean](PicardComparison/DualExistence.lean) proves the rest of I.3.
 The [strongest version of Theorem A](PicardComparison/CubicTheoremA.lean)
-uses only the index theorem on powers of the projective cubic y² + y = x³.
-It requires no input on quotients. The proof of Riemann–Roch uses
+uses only the index theorem for symmetric line bundles on powers of the projective cubic y² + y = x³.
+It requires no input on quotients. [Riemann–Roch](PicardComparison/CubicRRModel.lean) is independent of the index theorem. Its proof uses
+[Serre vanishing](PicardComparison/AmpleVanishing.lean),
 [the value at the origin](PicardComparison/OriginEulerValue.lean) and
 [the formula for pullback by endomorphisms](PicardComparison/EulerSelfMap.lean).
 This includes inseparable isogenies.
