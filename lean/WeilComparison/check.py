@@ -52,6 +52,14 @@ POWER_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_with_product_laws",
                    "ACSP.Arithmetic.TheoremA.all_levels_on_powers",
                    "ACSP.Arithmetic.TheoremA.all_levels_with_index_on_powers",
                    "ACSP.Arithmetic.TheoremA.all_levels_with_one_value")
+CUBIC_LOCAL = ("RankFunctions", "FlatLower", "IndexMonomial", "IndexHomogeneous",
+               "EulerLower", "EulerComplement", "EulerContinuation", "EulerSelfMap",
+               "SquareDegree", "PrincipalReduction", "RankComplement", "MatrixComplement",
+               "PowerFan", "SplitCoordinate", "OriginExternal", "OriginInduction",
+               "CubicMultiplication", "CubicDilation", "CubicLaws")
+CUBIC_TARGETS = ("ACSP.Polarization.CubicLaws.products",
+                 "ACSP.Inversion.ProjectivePair.Cech.ample_cubic_of_curve")
+CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_with_cubic_laws",)
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -118,6 +126,16 @@ def compile_sources(directory, sources, targets=TARGETS):
             audit(result.stdout, ("ACSP.Polarization.dual_degree",))
         if name == "ImageRR.lean":
             audit(result.stdout, ("ACSP.Polarization.rr_on_image",))
+        if name == "EulerSelfMap.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.scale_self",))
+        if name == "PrincipalReduction.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.rr_from_principal",))
+        if name == "MatrixComplement.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.power_complements",))
+        if name == "OriginInduction.lean":
+            audit(result.stdout, ("ACSP.Polarization.origin_product",))
+        if name == "CubicDilation.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.cubic_degrees",))
         if name == sources[-1]:
             audit(result.stdout, targets)
 
@@ -165,6 +183,8 @@ if __name__ == "__main__":
             compile_sources(directory, descent, TRACE_TARGETS)
             square = stage(directory, args.checkout, here, SQUARE_LOCAL, "square.txt")
             compile_sources(directory, square, SQUARE_TARGETS)
+            cubic = stage_local(directory, here, CUBIC_LOCAL)
+            compile_sources(directory, cubic, CUBIC_TARGETS)
         if args.theorem_a:
             curve = runpy.run_path(str(HERE.parent / "Weierstrass" / "check.py"))
             curve["check"](directory, curve["prepare"](args.theorem_a, directory))
@@ -180,3 +200,5 @@ if __name__ == "__main__":
                 compile_sources(directory, variant, DUAL_A_TARGETS)
                 restricted = stage_local(directory, here, ("PowerTheoremA",))
                 compile_sources(directory, restricted, POWER_A_TARGETS)
+                normalized = stage_local(directory, here, ("CubicTheoremA",))
+                compile_sources(directory, normalized, CUBIC_A_TARGETS)
