@@ -7,13 +7,13 @@
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks,pdftitle={The congruence kernel in Lean. A guide to Theorems A, B and C}]{hyperref}
 \pdfstringdefDisableCommands{\def\quad{ }}
-\newcommand{\revision}{b5fca128340a1d144c1ff4bab34d29fbe6427e6f}
+\newcommand{\revision}{219a8704252d3b6602f19af3ff504e7ffc8b52b4}
 \newcommand{\git}[2]{\href{https://github.com/fcale75/1.5/blob/\revision/lean/#1}{#2}}
 \newcommand{\file}[1]{\git{ACSP/#1.lean}{\texttt{\fontsize{10.7}{13}\selectfont #1}}}
 \newcommand{\pg}[2]{\hyperlink{pg#1}{#2}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\bfseries THE CONGRUENCE KERNEL\qquad / \qquad LEAN}
-\fancyhead[R]{\small Lean source\qquad\href{https://github.com/fcale75/1.5/tree/\revision/lean}{\texttt{b5fca12}}\qquad 23 December 2026}
+\fancyhead[R]{\small Lean source\qquad\href{https://github.com/fcale75/1.5/tree/\revision/lean}{\texttt{219a870}}\qquad 23 December 2026}
 \fancyfoot[L]{\small\pg{1}{\textbf{1}\enspace Proof map}\qquad\pg{2}{\textbf{2}\enspace Assumptions}\qquad\pg{3}{\textbf{3}\enspace Lean statements and checks}}
 \fancyfoot[R]{\small\thepage\enspace/\enspace3}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\setlength{\emergencystretch}{1em}
@@ -88,7 +88,7 @@ edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \entry{F}{6}{At an odd division place the ratio of the local multipliers at \(2\) and \(1\) is \(2^a\) for Artin exponent \(a\). Lean computes the ratio independently.}{\arx{1311.1606}{13}{Aubert--Baum--Plymen--Solleveld, Thm.~2.9 and (33)--(34)} on preservation of local factors.}
 \entry{G}{7}{Match split epsilon and Artin exponents. Principal inertia is used only at degree-one odd places. At \(2\) use compatibility at Iwahori level, integral comparison and full faithfulness.}{\arx{1010.2561}{34}{BLGGT, Thm.~2.1.1(3)--(4)}. \href{https://www.numdam.org/item/10.5802/jtnb.852.pdf\#page=7}{Liu, Thm.~2.2.1}. Brinon--Conrad, Prop.~9.2.14. For odd places see F.}
 \entry{H}{4}{Identify the exceptional group with the Albert model having the prescribed real forms.}{\arx{2205.09896}{1}{Garibaldi--Petersson--Racine, Thm.~9.3 and Examples 11.1--11.2}.}
-\entry{I.1}{1}{On powers of \(E\colon y^2+y=x^3\) in characteristic \(2\), take symmetric \(L,H\) with \(H\) ample and globally generated. For nonample \(L\) with \(\chi(L)\ne0\), only \(H^i(L)\) may survive, where \(i\) counts positive roots of \(\chi(L+tH)\) with multiplicity.}{\href{https://www.math.ru.nl/personal/bmoonen/BookAV/CohomLB.pdf\#page=6}{Van der Geer--Moonen, IX, 9.10--14 and 9.25}.}
+\entry{I.1}{1}{On \(E^n\), \(n\ge2\), take symmetric \(L,H\) with \(H\) ample and globally generated, \(L\) nonample and \(\chi(L)\ne0\). For \(1\le i\le n\), \(H^i(L)=0\) unless \(i\) counts positive roots of \(\chi(L+tH)\) with multiplicity.}{\href{https://www.math.ru.nl/personal/bmoonen/BookAV/CohomLB.pdf\#page=6}{Van der Geer--Moonen, IX, 9.10--14 and 9.25}.}
 
 \bottomrule
 \end{tabular*}
@@ -99,7 +99,7 @@ edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \step{}{The statements behind the map}
 \begin{tabular*}{\linewidth}{@{}>{\RaggedRight}p{.17\linewidth}@{\extracolsep{\fill}}>{\RaggedRight}p{.34\linewidth}>{\RaggedRight}p{.435\linewidth}@{}}
 \textbf{Result}&\textbf{Lean source}&\textbf{Scope}\\ \midrule
-\hypertarget{step1}{}\hypertarget{step2}{}\hypertarget{step3}{}A\quad 1--3 &\git{PicardComparison/CubicTheoremA.lean}{\texttt{CubicTheoremA}}\par\git{PicardComparison/CubicLaws.lean}{\texttt{CubicLaws}}&\texttt{all\_levels\_from\_nonample\_index} uses only I.1. Since \(\chi(L)\ne 0\), the map \(\varphi_L\) is surjective. A \git{PicardComparison/TranslateIndex.lean}{translate of \(L\)} is therefore symmetric.\\[7pt]
+\hypertarget{step1}{}\hypertarget{step2}{}\hypertarget{step3}{}A\quad 1--3 &\git{PicardComparison/CubicTheoremA.lean}{\texttt{CubicTheoremA}}\par\git{PicardComparison/CubicLaws.lean}{\texttt{CubicLaws}}&\texttt{all\_levels\_from\_higher\_index} uses only I.1 for \(E\colon y^2+y=x^3\) in characteristic \(2\). Since \(\chi(L)\ne 0\), the map \(\varphi_L\) is surjective. A \git{PicardComparison/TranslateIndex.lean}{translate of \(L\)} is therefore symmetric.\\[7pt]
 \hypertarget{step4}{}\hypertarget{step5}{}B\quad 4--7 &\file{TheoremBMatching}\par\file{TheoremBFaithful}&\texttt{faithful\_matching} uses a faithful generic fibre. The two cases below use the closed matrix formulation.\\[7pt]
 \hypertarget{step6}{}Odd and \(F_4\)&\file{TheoremBEpsilon}&\texttt{odd\_epsilon} and \texttt{exceptional\_epsilon} use local constants. Neither uses the argument at \(2\) in step 7.\\[7pt]
 \hypertarget{step7}{}All odd split&\file{TheoremBQuaternionicCases}\par\file{TheoremBLocalEpsilon}&Apply \texttt{split\_away} after converting \texttt{MatchingParity} to \texttt{ParityInputs}.\\[7pt]
@@ -107,7 +107,7 @@ edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \bottomrule
 \end{tabular*}
 \vspace{12pt}
-\textbf{Now proved in A.}\enspace For ample \(L\), \git{PicardComparison/AmpleTrace.lean}{trace and Serre vanishing} give \(H^{i>0}(L)=0\), and \git{PicardComparison/AmpleRoots.lean}{multiplication by sections} gives \(\chi(L+tH)\ge\chi(L)>0\) for \(t\ge0\) when \(\chi(L)\ne0\). Lean proves \git{PicardComparison/CubicRRModel.lean}{Riemann--Roch} for every \(L\) on all powers of \(E\), and constructs the \git{PicardComparison/DualExistence.lean}{dual and universal bundle} and the \git{WeilComparison/TheoremALifts.lean}{Weil lift}.
+\textbf{Now proved in A.}\enspace The index theorem holds on \git{PicardComparison/CurveIndex.lean}{the curve} and for \git{PicardComparison/AmpleTrace.lean}{ample bundles} in all dimensions. In \git{PicardComparison/SectionIndex.lean}{degree zero}, a nonzero section forces \(\chi(L+tH)\ge t^n\chi(H)>0\) for \(t>0\). Lean also proves \git{PicardComparison/CubicRRModel.lean}{Riemann--Roch} for all \(L\) and constructs the \git{PicardComparison/DualExistence.lean}{dual and universal bundle} and the \git{WeilComparison/TheoremALifts.lean}{Weil lift}.
 \sep
 \step{}{Independent checks and applications}
 \pair{\textbf{Hurwitz presentations and simple connectivity.}\par
