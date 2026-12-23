@@ -3,7 +3,7 @@ import CubicLaws
 import WeierstrassBridge
 import TheoremALifts
 
-/-! # Theorem A assuming only the symmetric index theorem on powers of the cubic -/
+/-! # Theorem A assuming only the nonample symmetric index theorem on powers of the cubic -/
 namespace ACSP.Arithmetic
 open Hermitian Hermitian.QuaternionModel Module Topology NumberField IsDedekindDomain
 open Kernel HamiltonSplit Inversion.ProjectivePair.Cech IntegralRows Principal
@@ -25,9 +25,9 @@ local notation "k₂" => ResidueField (O)
 attribute [local instance] residualTwo residualClosed residualAlgebra
 
 open WeierstrassBridge
-theorem all_levels_from_symmetric_index (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
+theorem all_levels_from_nonample_index (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
     (fix : ScalarFixed F D) (ham : Hamilton F D)
-    (laws : Polarization.PairIndexOnPowers (projectiveCurve (Inversion.HamiltonCurve.E k₂)))
+    (laws : Polarization.NonampleIndexOnPowers (projectiveCurve (Inversion.HamiltonCurve.E k₂)))
     (R : Type) [CommRing R] [HopfAlgebra ℤ R] [Algebra.FiniteType ℤ R]
     (matrix : AffineGroup.faithfulModel R (definingAction H.left)) :
     classicalIntegralModel H R σ ∧ realizedIntegralModel H R σ ∧
@@ -47,6 +47,20 @@ theorem all_levels_from_symmetric_index (sig : H.signature σ) (size : 3 ≤ fin
   have model := h.classical H R
   exact ⟨model,classicalIntegralModel.realized H R model,inf⟩
 
+theorem all_levels_from_symmetric_index (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
+    (fix : ScalarFixed F D) (ham : Hamilton F D)
+    (laws : Polarization.PairIndexOnPowers (projectiveCurve (Inversion.HamiltonCurve.E k₂)))
+    (R : Type) [CommRing R] [HopfAlgebra ℤ R] [Algebra.FiniteType ℤ R]
+    (matrix : AffineGroup.faithfulModel R (definingAction H.left)) :
+    classicalIntegralModel H R σ ∧ realizedIntegralModel H R σ ∧
+      Infinite (Ab (AffineGroup.congruenceKernel R)) ∧
+      Infinite (AffineGroup.congruenceKernel R) := by
+  apply all_levels_from_nonample_index H sig size fix ham _ R matrix
+  intro Y _ _ _ pow amp
+  refine ⟨?_⟩
+  intro A _ P h ah sh gh a sa _
+  exact (laws Y pow amp).index P h ah sh gh a sa
+
 theorem all_levels_from_index (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
     (fix : ScalarFixed F D) (ham : Hamilton F D)
     (laws : Polarization.IndexOnPowers (projectiveCurve (Inversion.HamiltonCurve.E k₂)))
@@ -65,5 +79,6 @@ end TheoremA
 end
 end ACSP.Arithmetic
 
+#print axioms ACSP.Arithmetic.TheoremA.all_levels_from_nonample_index
 #print axioms ACSP.Arithmetic.TheoremA.all_levels_from_symmetric_index
 #print axioms ACSP.Arithmetic.TheoremA.all_levels_from_index

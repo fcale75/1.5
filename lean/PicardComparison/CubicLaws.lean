@@ -1,7 +1,7 @@
 import CubicRR
-import TranslateIndex
+import NonampleIndex
 
-/-! # Only the index theorem for two symmetric classes is used in Theorem A -/
+/-! # Only the nonample symmetric case of the index theorem is used in Theorem A -/
 namespace ACSP.Polarization
 open AlgebraicGeometry CategoryTheory Snapper
 open Inversion Inversion.ProjectivePair.Cech LocalFrameMap
@@ -11,6 +11,25 @@ local notation "Var" => Over (Spec (CommRingCat.of k))
 def PairIndexOnPowers (E : Var) : Prop :=
   ∀ (Y : Var) [GrpObj Y] [IsProper Y.hom] [AlgebraicGeometry.IsIntegral Y.left],
     isPower E Y → HasAmple Y → PairIndex Y
+
+def NonampleIndexOnPowers (E : Var) : Prop :=
+  ∀ (Y : Var) [GrpObj Y] [IsProper Y.hom] [AlgebraicGeometry.IsIntegral Y.left],
+    isPower E Y → HasAmple Y → NonampleIndex Y
+
+theorem NonampleIndexOnPowers.pair {E : Var} [GrpObj E] [IsProper E.hom]
+    [AlgebraicGeometry.IsIntegral E.left] (r : NonampleIndexOnPowers E)
+    (deg : dilation E) : PairIndexOnPowers E := by
+  intro Y _ _ _ pow amp
+  apply (r Y pow amp).pair
+  · obtain ⟨J,_,p,⟨pr⟩⟩ := pow
+    obtain ⟨q,_,⟨lim⟩⟩ := translate_projections p pr
+    have := PrimeProduct.commutes E 2
+    have := PrimeProduct.commutes Y 2
+    exact fan_dilation q lim deg
+  · intro B _ Q
+    have := PrimeProduct.commutes Y 2
+    obtain ⟨_,_,_,⟨T⟩⟩ := LineHom.picardGroupFunctor.varieties (poincare_proved k) Y
+    exact ⟨T,PicardDual.hasDual_proved Q T⟩
 
 theorem PairIndexOnPowers.products {E : Var} (r : PairIndexOnPowers E)
     (rr : RRonPowers E) : ProductLaws E where
@@ -50,7 +69,7 @@ theorem ample_cubic_of_curve (E : Over (Spec (CommRingCat.of k))) [g : GrpObj E]
     (hbase : j ≫ E.hom = Spec.map (CommRingCat.ofHom (Pole.scalar k)))
     (pts : ∀ x y h, Spec.map (CommRingCat.ofHom (Pole.value h)) ≫ j =
       (u (.ofAdd (.some x y h))).left)
-    (r : PairIndexOnPowers E) (univ : poincareExistence k) : polarizedCubic k := by
+    (r : NonampleIndexOnPowers E) (univ : poincareExistence k) : polarizedCubic k := by
   have integ := GeometricallyIntegral.isIntegral_of_subsingleton E.hom
   let H := affineModel u j hbase pts
   refine ⟨E,g,pr,integ,u,j,op,hbase,pts,integral_powers E,?_⟩
@@ -65,7 +84,10 @@ theorem ample_cubic_of_curve (E : Over (Spec (CommRingCat.of k))) [g : GrpObj E]
   obtain ⟨i,act⟩ := TateQuotient.CurveMap.generator u j hbase pts w.left
   have sq := Snapper.two_square u w.left i act
   have rr := rr_of_origin O pol charts symm rank (integral_powers E) T dim sq
-  have laws := (r.products rr).toInputs u
+  obtain ⟨F⟩ := PicardDual.hasDual_proved R T
+  have deg := Snapper.cubic_degrees u F dim O.base pol.1
+    (by rw [Snapper.origin_value O F dim pol.1 charts]; exact one_ne_zero) sq
+  have laws := ((r.pair deg).products rr).toInputs u
   have idx : projectiveIndexLaws (E := E) (u := u) (R := R) O :=
     ample_cubic_index_on_powers (E := E) (u := u) (R := R) O T laws univ dim pol charts
   have realizes (s : Shift k) : O.realizes s.endomorphism := by
@@ -76,5 +98,6 @@ theorem ample_cubic_of_curve (E : Over (Spec (CommRingCat.of k))) [g : GrpObj E]
 
 end
 end ACSP.Inversion.ProjectivePair.Cech
+#print axioms ACSP.Polarization.NonampleIndexOnPowers.pair
 #print axioms ACSP.Polarization.PairIndexOnPowers.products
 #print axioms ACSP.Inversion.ProjectivePair.Cech.ample_cubic_of_curve

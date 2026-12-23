@@ -5,7 +5,7 @@ The most promising source is [OpenAI’s Lean library](https://github.com/openai
 construction, the Weierstrass curve, and the universal Poincaré bundle.
 [DualExistence.lean](PicardComparison/DualExistence.lean) proves the rest of I.3.
 The [strongest version of Theorem A](PicardComparison/CubicTheoremA.lean)
-uses only the index theorem for symmetric line bundles on powers of the projective cubic y² + y = x³.
+uses only the index theorem for nonample symmetric line bundles on powers of the projective cubic y² + y = x³.
 It requires no input on quotients. [Riemann–Roch](PicardComparison/CubicRRModel.lean) is independent of the index theorem. Its proof uses
 [Serre vanishing](PicardComparison/AmpleVanishing.lean),
 [the value at the origin](PicardComparison/OriginEulerValue.lean) and
@@ -39,8 +39,11 @@ The letters below refer to the [hypotheses](Assumptions.tex).
 * **I.1, Euler characteristic and index.** The
   [reduction](PicardComparison/README.md#why-symmetric-polarizations-suffice)
   uses divisibility on the dual and integer-valued Euler polynomials.
-  It restricts the auxiliary ample bundle in the index theorem, leaving the
-  bundle whose cohomology is being computed arbitrary.
+  The auxiliary ample class can be taken symmetric and globally generated.
+  [Translation](PicardComparison/TranslateIndex.lean) permits the other bundle
+  to be symmetric too. When it is ample, [trace](PicardComparison/AmpleTrace.lean)
+  gives higher vanishing, while [the Euler polynomial](PicardComparison/AmpleRoots.lean)
+  has no positive root.
   [CoefficientComparison](PicardComparison/CoefficientComparison.lean) verifies
   that OpenAI’s abelian moduli library gives the same line bundles, vanishing
   statements and Euler characteristics as ACSP. The

@@ -62,10 +62,13 @@ CUBIC_LOCAL = ("RankFunctions", "FlatLower", "IndexMonomial", "IndexHomogeneous"
                "SquareDegree", "PrincipalReduction", "RankComplement", "MatrixComplement",
                "PowerFan", "SplitCoordinate", "OriginExternal", "OriginInduction",
                "CubicMultiplication", "CubicDilation", "OriginEulerValue",
-               "TranslateIndex", "CubicRR", "CubicLaws")
-CUBIC_TARGETS = ("ACSP.Polarization.PairIndexOnPowers.products",
+               "TranslateIndex", "CubicRR", "AmpleIncreasing", "AmpleRoots",
+               "AmpleTrace", "NonampleIndex", "CubicLaws")
+CUBIC_TARGETS = ("ACSP.Polarization.NonampleIndexOnPowers.pair",
+                 "ACSP.Polarization.PairIndexOnPowers.products",
                  "ACSP.Inversion.ProjectivePair.Cech.ample_cubic_of_curve")
-CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_from_index",
+CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_from_nonample_index",
+                   "ACSP.Arithmetic.TheoremA.all_levels_from_index",
                    "ACSP.Arithmetic.TheoremA.all_levels_from_symmetric_index")
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
@@ -145,6 +148,14 @@ def compile_sources(directory, sources, targets=TARGETS):
             audit(result.stdout, ("ACSP.Polarization.Snapper.cubic_degrees",))
         if name == "OriginEulerValue.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.origin_value",))
+        if name == "AmpleIncreasing.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.ample_increasing",))
+        if name == "AmpleRoots.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.ample_roots",))
+        if name == "AmpleTrace.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.ample_trace",))
+        if name == "NonampleIndex.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.NonampleIndex.pair",))
         if name == "TranslateIndex.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.translated_index",))
         if name == "CubicRR.lean":
