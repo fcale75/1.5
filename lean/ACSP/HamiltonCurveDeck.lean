@@ -94,8 +94,7 @@ def curveCase (labelPts : q.Dual ≃+ X₁) : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -138,7 +137,7 @@ def curveCase (labelPts : q.Dual ≃+ X₁) : Prop :=
 theorem curveCase_of_tests (labelPts : q.Dual ≃+ X₁)
     (tests : ∀ v z β, A.test v z (labelPts β) = q.test v z β) :
     curveCase (Y₀ := Y₀) (J := J) (i := i) sig dim ha hb b w basis q A pic curve labelPts := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ geo _ _ f real values agree embed inj levels
+  intro X _ _ _ j L M T₂ α _ geo _ _ f real values agree embed inj levels
     reps pullData firstData powerData Zdual _ _ labelDual degrees cover dimension aff
     fullData model T₁ hsame L₀ polarMap comparison original test J₀
   have : Nonempty J₁ := by

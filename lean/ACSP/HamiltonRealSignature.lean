@@ -102,8 +102,7 @@ def coherentActionCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -148,10 +147,10 @@ def coherentActionCase : Prop :=
 theorem coherentActionCase_of_index
     (proof : coherentIndexCase (i := i) sig dim ha hb b w basis q A pic curve) :
     coherentActionCase (i := i) sig dim ha hb b w basis q A pic curve := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ source geo _ f real values agree embed inj
+  intro X _ _ _ j L M T₂ α _ source geo _ f real values agree embed inj
     reps pullData selected full proper integral firstData powerData Zdual _ _ labelDual degrees
     cover levels aff fullData coord n lev hom localRing ell h sep
-  exact Conclusion.action sig dim ha hb (proof (X := X) (𝒜 := 𝒜) (Zdual := Zdual)
+  exact Conclusion.action sig dim ha hb (proof (X := X) (Zdual := Zdual)
     j L M T₂ α source f real values agree embed inj reps pullData selected full labelDual
     degrees cover ell h sep)
 

@@ -7,7 +7,7 @@ import ACSP.LocalEmbedding
 import ACSP.EmbeddingPrime
 
 /-!
-# Theorem A from a common projective model and finite theta lifts
+# Theorem A from common affine neighborhoods and finite theta lifts
 
 The geometric hypotheses at the higher levels are on the original
 line bundle pulled back by a rational prime. They are independent of
@@ -253,8 +253,7 @@ theorem hamilton_prime_levels [IsTotallyReal F]
     (sections : FourthPower k W₁ Y P₀ ((A.ev φ).comp
       (q.action w (q.projector ha hb b (factors).power i)).range.subtype))
     {X : Scheme.{0}} [CompactSpace X]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X)
     (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
     {s : X ⟶ X} (inv : s ≫ s = 𝟙 X)
     (z₀ : Spec (CommRingCat.of k) ⟶ X) (rat : z₀ ≫ p = 𝟙 _) (fix : z₀ ≫ s = z₀)
@@ -277,8 +276,8 @@ theorem hamilton_prime_levels [IsTotallyReal F]
           Nonempty (PrimeSections (A := P.action) r
             (q.action w (q.projector ha hb b (factors).power i)).range.subtype initial j)) :
     Conclusion S₁ i ρ k := by
-  have := separated j
-  obtain ⟨D₀,eq⟩ := prescribed z₀ j inv rat fix loc inside
+  have := j.separated
+  obtain ⟨D₀,eq⟩ := prescribed_affine z₀ j inv rat fix loc inside
   exact hamilton_atlas sig dim ha hb b w basis q A pic curve same L₀ comm ι kernel rr test
     J₀ sections p inv z₀ pt zero neg M over η lin D₀
     (fixed_chart z₀ rat fix over root loc D₀ eq).choose (products D₀ eq)

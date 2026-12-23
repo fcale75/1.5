@@ -72,8 +72,7 @@ def kernelCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]

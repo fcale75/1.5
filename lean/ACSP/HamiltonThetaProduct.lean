@@ -73,8 +73,7 @@ def translationCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -119,7 +118,7 @@ def translationCase : Prop :=
 theorem translationCase_of_projective
     (proof : projectiveCase (i := i) sig dim ha hb b w basis q A pic curve) :
     translationCase (i := i) sig dim ha hb b w basis q A pic curve := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ geo _ f real values agree embed inj levels
+  intro X _ _ _ j L M T₂ α _ geo _ f real values agree embed inj levels
     reps pullData firstData powerData Zdual _ _ labelDual degrees cover dimension aff
     fullData model coord n lev hom localR ell theta action center product translation
   let T₁ := fullData.levels q model
@@ -133,7 +132,7 @@ theorem translationCase_of_projective
     coord.unique_point geo.V₀ labelDual _ (degrees.action _) ((s₀).bundle_kernel pic)
   obtain ⟨m',ne,matrix,test⟩ := fullData.theta_from_translation q model ha hb b tests e₀ pol
     coord theta action small ranks center only product translation
-  exact proof (X := X) (𝒜 := 𝒜) (Zdual := Zdual) (J := Fin m')
+  exact proof (X := X) (Zdual := Zdual) (J := Fin m')
     j L M T₂ α geo f real values agree embed inj levels reps pullData firstData
     powerData labelDual degrees cover dimension aff ell matrix test
 

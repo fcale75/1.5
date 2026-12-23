@@ -74,8 +74,7 @@ def picardFunctorCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -129,7 +128,7 @@ theorem picardFunctorCase_of_index
          dual u (A.ev (pic.hom a) (q.action w u x)))
     (proof : coherentIndexCase (i := i) sig dim ha hb b w basis q A pic curve) :
     picardFunctorCase (i := i) sig dim ha hb b w basis q A pic curve dual := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ source geo _ f real embed inj
+  intro X _ _ _ j L M T₂ α _ source geo _ f real embed inj
     reps onto products actionDual firstIndex allIndex values pullData selected proper integral
     full firstData powerData Zdual _ _ labelDual degrees cover levels aff
   have agree (u) : values.value (f u) = (C₀).pull u ((C₀).L + (C₀).L) :=
@@ -137,7 +136,7 @@ theorem picardFunctorCase_of_index
       (real u) (comp u) (actionDual u) (C₀).L (C₀).symmetric
   refine ⟨agree,?_⟩
   intro fullData coord n lev hom localRing ell h sep
-  exact proof (X := X) (𝒜 := 𝒜) (Zdual := Zdual) j L M T₂ α source
+  exact proof (X := X) (Zdual := Zdual) j L M T₂ α source
     f real values agree embed inj reps pullData selected full labelDual degrees cover ell h sep
 
 local notation "D₁" => TateQuotient.dualMaps q w

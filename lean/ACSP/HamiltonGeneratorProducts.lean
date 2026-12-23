@@ -96,8 +96,7 @@ theorem hamilton_generator_products [IsTotallyReal F]
       A.ev φ x.val = 0)
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -106,11 +105,11 @@ theorem hamilton_generator_products [IsTotallyReal F]
     (E' : Evaluation k U W) (t : U →ₗ[k] U)
     (products :
       letI := QuasiCompact.compactSpace_of_compactSpace X.hom
-      letI := separated j
+      letI := j.separated
       let points := q.points (factors).power same
       let tests := points.tests (q.coordinates T₁ same) (q.full w)
       let P := SquareClass.evaluation ha hb b tests C₀ e₀ pol L₀
-      let data := T₂.inversion α j (inverseMap_twice X) (identityPoint_over X)
+      let data := T₂.affineInversion α j (inverseMap_twice X) (identityPoint_over X)
         (identityPoint_fixed X) (inverseMap_over X)
       let van := (geo.comparison T₂ data.D).index
       let Q := (ProjectivePair.Cech.frame (data.chart.frame data.lin) van).square geo.only
@@ -122,7 +121,7 @@ theorem hamilton_generator_products [IsTotallyReal F]
               (q.action w (q.projector ha hb b (factors).power i)).range.subtype j)) :
     Conclusion S₁ i ρ k := by
   have := QuasiCompact.compactSpace_of_compactSpace X.hom
-  have := separated j
+  have := j.separated
   apply hamilton_quotient_geometry sig dim ha hb b w basis q A pic curve embed inj same L₀
     comm ι kernel rr test J₀ D₁ j L M T₂ α geo E' t
   dsimp only

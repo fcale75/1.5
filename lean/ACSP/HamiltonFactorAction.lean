@@ -96,8 +96,7 @@ variable {Z : Over (Spec (CommRingCat.of k))} [GrpObj Z] [IsProper Z.hom]
 def factorActionCase : Prop :=
   ∀ {Y P : Over (Spec (CommRingCat.of k))} [GrpObj Y] [GrpObj P]
     [IsProper Y.hom] [IsReduced Y.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (eZ : Z.left ⟶ Proj 𝒜) [IsClosedImmersion eZ]
+    (eZ : ACSP.Inversion.ProjectivePair.AffinePairs Z.left)
     (u : Multiplicative (J₁ × Complement i → HamiltonCurve.Points k) ≃*
       (Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Y))
     (U : Multiplicative ((Fin 3 ⊕ Fin m) × J₁ → HamiltonCurve.Points k) ≃*
@@ -163,11 +162,10 @@ theorem factorActionCase_of_split
     (actionDual : ∀ u y, system.pullClass system (f u).left (embed y) = embed (dual u y)) :
     factorActionCase (i := i) sig dim ha hb b w basis q A pic curve system V₀ embed
       products f real reps := by
-  intro Y P _ _ _ _ Λ A₀ _ _ _ 𝒜 _ eZ closed u U p _ full₀ quot positive maps D₀ natural
+  intro Y P _ _ _ _ eZ u U p _ full₀ quot positive maps D₀ natural
     commY commZ M source geo integral onto
-  let jZ : geo.Z.left ⟶ Proj 𝒜 := eZ
-  have : IsClosedImmersion jZ := closed
-  exact proof (X := maps.part) (𝒜 := 𝒜) M source jZ f real embed inj reps onto products actionDual
+  let jZ : ACSP.Inversion.ProjectivePair.AffinePairs geo.Z.left := eZ
+  exact proof (X := maps.part) M source jZ f real embed inj reps onto products actionDual
 
 end
 end HamiltonSplit

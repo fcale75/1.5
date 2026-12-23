@@ -107,8 +107,7 @@ variable {E : Over (Spec (CommRingCat.of k))} [GrpObj E]
 def indexActionCase : Prop :=
   ∀ {Y P : Over (Spec (CommRingCat.of k))} [GrpObj Y] [GrpObj P]
     [IsProper Y.hom] [IsReduced Y.left] [IsProper P.hom] [AlgebraicGeometry.IsIntegral P.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (eZ : Z.left ⟶ Proj 𝒜) [IsClosedImmersion eZ]
+    (eZ : ACSP.Inversion.ProjectivePair.AffinePairs Z.left)
     (z : ((Fin 3 ⊕ Fin m) × J₁) → (P ⟶ E)) [zm : ∀ j, IsMonHom (z j)]
     (prod : IsLimit (Fan.mk (f := fun _ : ((Fin 3 ⊕ Fin m) × J₁) => E) P z))
     (y : J₁ × Complement i → (Y ⟶ E)) [∀ l, IsMonHom (y l)]
@@ -186,9 +185,9 @@ theorem indexActionCase_of_factors (T : PicardProducts E)
       products f real reps) :
     indexActionCase (i := i) sig dim ha hb b w basis q A pic curve system V₀ embed
       products f real reps polar := by
-  intro Y P _ _ _ _ _ _ Λ A₀ _ _ _ 𝒜 _ eZ _ z zm prod y _ part u U p _ full₀ quot positive maps
+  intro Y P _ _ _ _ _ _ eZ z zm prod y _ part u U p _ full₀ quot positive maps
     D₀ entries natural commY commZ M source geo integral onto L
-  obtain ⟨T₂,cover,step⟩ := proof (𝒜 := 𝒜) eZ u U p full₀ quot positive maps D₀ natural
+  obtain ⟨T₂,cover,step⟩ := proof eZ u U p full₀ quot positive maps D₀ natural
   refine ⟨T₂,cover,?_⟩
   intro Y₁ _ _ _ l _ sel V₂ V₁ properP integralP allIndex
   obtain ⟨firstIndex⟩ := QuotientGeometry.selectedIndex (pMon := zm) geo system rfl polar z prod rfl l sel V₂

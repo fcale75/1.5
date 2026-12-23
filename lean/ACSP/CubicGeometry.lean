@@ -24,7 +24,7 @@ def cubicGeometry (k : Type) [Field k] [CharP k 2] [IsAlgClosed k] : Prop :=
 
 structure CubicTheorems (k : Type) [Field k] [CharP k 2] [IsAlgClosed k] : Prop where
   cubic : cubicGeometry k
-  quotients : projectiveQuotients k
+  quotients : affineQuotients k
   picard : picardVarieties k
   theta : thetaDuality k
 

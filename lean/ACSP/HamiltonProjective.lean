@@ -76,8 +76,7 @@ def projectiveCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -127,12 +126,12 @@ def projectiveCase : Prop :=
 theorem projectiveCase_of_kernel
     (proof : kernelCase (i := i) sig dim ha hb b w basis q A pic curve) :
     projectiveCase (i := i) sig dim ha hb b w basis q A pic curve := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ geo _ f real values agree embed inj levels
+  intro X _ _ _ j L M T₂ α _ geo _ f real values agree embed inj levels
     reps pullData firstData powerData Zdual _ _ labelDual degrees cover dimension aff
     fullData model T₁ hsame L₀ coord n fac lev small hom ell J _ _ _ matrix test
   have only : Subsingleton (coord.R →ₐ[k] k) :=
     coord.unique_point geo.V₀ labelDual _ (degrees.action _) ((s₀).bundle_kernel pic)
-  exact proof (X := X) (𝒜 := 𝒜) (Zdual := Zdual) (Y₀ := matrix.theta.threeRings) (J := J)
+  exact proof (X := X) (Zdual := Zdual) (Y₀ := matrix.theta.threeRings) (J := J)
     j L M T₂ α geo f real values agree embed inj levels reps pullData firstData
     powerData labelDual degrees cover dimension aff ell
     (matrix.theta.tangent test)

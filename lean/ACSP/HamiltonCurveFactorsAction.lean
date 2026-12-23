@@ -78,9 +78,9 @@ theorem curvePicardCase.factors
       system v embed products g act h.1 := by
   have p : dualActionCase (i := i) sig dim ha hb b w basis q D₂ classes d₂ dualPull := curvePicardCase.dual (i := i) sig dim ha hb b w basis q families g act h
   have t : splitActionCase (i := i) sig dim ha hb b w basis q D₂ classes d₂ dualPull := splitActionCase_of_dual (i := i) sig dim ha hb b w basis q D₂ classes d₂ dualPull p
-  intro Y P _ _ _ _ Λ A₀ _ _ _ 𝒜 _ eZ _
+  intro Y P _ _ _ _ eZ
   exact factorActionCase_of_split (i := i) sig dim ha hb b w basis q D₂ classes d₂ dualPull
-    system v embed products g act h.1 t inj h.2.1 (Y := Y) (P := P) (𝒜 := 𝒜) eZ
+    system v embed products g act h.1 t inj h.2.1 (Y := Y) (P := P) eZ
 
 end
 end HamiltonSplit

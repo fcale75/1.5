@@ -1,3 +1,4 @@
+import ACSP.AffineInversionChart
 import ACSP.InversionCechClass
 import ACSP.HamiltonPoincare
 import ACSP.SheafSectionProducts
@@ -140,8 +141,8 @@ theorem hamilton_cocycles [IsTotallyReal F]
 
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits ProjectivePair.Cech in
 set_option maxHeartbeats 6000000 in
-/-- Construct the cover on the complementary factor from a projective
-embedding, using the given affine trivialization of the square root
+/-- Construct the cover on the complementary factor from common affine
+neighborhoods, using the given affine trivialization of the square root
 at the origin. Its product with its inverse translate fixes the
 normalization of the evaluation sequence. -/
 theorem hamilton_projective [IsTotallyReal F]
@@ -157,8 +158,7 @@ theorem hamilton_projective [IsTotallyReal F]
     (sections : FourthPower k W₁ Y P₀ ((A.ev φ).comp
       (q.action w (q.projector ha hb b (factors).power i)).range.subtype))
     {X : Scheme.{0}} [CompactSpace X]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X)
     (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p]
     {s : X ⟶ X} (inv : s ≫ s = 𝟙 X)
     (z₀ : Spec (CommRingCat.of k) ⟶ X) (rat : z₀ ≫ p = 𝟙 _) (fix : z₀ ≫ s = z₀)
@@ -183,8 +183,8 @@ theorem hamilton_projective [IsTotallyReal F]
              (form_dense (m := m) sig hnorm) J₀.basis).isogenies.operators
            chart (T₁.level 1).space (fun t => sections.evalM (q.factorPoint ha hb b (factors).power i v t)))) :
     HamiltonAt S₁ i v ρ k := by
-  have := separated j
-  obtain ⟨D₀,eq⟩ := prescribed z₀ j inv rat fix loc inside
+  have := j.separated
+  obtain ⟨D₀,eq⟩ := prescribed_affine z₀ j inv rat fix loc inside
   let chart := (fixed_chart z₀ rat fix over root loc D₀ eq).choose
   obtain ⟨van,⟨prod⟩⟩ := G D₀ eq
   have only := ProjectivePair.only_origin q.isogeny pt zero neg

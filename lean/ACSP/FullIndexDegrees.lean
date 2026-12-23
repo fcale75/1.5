@@ -96,7 +96,7 @@ theorem fullIndex_degrees (D₀ : SelectedGeometry G)
       (a + embed (A.ev (C.hom a) x))).mpr (reps.translate a x)
     rw [eq,add_sub_cancel_left]
   intro t mt
-  exact (laws.post t mt g mg).trans (congrArg (laws.middle t * ·) (laws.degree_dual restrict hg))
+  exact (laws.post t mt g mg).trans (congrArg (laws.middle t * ·) (laws.degree_dual restrict hg cover))
 
 end QuotientGeometry
 end

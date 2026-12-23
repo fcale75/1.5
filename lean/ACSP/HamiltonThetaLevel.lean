@@ -110,8 +110,7 @@ theorem degreeActionCase.conclusion
     (duality : thetaDuality k)
     {Y P : Over (Spec (CommRingCat.of k))} [GrpObj Y] [GrpObj P]
     [IsProper Y.hom] [IsReduced Y.left] [IsProper P.hom] [AlgebraicGeometry.IsIntegral P.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (eZ : Z.left ⟶ Proj 𝒜) [IsClosedImmersion eZ]
+    (eZ : ACSP.Inversion.ProjectivePair.AffinePairs Z.left)
     (z : ((Fin 3 ⊕ Fin m) × J₁) → (P ⟶ E)) [∀ j, IsMonHom (z j)]
     (prod : IsLimit (Fan.mk (f := fun _ : ((Fin 3 ⊕ Fin m) × J₁) => E) P z))
     (y : J₁ × Complement i → (Y ⟶ E)) [∀ l, IsMonHom (y l)]
@@ -141,7 +140,7 @@ theorem degreeActionCase.conclusion
     IdealConclusion lev i ρ k ∧ InEveryLattice lev i ρ k ∧ Principal.ActionInfinite (definingAction H) := by
   have hquot : translationQuotient p (labels c z prod) (powerData₀).subgroup :=
     q.ker ▸ quot
-  obtain ⟨T₂,cover,step⟩ := h (𝒜 := 𝒜) eZ z prod y part p full₀ hquot positive maps D₀ entries
+  obtain ⟨T₂,cover,step⟩ := h eZ z prod y part p full₀ hquot positive maps D₀ entries
   obtain ⟨firstIndex,next⟩ := step l sel _V₂ V₁
   obtain ⟨agree,last⟩ := next labelDual _Q _N _dual _laws
   obtain ⟨α,action,coord,hom,loc,hker,finish⟩ := last

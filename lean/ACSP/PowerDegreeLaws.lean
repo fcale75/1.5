@@ -4,7 +4,8 @@ import ACSP.CoverDegreeDescent
 
 /-! # Degree laws on an elliptic power, its quotient and the dual
 
-The dual map is characterized by restriction to each elliptic axis.
+Only the degree of the dual of a finite étale quotient is needed.
+Restriction to each elliptic axis characterizes this dual map.
 No compatibility of polarizations on different varieties is included. -/
 namespace ACSP.Inversion.ProjectivePair.Cech
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonObj LocalFrameMap
@@ -35,7 +36,8 @@ structure PowerDegrees
     middle (f ≫ g) = H.index.euler.degree f * degree g
   post : ∀ f : L ⟶ Y, IsMonHom f → ∀ g : Y ⟶ L, IsMonHom g →
     power (f ≫ g) = middle f * back g
-  dual_degree : ∀ f : L ⟶ Z, IsMonHom f → ∀ g : Y ⟶ L, IsMonHom g →
+  dual_degree : ∀ f : L ⟶ Z, IsMonHom f → IsFinite f.left → Etale f.left →
+    Surjective f.left → ∀ g : Y ⟶ L, IsMonHom g →
     (∀ i y, P.pullClass R (CurveMap.axis p prod i ≫ f).left (embed y) =
       O.delta (c.symm (v (.ofAdd y) ≫ g ≫ p i)).toAdd) → back g = H.index.euler.degree f
   endo : H.R → (L ⟶ L)
@@ -55,9 +57,10 @@ variable {p prod e} {H : EllipticIndex O w (fun i : I => CurveMap.axis p prod (e
     (dual : ∀ y, v (.ofAdd y) ≫ g = labels c p prod (.ofAdd (d y)))
 
 include restrict dual in
-theorem PowerDegrees.degree_dual :
+theorem PowerDegrees.degree_dual
+    (cover : IsFinite π₀.left ∧ Etale π₀.left ∧ Surjective π₀.left) :
     D.back g = H.index.euler.degree π₀ := by
-  apply D.dual_degree π₀ (by infer_instance) g (by infer_instance)
+  apply D.dual_degree π₀ (by infer_instance) cover.1 cover.2.1 cover.2.2 g (by infer_instance)
   intro i y
   rw [restrict,← Category.assoc,dual]
   change _ = O.delta (c.symm (tuple c p prod (.ofAdd (d y)) ≫ p i)).toAdd

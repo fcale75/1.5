@@ -94,8 +94,7 @@ theorem hamilton_factor_inversion [IsTotallyReal F]
     (D₁ : LocalFunctions.FirstBundle k
       (q.action w (q.projector ha hb b (factors).power i)).range)
     {X : Scheme.{0}} [CompactSpace X] [AlgebraicGeometry.IsIntegral X]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X)
     (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p] [UniversallyClosed p]
     {s : X ⟶ X} (inv : s ≫ s = 𝟙 X)
     (z₀ : Spec (CommRingCat.of k) ⟶ X) (rat : z₀ ≫ p = 𝟙 _) (fix : z₀ ≫ s = z₀)
@@ -108,11 +107,11 @@ theorem hamilton_factor_inversion [IsTotallyReal F]
     {U W : Type} [AddCommGroup U] [Module k U] [AddCommGroup W] [Module k W]
     (E' : Evaluation k U W) (t : U →ₗ[k] U)
     (products :
-      letI := separated j
+      letI := j.separated
       let points := q.points (factors).power same
       let tests := points.tests (q.coordinates T₁ same) (q.full w)
       let P := SquareClass.evaluation ha hb b tests C₀ e₀ pol L₀
-      let data := T₂.inversion α j inv rat fix over
+      let data := T₂.affineInversion α j inv rat fix over
       ∃ quotient : ComplementPullback p M data.D sig b i,
       let van := quotient.index
       let Q := (ProjectivePair.Cech.frame (data.chart.frame data.lin) van).square
@@ -124,7 +123,7 @@ theorem hamilton_factor_inversion [IsTotallyReal F]
             Nonempty (BundleProducts D₁ G
               (q.action w (q.projector ha hb b (factors).power i)).range.subtype j)) :
     Conclusion S₁ i ρ k := by
-  have := separated j
+  have := j.separated
   obtain ⟨quotient,prod⟩ := products
   let points := q.points (factors).power same
   let tests := points.tests (q.coordinates T₁ same) (q.full w)

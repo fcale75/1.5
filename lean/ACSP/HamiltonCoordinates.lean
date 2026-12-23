@@ -92,8 +92,7 @@ def coordinateCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -138,14 +137,14 @@ theorem coordinateCase_of_labels (labelPts : q.Dual ≃+ X₁) (labelHom : H₀ 
     (ev : ∀ f x, labelPts ((q.dualMaps w).ev (labelHom f) x) = A.ev f x)
     (tests : ∀ v z β, A.test v z (labelPts β) = q.test v z β) :
     coordinateCase (Y₀ := Y₀) (J := J) (i := i) sig dim ha hb b w basis q A pic curve := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ geo _ f real values agree embed inj levels
+  intro X _ _ _ j L M T₂ α _ geo _ f real values agree embed inj levels
     reps pullData firstData powerData Zdual _ _ labelDual degrees cover dimension aff
     fullData model T₁ hsame L₀ polarMap ell original test J₀
   have comparison := QuotientGeometry.comparison_from_coordinates geo powerData ell
     labelPts labelHom mat ev embed reps firstData
   exact curveCase_of_tests (Y₀ := Y₀) (J := J) (i := i) sig dim ha hb b w basis q
     A pic curve labelPts tests
-    (X := X) (𝒜 := 𝒜) (Zdual := Zdual) j L M T₂ α geo f real values agree embed inj levels reps pullData firstData
+    (X := X) (Zdual := Zdual) j L M T₂ α geo f real values agree embed inj levels reps pullData firstData
     powerData labelDual degrees cover dimension aff comparison original test J₀
 
 local notation "D₁" => TateQuotient.dualMaps q w

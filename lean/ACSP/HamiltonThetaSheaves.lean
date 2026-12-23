@@ -73,8 +73,7 @@ def sheafCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -118,7 +117,7 @@ def sheafCase : Prop :=
 theorem sheafCase_of_matrix
     (proof : matrixCase (i := i) sig dim ha hb b w basis q A pic curve) :
     sheafCase (i := i) sig dim ha hb b w basis q A pic curve := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ geo _ f real values agree embed inj levels
+  intro X _ _ _ j L M T₂ α _ geo _ f real values agree embed inj levels
     reps pullData firstData powerData Zdual _ _ labelDual degrees cover dimension aff
     fullData model coord n lev hom localR ell theta action center lifts
   let T₁ := fullData.levels q model
@@ -130,7 +129,7 @@ theorem sheafCase_of_matrix
   have ranks := degrees.ranks firstData reps values pullData fullData (dimension.compare cover)
   obtain ⟨m',ne,matrix,test⟩ := fullData.theta_from_sheaves q model ha hb b tests e₀ pol
     coord theta action small ranks center lifts
-  exact proof (X := X) (𝒜 := 𝒜) (Zdual := Zdual) (J := Fin m')
+  exact proof (X := X) (Zdual := Zdual) (J := Fin m')
     j L M T₂ α geo f real values agree embed inj levels reps pullData firstData
     powerData labelDual degrees cover dimension aff ell theta matrix test
 

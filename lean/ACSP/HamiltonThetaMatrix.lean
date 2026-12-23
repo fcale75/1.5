@@ -71,8 +71,7 @@ def matrixCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -124,10 +123,10 @@ def matrixCase : Prop :=
 theorem matrixCase_of_kernel
     (proof : kernelCase (i := i) sig dim ha hb b w basis q A pic curve) :
     matrixCase (i := i) sig dim ha hb b w basis q A pic curve := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ geo _ f real values agree embed inj levels
+  intro X _ _ _ j L M T₂ α _ geo _ f real values agree embed inj levels
     reps pullData firstData powerData Zdual _ _ labelDual degrees cover dimension aff
     fullData model T₁ hsame L₀ coord n fac lev small hom localR ell theta J _ _ _ matrix test
-  exact proof (X := X) (𝒜 := 𝒜) (Zdual := Zdual) (Y₀ := theta.threeRings coord) (J := J)
+  exact proof (X := X) (Zdual := Zdual) (Y₀ := theta.threeRings coord) (J := J)
     j L M T₂ α geo f real values agree embed inj levels reps pullData firstData
     powerData labelDual degrees cover dimension aff ell
     (theta.tangent_of_matrix coord matrix.M matrix.unit matrix.law test)

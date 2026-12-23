@@ -27,7 +27,7 @@ def geometricCubic (k : Type) [Field k] [CharP k 2] [IsAlgClosed k] : Prop :=
 
 structure GeometricInputs (k : Type) [Field k] [CharP k 2] [IsAlgClosed k] : Prop where
   cubic : geometricCubic k
-  quotients : projectiveQuotients k
+  quotients : affineQuotients k
   picard : picardVarieties k
   theta : thetaDuality k
 

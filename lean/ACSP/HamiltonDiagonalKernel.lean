@@ -72,7 +72,7 @@ theorem kernelCase_of_diagonal (labelPts : q.Dual ≃+ X₁)
     (ev : ∀ j x, labelPts (q.dualCoordinate j (q.isogeny.toPower x j)) = A.ev (entry j) x)
     (tests : ∀ v z β, A.test v z (labelPts β) = q.test v z β) :
     kernelCase (i := i) sig dim ha hb b w basis q A pic curve := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ geo _ f real values agree embed inj levels
+  intro X _ _ _ j L M T₂ α _ geo _ f real values agree embed inj levels
     reps pullData firstData powerData Zdual _ _ labelDual degrees cover dimension aff
     fullData model T₁ hsame L₀ coord n fac lev small ell
     T K U₀ L' J _ _ _ _ _ _ _ C C' T' K' _ _ C'' Y₀ test J₀
@@ -80,7 +80,7 @@ theorem kernelCase_of_diagonal (labelPts : q.Dual ≃+ X₁)
     inferInstanceAs (AlgebraicGeometry.IsIntegral geo.Z.left)
   exact coordinateCase_of_diagonal (Y₀ := Y₀) (J := J) (i := i)
     sig dim ha hb b w basis q A pic curve labelPts entry mat ev tests
-    (X := X) (𝒜 := 𝒜) (Zdual := Zdual) j L M T₂ α (geo.changeLevel fac.power)
+    (X := X) (Zdual := Zdual) j L M T₂ α (geo.changeLevel fac.power)
     f real values agree embed inj levels reps pullData (geo.selectedAt fac.power firstData)
     (geo.fullAt powerData fac.power) labelDual
     (geo.degreeAt powerData labelDual fac.power degrees) cover dimension aff

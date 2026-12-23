@@ -92,8 +92,7 @@ theorem hamilton_frame_products [IsTotallyReal F]
     (root : LocalFunctions.Root k P₀ ((A.ev φ).comp
       (q.action w (q.projector ha hb b (factors).power i)).range.subtype))
     {X : Scheme.{0}} [CompactSpace X] [AlgebraicGeometry.IsIntegral X]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X)
     (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p] [UniversallyClosed p]
     {s : X ⟶ X} (inv : s ≫ s = 𝟙 X)
     (z₀ : Spec (CommRingCat.of k) ⟶ X) (rat : z₀ ≫ p = 𝟙 _) (fix : z₀ ≫ s = z₀)
@@ -106,11 +105,11 @@ theorem hamilton_frame_products [IsTotallyReal F]
     {U W : Type} [AddCommGroup U] [Module k U] [AddCommGroup W] [Module k W]
     (E' : Evaluation k U W) (t : U →ₗ[k] U)
     (products :
-      letI := separated j
+      letI := j.separated
       let points := q.points (factors).power same
       let tests := points.tests (q.coordinates T₁ same) (q.full w)
       let P := SquareClass.evaluation ha hb b tests C₀ e₀ pol L₀
-      let data := T₂.inversion α j inv rat fix over
+      let data := T₂.affineInversion α j inv rat fix over
       ∃ van : indexOne p M data.D,
       let Q := (ProjectivePair.Cech.frame (data.chart.frame data.lin) van).square
         (ProjectivePair.only_origin q.isogeny pt zero neg)
@@ -120,9 +119,9 @@ theorem hamilton_frame_products [IsTotallyReal F]
             Nonempty (FrameProducts root G
               (q.action w (q.projector ha hb b (factors).power i)).range.subtype j)) :
     Conclusion S₁ i ρ k := by
-  have := separated j
+  have := j.separated
   obtain ⟨van,prod⟩ := products
-  let data := T₂.inversion α j inv rat fix over
+  let data := T₂.affineInversion α j inv rat fix over
   let Q := (ProjectivePair.Cech.frame (data.chart.frame data.lin) van).square
     (ProjectivePair.only_origin q.isogeny pt zero neg)
   apply hamilton_local_frames sig dim ha hb b w basis q A pic curve same L₀

@@ -1,0 +1,68 @@
+import ACSP.AmpleCubicDilation
+
+namespace ACSP.Polarization
+open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonObj
+open Inversion Inversion.ProjectivePair.Cech LocalFrameMap PicardSystem
+open Arithmetic.HamiltonSplit TateQuotient CurveMap FiniteDegree
+noncomputable section
+open scoped Classical
+set_option maxHeartbeats 3200000
+variable {k : Type} [Field k] {X Y : Over (Spec (CommRingCat.of k))}
+    [GrpObj X] [GrpObj Y] {A B : Type} [AddCommGroup A] [AddCommGroup B]
+    {P : PicardSystem X.left A} {Q : PicardSystem Y.left B}
+    {S : PicardProducts X} {T : PicardProducts Y}
+local notation "pt" => Over.mk (𝟙 (Spec (CommRingCat.of k)))
+attribute [local instance] DualVariety.grp DualVariety.proper DualVariety.integral
+  DualVariety.groupW PicardProducts.c PicardProducts.a
+variable (D : DualVariety P S) (E : DualVariety Q T)
+variable [CharP k 2] [IsAlgClosed k] [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left]
+variable [IsProper Y.hom] [AlgebraicGeometry.IsIntegral Y.left]
+
+open Inversion.Index
+
+open Snapper
+
+/-- Riemann–Roch only for ample classes, and the index theorem. -/
+structure AmpleLaws (X : Over (Spec (CommRingCat.of k))) [GrpObj X]
+    [CharP k 2] [IsAlgClosed k] [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left] : Prop where
+  index : ∀ {A : Type} [AddCommGroup A] (P : PicardSystem X.left A) (h : A),
+    ample (P.rep h) → ∀ a : A, ∀ p : Polynomial ℝ,
+    (∀ n : ℕ, p.eval (n:ℝ) = (coherentEuler X.hom (numericalDimension X) (P.rep (n • h + a)) : ℝ)) →
+    p.eval 0 ≠ 0 → ∀ i : ℕ, i ≠ positiveRoots p → Subsingleton (sheafCohomology (P.rep a) i)
+  rr : ∀ {A : Type} [AddCommGroup A] (P : PicardSystem X.left A)
+    (S : PicardProducts X) (D : DualVariety P S), ampleRR D
+
+structure AmpleInputs (k : Type) [Field k] [CharP k 2] [IsAlgClosed k] : Prop where
+  laws : ∀ (X : Over (Spec (CommRingCat.of k))) [GrpObj X] [IsProper X.hom]
+    [AlgebraicGeometry.IsIntegral X.left], HasAmple X → AmpleLaws X
+  dual : HasDual k
+
+theorem AmpleInputs.principal (laws : AmpleInputs k) (P : PicardSystem X.left A)
+    (a : A) (pr : (invariants k).principal (X := X) (P.rep a))
+    (deg : dilation X) : ClassicalCohomology X := by
+  have u := laws.laws X ⟨_,pr.1⟩
+  refine IndexCohomology.classical ⟨Finiteness.line_finite X pr.1,u.index,?_⟩
+  intro B _ Q T E b
+  obtain ⟨h,⟨e⟩⟩ := Q.onto _ (P.line a)
+  have q : (invariants k).principal (X := X) (Q.rep h) := by
+    refine ⟨⟨A,_,P,a,⟨e.symm⟩,(ample_iff P _).mp pr.1⟩,?_⟩
+    intro _ C _ R c i
+    exact pr.2 R c ⟨e ≪≫ i.some⟩
+  exact principal_rr E (u.rr Q T E) deg h q b
+
+theorem AmpleInputs.principal_law (laws : AmpleInputs k) (univ : poincareExistence k)
+    (P : PicardSystem X.left A) (a : A) (pr : (invariants k).principal (X := X) (P.rep a))
+    (deg : dilation X) : AbelianIndexLaw (invariants k) X where
+  finite := (laws.principal P a pr deg).finite
+  principal_ample _ pol := pol.1
+  powers R b := ample_power R b
+  polynomial := (laws.principal P a pr deg).polynomial
+  index := (laws.principal P a pr deg).index
+  rr Q h pol := by
+    have := PrimeProduct.commutes X 2
+    obtain ⟨_,_,_,⟨S⟩⟩ := LineHom.picardGroupFunctor.varieties univ X
+    obtain ⟨D⟩ := laws.dual Q S
+    exact (laws.principal P a pr deg).relative D h pol
+
+end
+end ACSP.Polarization

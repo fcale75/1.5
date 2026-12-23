@@ -1,0 +1,87 @@
+import ACSP.SplitEpsilonConductors
+import ACSP.TheoremBLocalConstants
+
+/-! # Theorem B without assuming any Whittaker or newvector theorem -/
+namespace ACSP.Arithmetic
+open Topology Filter Hermitian Hermitian.QuaternionModel Matrix Detection Sp OddDivision
+open NumberField IsDedekindDomain Auxiliary Kernel
+attribute [local instance] Regular.normed Regular.algebra Regular.complete Regular.conjugation
+attribute [local instance] Kernel.conjugation Kernel.conjugation_continuous
+attribute [local instance] PrimeTopology.field PrimeTopology.charZero FiniteIdeles.proper
+noncomputable section
+
+variable {F D : Type} [Field F] [NumberField F] [DivisionRing D] [StarRing D]
+    [Algebra F D]
+
+
+open Module
+
+open LocalGroups FiniteIsometries RealIsometries QuadraticForms IntegralRows
+open scoped TensorProduct Classical
+variable [IsTotallyReal F]
+    {W : Type} [AddCommGroup W] [Module Dᵐᵒᵖ W] {σ : F →+* ℝ}
+    (H : RightForm D W) (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
+    (fix : ScalarFixed F D) (dim : finrank F D = 4) (real : RealDivision F D)
+
+
+open Principal
+namespace TheoremB
+
+
+open scoped Cayley.Octonion
+set_option maxHeartbeats 7500000
+
+
+open TwoLines TwoLines.LatticeAtTwo FiniteIdeles
+
+def WeightTwoEpsilon {L : LocalGroups (HeightOneSpectrum (𝓞 F))}
+    {B : QuaternionModel F D} {Z : LocalNorms (F := F) L}
+    (J : LocalAlgebras B Z) (v : Balls.Place F)
+    (C : CrystallineInterval (Galois (v.adicCompletion F)))
+    (S : SemistableModule (v.adicCompletion F)) : Prop :=
+  ∃ (forms : Set (FiniteFactors F)) (ll : Correspondence F)
+      (jl : ParityDivisionJL L v), ParityJL J v forms jl ∧ NormToSpecial Z v jl ∧
+      PrincipalParameter ll ∧ PrincipalInertia ll ∧ SteinbergParameter ll ∧
+      SplitEpsilon forms ll ∧ ∀ ι : PadicAlgCl 2 ≃+* ℂ,
+      WeightTwoCompatibility forms ll ι v C S
+
+def EpsilonParity (F : Type) [Field F] [NumberField F] : Prop :=
+  ∀ (v : Balls.Place F), (2 : 𝓞 F) ∈ v.asIdeal →
+  ∃ (C : CrystallineInterval (Galois (v.adicCompletion F)))
+    (S : SemistableModule (v.adicCompletion F)),
+    C.duality ∧ Liu (integralGalois v) C ∧ S.fullyFaithful ∧
+    ∀ {D : Type} [DivisionRing D] [StarRing D] [Algebra F D] (B : QuaternionModel F D),
+    B.definite → B.splitAway → ∀ norm : B.NormTheorem,
+    let J := FiniteQuaternions.algebras B norm (FiniteQuaternions.ordinary B)
+    WeightTwoEpsilon J v C S
+
+omit [IsTotallyReal F] in
+theorem EpsilonParity.parity (h : EpsilonParity F) : ParityInputs F := by
+  intro v two
+  obtain ⟨C,S,dual,liu,ff,p⟩ := h v two
+  refine ⟨C,S,dual,liu,ff,?_⟩
+  intro D _ _ _ B hd sp norm
+  obtain ⟨forms,ll,jl,tr,nor,sph,ram,spec,cmp,gal⟩ := p B hd sp norm
+  obtain ⟨a,nv,cond⟩ := cmp.conductors
+  exact ⟨forms,ll,a,jl,tr,nor,sph,ram,spec,nv,cond,gal⟩
+
+variable (ξ : F →+* ℝ)
+
+theorem both_types_local_epsilon (R : Type) [CommRing R] [HopfAlgebra ℤ R] [Algebra.FiniteType ℤ R]
+    (form : quaternionicModel ξ R ∨ classifiedAlbert ξ R)
+    (planes : arithmeticC F) (mpC : allPlacesC F) (surface : spectralInputs F)
+    (odd : oddEpsilon F) (two : EpsilonParity F)
+    (central : arithmeticAlbert ξ) (mp : jordanRestriction ξ) : conclusion R :=
+  both_types_epsilon ξ R form planes mpC surface odd two.parity central mp
+
+theorem faithful_local_epsilon (R : Type) [CommRing R] [HopfAlgebra ℤ R] [Algebra.FiniteType ℤ R]
+    (form : faithfulQuaternionic ξ R ∨ faithfulAlbert ξ R)
+    (planes : arithmeticC F) (mpC : allPlacesC F) (surface : spectralInputs F)
+    (odd : oddEpsilon F) (two : EpsilonParity F)
+    (central : arithmeticAlbert ξ) (mp : jordanRestriction ξ) : conclusion R :=
+  faithful_epsilon ξ R form planes mpC surface odd two.parity central mp
+
+end TheoremB
+end
+end ACSP.Arithmetic
+

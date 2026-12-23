@@ -91,8 +91,7 @@ set_option Elab.async false
 theorem hamilton_ordinary_products [IsTotallyReal F]
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -124,11 +123,11 @@ theorem hamilton_ordinary_products [IsTotallyReal F]
     (_products :
       let slices := geo.slices f real values agree classes T₂ (affine_initial levels) levels
       letI := QuasiCompact.compactSpace_of_compactSpace X.hom
-      letI := separated j
+      letI := j.separated
       let points := q.points (factors).power hsame
       let tests := points.tests (q.coordinates T₁ hsame) (q.full w)
       let P := SquareClass.evaluation ha hb b tests C₀ e₀ pol L₀
-      let data := T₂.inversion α j (inverseMap_twice X) (identityPoint_over X)
+      let data := T₂.affineInversion α j (inverseMap_twice X) (identityPoint_over X)
         (identityPoint_fixed X) (inverseMap_over X)
       let r : P.action.Δ := ⟨B.pointAt (sig.diagonal m) i,
         point_domain ha hb b _ i (q.projection ha hb b (factors).power i)⟩
@@ -139,12 +138,12 @@ theorem hamilton_ordinary_products [IsTotallyReal F]
     Conclusion S₁ i ρ k := by
   intro model T₁ hsame L₀ comm ι kernel rr test J₀ D₁ polarTest classes levels products
   have := QuasiCompact.compactSpace_of_compactSpace X.hom
-  have := separated j
+  have := j.separated
   let slices := geo.slices f real values agree classes T₂ (affine_initial levels) levels
   let points := q.points (factors).power hsame
   let tests := points.tests (q.coordinates T₁ hsame) (q.full w)
   let P := SquareClass.evaluation ha hb b tests C₀ e₀ pol L₀
-  let data := T₂.inversion α j (inverseMap_twice X) (identityPoint_over X)
+  let data := T₂.affineInversion α j (inverseMap_twice X) (identityPoint_over X)
     (identityPoint_fixed X) (inverseMap_over X)
   let van := (geo.comparison T₂ data.D).index
   let Q := (ProjectivePair.Cech.frame (data.chart.frame data.lin) van).square geo.only

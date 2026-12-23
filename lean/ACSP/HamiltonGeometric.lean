@@ -97,8 +97,7 @@ theorem hamilton_geometric
     (ker : pointKernel π₀ (labels u p product) = q.φ.ker)
     (quot : translationQuotient π₀ (labels u p product) q.φ.ker)
     (positive : i ≠ .inl 0)
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (eZ : Z.left ⟶ Proj 𝒜) [IsClosedImmersion eZ]
+    (eZ : ACSP.Inversion.ProjectivePair.AffinePairs Z.left)
     {Y₁ : Over (Spec (CommRingCat.of k))} [GrpObj Y₁] [IsProper Y₁.hom]
     [AlgebraicGeometry.IsIntegral Y₁.left]
     (l : J₁ → (Y₁ ⟶ E)) [∀ j, IsMonHom (l j)]
@@ -140,7 +139,7 @@ theorem hamilton_geometric
   obtain ⟨Zdual,grp,pr,red,B₁,B₂,a₁,a₂,Q,N,label,cl,⟨laws⟩⟩ := dual.identify embed inj image
   obtain ⟨reps,polar,act⟩ := h (ell O charts)
   exact degreeActionCase.conclusion (i := i) sig dim ha hb b w basis q _ _ _ system v embed products
-    f law reps polar act duality (𝒜 := 𝒜) eZ p product y part π₀ hv quot positive maps D₀ entries
+    f law reps polar act duality eZ p product y part π₀ hv quot positive maps D₀ entries
     l sel V₂ V₁ label Q N cl laws
 
 end

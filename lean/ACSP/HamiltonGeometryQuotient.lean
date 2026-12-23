@@ -63,7 +63,7 @@ theorem hamilton_quotient (positive : i ≠ .inl 0) (geometry : CubicTheorems k)
   have fin : (q.φ.ker : Set (((Fin 3 ⊕ Fin m) × J₁) → Points k)).Finite := by
     rw [q.ker]
     exact TatePower.finite_subgroup _
-  obtain ⟨Z,gz,pz,iz,π₀,mono,onto,ker,quot,Λ,A₀,ring,set,sub,𝒜,graded,eZ,cl⟩ :=
+  obtain ⟨Z,gz,pz,iz,π₀,mono,onto,ker,quot,eZ⟩ :=
     geometry.quotients (labels u p product) q.φ.ker fin
   have k₀ := ker
   have q₀ := quot
@@ -73,7 +73,7 @@ theorem hamilton_quotient (positive : i ≠ .inl 0) (geometry : CubicTheorems k)
   obtain ⟨P,ap,system,⟨products⟩⟩ := geometry.picard Z
   refine hamilton_geometric (i := i) sig dim ha hb b w basis q
     (system := system) (products := products) R T j over pts p product y part π₀ onto ker quot
-    positive (𝒜 := 𝒜) eZ l sel geometry.theta (fun O ch => (ell R T O ch).1) ?_ ?_ ?_
+    positive eZ l sel geometry.theta (fun O ch => (ell R T O ch).1) ?_ ?_ ?_
   · intro O ch
     exact powerIndex.other (O := O) (w := w) ((ell R T O ch).2 w) y part
   · intro O ch B' _ _ _ r _ s _ split

@@ -74,8 +74,8 @@ def PowerDegrees.relabel (D : PowerDegrees p prod e H P embed v) (compat : ∀ x
   pre := D.pre
   post := D.post
   dual_degree := by
-    intro a ha b hb pull
-    apply D.dual_degree a ha b hb
+    intro a ha fin et sur b hb pull
+    apply D.dual_degree a ha fin et sur b hb
     intro i y
     obtain ⟨x,rfl⟩ := r.surjective y
     rw [compat]

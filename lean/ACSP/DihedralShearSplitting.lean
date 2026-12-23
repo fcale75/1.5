@@ -1,0 +1,62 @@
+import ACSP.DihedralRootSplitting
+
+/-! # Splitting over an injective image containing both coordinate shears
+
+Only the two families in the range are needed for the commutator
+argument of ActsOnPair.splits_extension.
+-/
+namespace ACSP.Sp
+open Matrix Kernel Kernel.CircleExtension RankOne
+open scoped Matrix commutatorElement
+noncomputable section
+variable {I K : Type} [Fintype I] [DecidableEq I] [Field K] [CharZero K]
+    {i : I} {P : Type} [Group P] {f : P →* GroupSp I K}
+    (hf : Function.Injective f) (hx : ∀ t, x i t ∈ f.range) (hy : ∀ t, y i t ∈ f.range)
+    [MeasurableSpace (GroupSp I K)] (c : localCocycles (GroupSp I K))
+
+include hf hx hy in
+theorem split_of_shears
+    (s : P →* CircleExtension c) (hs : ∀ g, proj (s g) = f g) :
+    ∃ σ : GroupSp I K →* CircleExtension c, ∀ z, proj (σ z) = z := by
+  have comm (g z : CircleExtension c) (hg : proj g ∈ f.range) (hz : proj z ∈ f.range) :
+      ⁅g,z⁆ ∈ s.range := by
+    obtain ⟨a,ha⟩ := hg
+    obtain ⟨b,hb⟩ := hz
+    refine ⟨⁅a,b⁆,?_⟩
+    rw [map_commutatorElement]
+    exact commutator_lifts (central c) ((hs a).trans ha) ((hs b).trans hb)
+  have weyl (a : Kˣ) : w i a ∈ f.range :=
+    f.range.mul_mem (f.range.mul_mem (hx _) (hy _)) (hx _)
+  have tor : proj (T i c (twoUnit K)) ∈ f.range := by
+    rw [proj_t]
+    exact f.range.mul_mem (weyl _) (weyl _)
+  have upper (t : K) : X i c t ∈ s.range := by
+    rw [plane_comm]
+    exact comm _ _ tor (by rw [proj_x]; exact hx _)
+  have lower (t : K) : Y i c t ∈ s.range := by
+    have e := weyl_one_x i c (-t)
+    rw [neg_neg] at e
+    rw [← e,plane_comm,conjugate_commutatorElement]
+    apply comm
+    · rw [map_mul,map_mul,map_inv,proj_w]
+      exact f.range.mul_mem (f.range.mul_mem (weyl _) tor) (f.range.inv_mem (weyl _))
+    rw [map_mul,map_mul,map_inv,proj_w,proj_x]
+    exact f.range.mul_mem (f.range.mul_mem (weyl _) (hx _)) (f.range.inv_mem (weyl _))
+  have Wmem (a : Kˣ) : W i c a ∈ s.range := by
+    rw [w_eq]
+    exact s.range.mul_mem (s.range.mul_mem (upper _) (lower _)) (upper _)
+  have Tmem (a : Kˣ) : T i c a ∈ s.range := by
+    rw [t_eq]
+    exact s.range.mul_mem (Wmem _) (Wmem _)
+  apply plane_splitting i c
+  intro a b
+  obtain ⟨g,hg⟩ := Tmem a
+  obtain ⟨z,hz⟩ := Tmem b
+  obtain ⟨k,hk⟩ := Tmem (a*b)
+  rw [← hg,← hz,← hk,← map_mul]
+  apply congrArg s
+  apply hf
+  rw [← hs,← hs,map_mul,hg,hz,hk,map_mul,proj_t,proj_t,proj_t,h_mul]
+
+end
+end ACSP.Sp

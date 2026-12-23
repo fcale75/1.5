@@ -5,7 +5,7 @@ import ACSP.ComplementIndex
 import ACSP.CurvePowerComplement
 import ACSP.QuotientComplement
 
-/-! # Theorem A on a split quotient with one projective embedding
+/-! # Theorem A on a split quotient with common affine neighborhoods
 
 The symmetric root, linearization, tensor square, affine cover and embedding
 of the complementary factor are constructed from the original quotient. -/
@@ -81,14 +81,12 @@ def splitActionCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜]
     (M : X.left.Modules)
     (source : LineQuotient (sig := sig) (ha := ha) (hb := hb) i (PlaneTate.factors (PrimeTate.transport ha hb (HamiltonCurve.DivisionBasis.all_primes w) basis
       (HamiltonCurve.torsion_bound k)) (Signature.diagonal sig m) (q.integralRing w) (q.full w) 0).power s₀ pic X M),
     let geo := source.geometry
     ∀ [AlgebraicGeometry.IsIntegral geo.Z.left]
-    (eZ : geo.Z.left ⟶ Proj 𝒜) [IsClosedImmersion eZ]
+    (eZ : ACSP.Inversion.ProjectivePair.AffinePairs geo.Z.left)
     (f : q.integralRing w → (geo.Z ⟶ geo.Z))
     (real : ∀ u, OddCohomology.realizes geo.V₀ (q.action w) u (f u))
     (embed : X₁ →+ P₀) (_inj : Function.Injective embed)
@@ -136,15 +134,15 @@ def splitActionCase : Prop :=
 theorem splitActionCase_of_dual
     (proof : dualActionCase (i := i) sig dim ha hb b w basis q A pic curve dual) :
     splitActionCase (i := i) sig dim ha hb b w basis q A pic curve dual := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ M source geo _ eZ _ f real embed inj
+  intro X _ _ _ M source geo _ eZ f real embed inj
     reps onto products actionDual L
   obtain ⟨⟨T⟩,α,iso⟩ := reps.square_iso (C₀).L geo.j (C₀).symmetric source.restriction
-  have := complement_embedding eZ geo.j geo.r geo.split
-  obtain ⟨cover⟩ := quotient_atlas eZ
+  have pairs := complement_affine eZ geo.j geo.r geo.split
+  obtain ⟨cover⟩ := quotient_affine_atlas eZ
   refine ⟨T,cover,?_⟩
   intro firstIndex allIndex values pullData selected proper integral full firstData
     powerData Zdual _ _ labelDual degrees inclusion
-  exact proof (X := X) (𝒜 := 𝒜) (Zdual := Zdual) (geo.j.left ≫ eZ) L M T α source
+  exact proof (X := X) (Zdual := Zdual) pairs L M T α source
     f real embed inj reps onto products actionDual firstIndex allIndex labelDual degrees
     inclusion cover
 

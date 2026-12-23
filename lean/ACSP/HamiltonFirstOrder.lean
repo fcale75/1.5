@@ -70,8 +70,7 @@ def kernelCharacterCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -112,7 +111,7 @@ def kernelCharacterCase : Prop :=
 theorem kernelCharacterCase_of_oneLift
     (proof : oneLiftCase (i := i) sig dim ha hb b w basis q A pic curve) :
     kernelCharacterCase (i := i) sig dim ha hb b w basis q A pic curve := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ source geo _ f real values agree embed inj
+  intro X _ _ _ j L M T₂ α _ source geo _ f real values agree embed inj
     reps pullData firstData powerData Zdual _ _ labelDual degrees cover dimension levels aff
     fullData coord n lev hom localRing ell h sep
   let model : PicardModel (X := geo.Z) C₀ (q.action w) (geo.downstairs (pic.bundle (s₀).f)) :=
@@ -121,7 +120,7 @@ theorem kernelCharacterCase_of_oneLift
   have only : Subsingleton (coord.R →ₐ[k] k) :=
     coord.unique_point geo.V₀ labelDual _ (degrees.action _) ((s₀).bundle_kernel pic)
   obtain ⟨t,perfect⟩ := fullData.lift_of_characters q model coord ranks only h sep
-  exact proof (X := X) (𝒜 := 𝒜) (Zdual := Zdual) j L M T₂ α source
+  exact proof (X := X) (Zdual := Zdual) j L M T₂ α source
     f real values agree embed inj reps pullData firstData powerData labelDual degrees
     cover dimension ell t perfect
 

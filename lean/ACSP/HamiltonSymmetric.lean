@@ -92,8 +92,7 @@ theorem hamilton_symmetric [IsTotallyReal F]
     (sections : FourthPower k W₁ Y P₀ ((A.ev φ).comp
       (q.action w (q.projector ha hb b (factors).power i)).range.subtype))
     {X : Scheme.{0}} [CompactSpace X] [AlgebraicGeometry.IsIntegral X]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X)
     (p : X ⟶ Spec (CommRingCat.of k)) [LocallyOfFiniteType p] [UniversallyClosed p]
     {s : X ⟶ X} (inv : s ≫ s = 𝟙 X)
     (z₀ : Spec (CommRingCat.of k) ⟶ X) (rat : z₀ ≫ p = 𝟙 _) (fix : z₀ ≫ s = z₀)
@@ -107,14 +106,14 @@ theorem hamilton_symmetric [IsTotallyReal F]
       let points := q.points (factors).power same
       let tests := points.tests (q.coordinates T₁ same) (q.full w)
       let P := SquareClass.evaluation ha hb b tests C₀ e₀ pol L₀
-      let data := T₂.inversion α j inv rat fix over
+      let data := T₂.affineInversion α j inv rat fix over
       indexOne p M data.D ∧ ∃ initial : InitialSections T₁ data.chart sections.evalM,
         ∀ j : OddIndex, j.n.Prime → ∀ r : P.action.Δ, r.val = B.pointAt (sig.diagonal m) i →
           Nonempty (PrimeSections (A := P.action) r
             (q.action w (q.projector ha hb b (factors).power i)).range.subtype initial j)) :
     Conclusion S₁ i ρ k := by
-  have := separated j
-  let data := T₂.inversion α j inv rat fix over
+  have := j.separated
+  let data := T₂.affineInversion α j inv rat fix over
   exact hamilton_atlas sig dim ha hb b w basis q A pic curve same L₀ comm ι kernel rr test
     J₀ sections p inv z₀ pt zero neg M over data.η data.lin data.D data.chart products
 

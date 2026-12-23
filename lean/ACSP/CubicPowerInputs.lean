@@ -35,7 +35,7 @@ def integralPowers (E : Over (Spec (CommRingCat.of k))) [GrpObj E] : Prop :=
     (p : J → (Y ⟶ E)) (_ : ∀ i, IsMonHom (p i)),
     Nonempty (IsLimit (Fan.mk (f := fun _ : J => E) Y p))
 
-def projectiveQuotients (k : Type) [Field k] : Prop :=
+def affineQuotients (k : Type) [Field k] : Prop :=
   ∀ {Y : Over (Spec (CommRingCat.of k))} [GrpObj Y] [IsCommMonObj Y]
     [IsProper Y.hom] [AlgebraicGeometry.IsIntegral Y.left] {V : Type} [AddCommGroup V]
     (v : Multiplicative V ≃* (Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Y))
@@ -44,8 +44,7 @@ def projectiveQuotients (k : Type) [Field k] : Prop :=
       (_ : AlgebraicGeometry.IsIntegral Z.left)
       (π₀ : Y ⟶ Z) (_ : IsMonHom π₀), Function.Surjective (onPoints π₀) ∧
       pointKernel π₀ v = G ∧ translationQuotient π₀ v G ∧
-      ∃ (Λ A₀ : Type) (_ : CommRing A₀) (_ : SetLike Λ A₀) (_ : AddSubgroupClass Λ A₀)
-        (𝒜 : ℕ → Λ) (_ : GradedRing 𝒜) (j : Z.left ⟶ Proj 𝒜), IsClosedImmersion j
+      AffinePairs Z.left
 
 def picardVarieties (k : Type) [Field k] : Prop :=
   ∀ (Z : Over (Spec (CommRingCat.of k))) [GrpObj Z] [IsCommMonObj Z]

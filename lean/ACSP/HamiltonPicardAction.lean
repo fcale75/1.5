@@ -74,8 +74,7 @@ def picardActionCase : Prop :=
   ∀
     {X : Over (Spec (CommRingCat.of k))} [GrpObj X] [IsProper X.hom]
     [AlgebraicGeometry.IsIntegral X.left]
-    {Λ A₀ : Type} [CommRing A₀] [SetLike Λ A₀] [AddSubgroupClass Λ A₀]
-    {𝒜 : ℕ → Λ} [GradedRing 𝒜] (j : X.left ⟶ Proj 𝒜) [IsClosedImmersion j]
+    (j : ACSP.Inversion.ProjectivePair.AffinePairs X.left)
     (L M : X.left.Modules)
     (T₂ : TensorSquare L M)
     (α : L ⟶ (Scheme.Modules.pushforward (inverseMap X)).obj L) [IsIso α]
@@ -126,10 +125,10 @@ def picardActionCase : Prop :=
 theorem picardActionCase_of_functor
     (proof : picardFunctorCase (i := i) sig dim ha hb b w basis q A pic curve dual) :
     picardActionCase (i := i) sig dim ha hb b w basis q A pic curve dual := by
-  intro X _ _ _ Λ A₀ _ _ _ 𝒜 _ j _ L M T₂ α _ source geo _ f real embed inj
+  intro X _ _ _ j L M T₂ α _ source geo _ f real embed inj
     reps onto products actionDual firstIndex allIndex values pullData selected proper integral
     full firstData powerData Zdual _ _ labelDual degrees cover levels aff
-  obtain ⟨agree,result⟩ := proof (X := X) (𝒜 := 𝒜) (Zdual := Zdual) j L M T₂ α source
+  obtain ⟨agree,result⟩ := proof (X := X) (Zdual := Zdual) j L M T₂ α source
     f real embed inj reps onto products actionDual firstIndex allIndex labelDual degrees cover
   refine ⟨agree,?_⟩
   intro fullData coord n lev hom localRing ell h sep

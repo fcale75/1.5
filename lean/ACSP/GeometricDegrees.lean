@@ -30,7 +30,8 @@ structure GeometricDegrees
     middle (f ≫ g) = H.index.euler.degree f * degree g
   post : ∀ f : L ⟶ Y, IsMonHom f → ∀ g : Y ⟶ L, IsMonHom g →
     power (f ≫ g) = middle f * back g
-  dual_degree : ∀ f : L ⟶ Z, IsMonHom f → ∀ g : Y ⟶ L, IsMonHom g →
+  dual_degree : ∀ f : L ⟶ Z, IsMonHom f → IsFinite f.left → Etale f.left →
+    Surjective f.left → ∀ g : Y ⟶ L, IsMonHom g →
     (∀ i y, P.pullClass R (CurveMap.axis p prod i ≫ f).left (embed y) =
       O.delta (c.symm (v (.ofAdd y) ≫ g ≫ p i)).toAdd) → back g = H.index.euler.degree f
   agree : ∀ (r : Matrix I I (curveEnd c)) (f : L ⟶ L) [IsMonHom f],
