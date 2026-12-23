@@ -2,7 +2,7 @@
 
 [Guide to the proofs](LeanSummary.pdf) · [LaTeX source](LeanSummary.tex) · [Detailed notes](Notes.md)
 
-Page 1 maps the proofs of A, B and C. Click a numbered step to read its argument on pages 3–4 or a bracket to see the external inputs on page 2. Page 5 links to the Lean statements and covers the Hurwitz results and the cohomology towers.
+Page 1 maps the proofs of A, B and C. Click a bracket for the external results and references on page 2, or a numbered step for the Lean sources on page 3.
 
 | Result | Lean statement | Inputs and scope |
 |---|---|---|

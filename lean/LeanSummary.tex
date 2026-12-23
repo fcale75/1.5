@@ -14,11 +14,11 @@
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\bfseries THE CONGRUENCE KERNEL\qquad / \qquad LEAN}
 \fancyhead[R]{\small Revision 926\qquad\href{https://github.com/fcale75/1.5/tree/\revision/lean}{\texttt{d19eac0}}\qquad 23 December 2026}
-\fancyfoot[L]{\small\pg{1}{\textbf{1}\enspace Proof map}\qquad\pg{2}{\textbf{2}\enspace Assumptions}\qquad\pg{3}{\textbf{3}\enspace Theorem B}\qquad\pg{4}{\textbf{4}\enspace Theorems A and C}\qquad\pg{5}{\textbf{5}\enspace Lean statements and checks}}
-\fancyfoot[R]{\small\thepage\enspace/\enspace5}
+\fancyfoot[L]{\small\pg{1}{\textbf{1}\enspace Proof map}\qquad\pg{2}{\textbf{2}\enspace Assumptions}\qquad\pg{3}{\textbf{3}\enspace Lean statements and checks}}
+\fancyfoot[R]{\small\thepage\enspace/\enspace3}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\setlength{\emergencystretch}{1em}
 \newcommand{\F}{\mathbf F}\newcommand{\Q}{\mathbf Q}\newcommand{\Z}{\mathbf Z}
-\newcommand{\LL}{\mathcal L}\newcommand{\ab}{\mathrm{ab}}\newcommand{\Ham}{(-1,-1)_F}
+\newcommand{\ab}{\mathrm{ab}}\newcommand{\Ham}{(-1,-1)_F}
 \newcommand{\pageof}[3]{\hypertarget{pg#1}{}\pdfbookmark[0]{#2}{sec#1}%
 {\fontsize{23}{26}\selectfont\bfseries #2\par}\vspace{5pt}%
 {\fontsize{13.1}{16}\selectfont\RaggedRight #3\par}\vspace{12pt}}
@@ -33,10 +33,9 @@ font=\fontsize{11.9}{14.1}\selectfont,execute at begin node={\RaggedRight}},
 edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \newcommand{\cell}[6]{\node[box,text width=#4pt,minimum height=68pt] (#1) at (#2,#3) {#5\par\vspace{2.2pt}#6};}
 \newcommand{\down}[2]{\draw[edge] (#1.south)--(#2.north);}
-\newcommand{\stage}[2]{\hypertarget{step#1}{}\step{#1}{#2}}
 \begin{document}
 \RaggedRight
-\pageof{1}{How large is the congruence kernel \texorpdfstring{\(C\)}{C}?}{ACSP means \(C^{\ab}\) is finite. CSP means \(C\) is finite. Click a number for the Lean argument or a bracket for its inputs.}
+\pageof{1}{How large is the congruence kernel \texorpdfstring{\(C\)}{C}?}{ACSP means \(C^{\ab}\) is finite. CSP means \(C\) is finite. Click a bracket for the assumptions or a step for the Lean sources.}
 \noindent
 \begin{tikzpicture}[x=1pt,y=-.975pt]
 \node[font=\bfseries] (root) at (382,-44) {Which group over the totally real field \(F\)?};
@@ -51,9 +50,9 @@ edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \cell{six}{382}{248}{220}{\jump{6}{An odd place ramifies} \uses{E, F}}{A conductor calculation forces local invariance, ruled out by \uses{A}. This includes the exceptional case.}
 \cell{seven}{645}{248}{220}{\jump{7}{All odd places split} \uses{E, G}}{A place above \(2\) where \(D\) differs from Hamilton's algebra contradicts the Galois constraints.}
 \node[box,line width=1.25pt,text width=220pt,minimum height=64pt] (a) at (119,337)
-{\pg{4}{\textbf{Theorem A}}\quad \(C^{\ab}\) is infinite.\par The full mod \(2\) Weil representation occurs at every odd place.};
+{\hyperlink{step1}{\textbf{Theorem A}}\quad \(C^{\ab}\) is infinite.\par The full mod \(2\) Weil representation occurs at every odd place.};
 \node[box,line width=1.25pt,text width=483pt,minimum height=64pt] (b) at (513.5,337)
-{\pg{3}{\textbf{Theorem B}}\quad \(C^{\ab}\simeq\Z/2\Z\). \uses{A, B}\par Both contradictions exclude extra characters. The invariant part is exactly the metaplectic sign.};
+{\hyperlink{step4}{\textbf{Theorem B}}\quad \(C^{\ab}\simeq\Z/2\Z\). \uses{A, B}\par Both contradictions exclude extra characters. The invariant part is exactly the metaplectic sign.};
 \draw[line width=1pt] (root.south)--(382,-31) (119,-31)--(645,-31);
 \foreach \name in {l,m,r} \draw[edge] (\name.north |- 0,-31)--(\name.north);
 \down{l}{one}\down{one}{two}\down{two}{three}\down{three}{a}
@@ -69,7 +68,7 @@ edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \node[box,text width=355pt,minimum height=73pt] (eight) at (186.5,445)
 {\jump{8}{A separate construction in odd characteristic} \uses{J}\par Two reflections with different fixed points give a translation. Conjugation gives an infinite quotient of \(C\) with the sign acting by inversion.};
 \node[box,line width=1.25pt,text width=336pt,minimum height=73pt] (c) at (587,445)
-{\pg{4}{\textbf{Theorem C}}\quad \(F=\Q,\ \operatorname{disc}(D)=r\) an odd prime.\par Theorem B gives ACSP. Step 8 gives an infinite kernel, so CSP fails.};
+{\hyperlink{step8}{\textbf{Theorem C}}\quad \(F=\Q,\ \operatorname{disc}(D)=r\) an odd prime.\par Theorem B gives ACSP. Step 8 gives an infinite kernel, so CSP fails.};
 \draw[edge] (b.south)--(b.south |- c.north);
 \draw[edge] (eight.east)--(c.west);
 \end{tikzpicture}
@@ -96,76 +95,15 @@ edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \vfill
 \textbf{J\quad Step 8 only.}\enspace Theorem C uses metaplectic vanishing with a split place omitted and geometry in characteristic \(r\), including Deuring's theorem. See \file{DihedralOmission} and \file{DihedralEndomorphismRings}. Its rational ACSP proof uses E for every coefficient identification and the last wild break in place of F.
 \newpage
-\pageof{3}{Theorem B\quad Why only the sign remains}{Steps 4--7 of the map. The point is to derive a contradiction from just \emph{one} extra character. The two cases use the same restriction argument and then different facts about Galois representations.}
-\stage{4}{Reduce to a quaternionic plane \uses{A, H}}
-For a prime \(\ell\), let \(V_\ell\) be the space of continuous \(\overline{\F}_\ell\)-valued characters of \(C\) modulo those fixed by the finite adelic group. Centrality after inverting one place implies that a whole local factor cannot fix a nonzero vector of \(V_\ell\). This is the test used in step 6.
-\par\vspace{5pt}
-Lean shows that a nonzero class is detected on a subgroup of type \(\mathrm{Sp}(2,1)\). For the quaternionic groups the proof uses products of two reflections. For \(F_{4(-20)}\), Lean starts from the Albert model, constructs this subgroup and proves that its quaternion algebra has odd ramification. Thus step 6 applies.
-\sep
-\stage{5}{Force a local Weil action \uses{A, C, D}}
-At a split place the Siegel unipotent subgroup of \(\mathrm{Sp}_6\) has characters
-\(b\mapsto\psi(\operatorname{tr}(Mb))\), with \(M\) symmetric. Rank means the rank of \(M\). Suppose that every nonzero submodule still has a character of rank at least two at each candidate place.
-\par\vspace{5pt}
-Restriction to a unitary group in three variables gives an eigenvector on a Picard modular surface. The Hecke operators used to localize act on it by nonzero scalars. Lean verifies genericity and regularity. Vanishing [D] then kills this vector. Hence some nonzero submodule \(X\) has rank at most one at one place. Step 4 and the local classification force \(\ell=2\) and a Weil action.
-\sep
-\pair{\stage{6}{An odd place ramifies \uses{E, F}}
-Restrict to a positive line and its perpendicular. On the line the two Weil types have disjoint nonzero frequencies. Hecke operators and Chebotarev give vanishing residual traces at the required primes. After twisting, wild inertia acts trivially.
-\par\vspace{6pt}
-If principal units still act nontrivially at the division place, let \(j>0\) be the last nontrivial level. Lean computes the multiplier \(cw^{2+j}\). Comparing at \(w=1,2\) by [F] forces Artin exponent \(2+j\). A tame parameter of dimension two has exponent at most two.
-\par\vspace{6pt}
-Thus principal units act trivially. Returning from all translates of the line to the plane forces local invariance on \(X\), contradicting step 4.
-}{\stage{7}{All odd places split \uses{E, G}}
-Take \(v\mid2\) where \(D\) differs from \(\Ham\). A missing frequency at inert primes forces the Galois representation to permute a pair of lines. The associated quadratic field is determined by the frequencies. Lean proves the split newvector theorem and uses [G] to identify its exponent.
-\par\vspace{6pt}
-\textbf{Split \(D_v\), odd local degree.} Crystallinity and Liu's theorem give a finite flat model. The residual permutation module of the ramified quadratic extension cannot have one.
-\par\vspace{6pt}
-\textbf{Division \(D_v\), even local degree.} Nonzero monodromy and full faithfulness give a nonzero map to the inverse Tate twist. The resulting bound on the character ratio contradicts auxiliary inertia.}
-\vfill
-\hrule\vspace{7pt}
-\textbf{Conclusion \uses{A, B}.}\enspace Both cases force \(V_\ell=0\) for every \(\ell\). The separate calculation of the adelic invariants by the metaplectic kernel gives \(C^{\ab}\simeq\Z/2\Z\) as topological groups.
-\newpage
-\begingroup
-\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
-\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
-\pageof{4}{Theorems A and C\quad How a class survives}{Steps 1--3 and 8 of the map. Both constructions use evaluation at the origin. In characteristic two this produces many characters of \(C\). In odd characteristic the sign acts by inversion, so the translations can disappear in the abelianization.}
-\stage{1}{Construct a bundle with cohomology in degree one \uses{I.1, I.3}}
-For \(D=\Ham\), take \(E:y^2+y=x^3\) over \(k=\overline{\F}_2\). The separate Weierstrass proof constructs the group curve. Lean constructs the relevant quotient \(Y\) of \(E^{(n+1)[F:\Q]}\) and a symmetric rigidified bundle \(\LL\) on \(Y\). The trace form has one negative direction at the distinguished real embedding. The index theorem puts all the cohomology of \(\LL\) in degree one.
-\par\vspace{6pt}
-\textbf{What Lean had to prove.}\enspace The bundle of index one is not ample. Lean obtains the needed Riemann--Roch identity by polynomial interpolation from the ample case. It also proves the Euler characteristic formula for the cover and the separation of tangent vectors by the theta pairing on this quotient. This accounts for I.2 and the part of I.4 used here.
-\sep
-\stage{2}{A fixed class need not have a fixed lift}
-Rigidification identifies the fibre at \(0\) with \(k\). Since \(H^0(Y,\LL)=0\), evaluation gives an exact sequence
-\[
-  0\longrightarrow k\longrightarrow H^1(Y,\mathcal I_0\LL)
-  \longrightarrow H^1(Y,\LL)\longrightarrow0 .
-\]
-For a class \(z\) fixed by a subgroup, choose a lift \(\widetilde z\). The difference \(g\widetilde z-\widetilde z\) lies in \(k\) and is independent of the lift. Since the subgroup fixes \(k\), the difference is additive in \(g\). Pulling back by odd multiplication maps and using the theta action gives an equivariant map from the Weil space to the direct limit of characters.
-\sep
-\stage{3}{One vector detects the full representation}
-The indicator of two opposite balls gives a character nonzero on a reflection, by a section separating \(P\) from \(-P\). Any character killed at a deeper odd level vanishes on this reflection. Every nonzero submodule contains the simple submodule generated by the indicator. This proves injectivity.
-\par\vspace{6pt}
-\textbf{Theorem A.}\enspace Inside any prescribed principal level, one congruence subgroup \(\Delta\) works at every odd \(v\). For each \(v\) the same injection works for every nontrivial smooth \(\psi\), allowing the symplectic identification to vary with \(\psi\).
-\[
- \pi_{\psi,k}\ \lhook\joinrel\longrightarrow\ \varinjlim_a H^1(\Delta(v^a),k).
-\]
-\sep
-\stage{8}{Theorem C needs a second argument beyond Theorem B \uses{J}}
-Over \(\Q\), let \(D\) ramify precisely at the odd prime \(r\) and infinity. By B, \(C^{\ab}\) has order two. Use a supersingular curve in characteristic \(r\). On the affine line of lifts two reflections with distinct fixed points give a translation. Conjugation yields
-\[
- C\twoheadrightarrow \Bigl(\prod_{\mathbf N}\F_r\Bigr)\rtimes\{\pm1\}.
-\]
-The sign is metaplectic and acts by inversion. The quotient persists under totally real base change. The statement about \(C^{\ab}\) here is over \(\Q\).
-\endgroup
-\newpage
-\pageof{5}{What was checked in Lean?}{The file names below link to the checked sources. The mathematical results on \pg{2}{\textbf{page 2}} enter as hypotheses of the Lean statements. Identifying them with the cited theorems is a mathematical check outside Lean.}
+\pageof{3}{What was checked in Lean?}{The file names below link to the checked sources. The mathematical results on \pg{2}{\textbf{page 2}} enter as hypotheses of the Lean statements. Identifying them with the cited theorems is a mathematical check outside Lean.}
 \step{}{The statements behind the map}
 \begin{tabular*}{\linewidth}{@{}>{\RaggedRight}p{.17\linewidth}@{\extracolsep{\fill}}>{\RaggedRight}p{.34\linewidth}>{\RaggedRight}p{.435\linewidth}@{}}
 \textbf{Result}&\textbf{Lean source}&\textbf{Scope}\\ \midrule
-A\quad 1--3 &\git{Weierstrass/TheoremA.lean}{\texttt{Weierstrass/TheoremA}}\par\file{TheoremAAmple}&\texttt{with\_weierstrass\_all\_levels} supplies the curve. The ordinary build takes the model as an argument.\\[7pt]
-B\quad 4--7 &\file{TheoremBMatching}\par\file{TheoremBFaithful}&\texttt{faithful\_matching} uses a faithful generic fibre. The two cases below use the closed matrix formulation.\\[7pt]
-Odd and \(F_4\)&\file{TheoremBEpsilon}&\texttt{odd\_epsilon} and \texttt{exceptional\_epsilon} use local constants. Neither uses the argument at \(2\) in step 7.\\[7pt]
-All odd split&\file{TheoremBQuaternionicCases}\par\file{TheoremBLocalEpsilon}&Apply \texttt{split\_away} after converting \texttt{MatchingParity} to \texttt{ParityInputs}.\\[7pt]
-C\quad 8 and B &\file{TheoremCFaithful}\par\file{TheoremC}&\texttt{faithful\_acsp\_not\_csp} uses the older rational transfer and depth hypotheses. \texttt{dihedral} gives the signed quotient after base change.\\
+\hypertarget{step1}{}\hypertarget{step2}{}\hypertarget{step3}{}A\quad 1--3 &\git{Weierstrass/TheoremA.lean}{\texttt{Weierstrass/TheoremA}}\par\file{TheoremAAmple}&\texttt{with\_weierstrass\_all\_levels} supplies the curve. The ordinary build takes the model as an argument.\\[7pt]
+\hypertarget{step4}{}\hypertarget{step5}{}B\quad 4--7 &\file{TheoremBMatching}\par\file{TheoremBFaithful}&\texttt{faithful\_matching} uses a faithful generic fibre. The two cases below use the closed matrix formulation.\\[7pt]
+\hypertarget{step6}{}Odd and \(F_4\)&\file{TheoremBEpsilon}&\texttt{odd\_epsilon} and \texttt{exceptional\_epsilon} use local constants. Neither uses the argument at \(2\) in step 7.\\[7pt]
+\hypertarget{step7}{}All odd split&\file{TheoremBQuaternionicCases}\par\file{TheoremBLocalEpsilon}&Apply \texttt{split\_away} after converting \texttt{MatchingParity} to \texttt{ParityInputs}.\\[7pt]
+\hypertarget{step8}{}C\quad 8 and B &\file{TheoremCFaithful}\par\file{TheoremC}&\texttt{faithful\_acsp\_not\_csp} uses the older rational transfer and depth hypotheses. \texttt{dihedral} gives the signed quotient after base change.\\
 \bottomrule
 \end{tabular*}
 \vspace{12pt}
@@ -181,7 +119,7 @@ For the exact dimensions one also needs centrality, the surface results and odd-
 \[
  h(3^j)=28\cdot27^{j-1},\qquad h(5^j)=126\cdot125^{j-1}+2.
 \]
-Here \(h(m)=\dim_{\F_2}H^1(\Gamma(m),\F_2)\). Section 4 gives the four Weil summands with multiplicities.
+Here \(h(m)=\dim_{\F_2}H^1(\Gamma(m),\F_2)\). Section~4 of the paper gives the four Weil summands with multiplicities.
 \par\vspace{5pt}
 \file{HurwitzExactBinary}, \file{RightOddTowerMatching}.}
 \vfill
