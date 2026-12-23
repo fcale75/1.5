@@ -1,7 +1,7 @@
 import CubicRR
-import HigherIndex
+import PowerInduction
 
-/-! # Only the nonample symmetric case of the index theorem is used in Theorem A -/
+/-! # Theorem A reduces to pairs without a common splitting -/
 namespace ACSP.Polarization
 open AlgebraicGeometry CategoryTheory Snapper
 open Inversion Inversion.ProjectivePair.Cech LocalFrameMap
@@ -88,7 +88,7 @@ theorem ample_cubic_of_curve (E : Over (Spec (CommRingCat.of k))) [g : GrpObj E]
     (hbase : j ≫ E.hom = Spec.map (CommRingCat.ofHom (Pole.scalar k)))
     (pts : ∀ x y h, Spec.map (CommRingCat.ofHom (Pole.value h)) ≫ j =
       (u (.ofAdd (.some x y h))).left)
-    (r : HigherIndexOnPowers E) (univ : poincareExistence k) : polarizedCubic k := by
+    (r : UnsplitIndexOnPowers E) (univ : poincareExistence k) : polarizedCubic k := by
   have integ := GeometricallyIntegral.isIntegral_of_subsingleton E.hom
   let H := affineModel u j hbase pts
   refine ⟨E,g,pr,integ,u,j,op,hbase,pts,integral_powers E,?_⟩
@@ -106,7 +106,8 @@ theorem ample_cubic_of_curve (E : Over (Spec (CommRingCat.of k))) [g : GrpObj E]
   obtain ⟨F⟩ := PicardDual.hasDual_proved R T
   have deg := Snapper.cubic_degrees u F dim O.base pol.1
     (by rw [Snapper.origin_value O F dim pol.1 charts]; exact one_ne_zero) sq
-  have laws := (((r.nonample deg).pair deg).products rr).toInputs u
+  have pairs : PairIndexOnPowers E := r.pair u rank deg
+  have laws := (pairs.products rr).toInputs u
   have idx : projectiveIndexLaws (E := E) (u := u) (R := R) O :=
     ample_cubic_index_on_powers (E := E) (u := u) (R := R) O T laws univ dim pol charts
   have realizes (s : Shift k) : O.realizes s.endomorphism := by

@@ -64,12 +64,15 @@ CUBIC_LOCAL = ("RankFunctions", "FlatLower", "IndexMonomial", "IndexHomogeneous"
                "CubicMultiplication", "CubicDilation", "OriginEulerValue",
                "TranslateIndex", "CubicRR", "AmpleIncreasing", "AmpleRoots",
                "AmpleTrace", "NonampleIndex", "EffectiveGenerated", "CurveAdditive",
-               "EulerSections", "SectionIndex", "CurveIndex", "HigherIndex", "CubicLaws")
+               "EulerSections", "SectionIndex", "CurveIndex", "HigherIndex",
+               "SingleRow", "RowCech", "RowTensor", "RowProduct", "EulerExternal",
+               "SplitIndex", "PowerInduction", "CubicLaws")
 CUBIC_TARGETS = ("ACSP.Polarization.HigherIndexOnPowers.nonample",
                  "ACSP.Polarization.NonampleIndexOnPowers.pair",
                  "ACSP.Polarization.PairIndexOnPowers.products",
                  "ACSP.Inversion.ProjectivePair.Cech.ample_cubic_of_curve")
-CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_from_higher_index",
+CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_from_unsplit_index",
+                   "ACSP.Arithmetic.TheoremA.all_levels_from_higher_index",
                    "ACSP.Arithmetic.TheoremA.all_levels_from_nonample_index",
                    "ACSP.Arithmetic.TheoremA.all_levels_from_index",
                    "ACSP.Arithmetic.TheoremA.all_levels_from_symmetric_index")
@@ -171,6 +174,20 @@ def compile_sources(directory, sources, targets=TARGETS):
             audit(result.stdout, ("ACSP.Polarization.Snapper.curve_index",))
         if name == "HigherIndex.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.of_higher_index",))
+        if name == "SingleRow.lean":
+            audit(result.stdout, ("ACSP.Polarization.SingleRow.above",))
+        if name == "RowCech.lean":
+            audit(result.stdout, ("ACSP.Polarization.SingleRow.cech_above",))
+        if name == "RowTensor.lean":
+            audit(result.stdout, ("ACSP.Polarization.SingleRow.tensor_cover",))
+        if name == "RowProduct.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.concentrated_external",))
+        if name == "EulerExternal.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.external_polynomial",))
+        if name == "SplitIndex.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.SplitPair.index",))
+        if name == "PowerInduction.lean":
+            audit(result.stdout, ("ACSP.Polarization.UnsplitIndexOnPowers.pair",))
         if name == "TranslateIndex.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.translated_index",))
         if name == "CubicRR.lean":

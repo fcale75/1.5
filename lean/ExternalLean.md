@@ -7,7 +7,9 @@ construction, the Weierstrass curve, and the universal Poincaré bundle.
 The [strongest version of Theorem A](PicardComparison/CubicTheoremA.lean)
 uses only the positive-degree vanishing assertion of the index theorem for
 nonample symmetric line bundles on Eⁿ, n ≥ 2, with E the projective cubic
-y² + y = x³. [Degree zero](PicardComparison/SectionIndex.lean) and
+y² + y = x³. This is now required only for
+[pairs without a common splitting](PicardComparison/README.md#when-the-pair-splits).
+[Degree zero](PicardComparison/SectionIndex.lean) and
 [all degrees on the curve](PicardComparison/CurveIndex.lean) are proved.
 It requires no input on quotients. [Riemann–Roch](PicardComparison/CubicRRModel.lean) is independent of the index theorem. Its proof uses
 [Serre vanishing](PicardComparison/AmpleVanishing.lean),
@@ -71,15 +73,14 @@ The letters below refer to the [hypotheses](Assumptions.tex).
 
 ### What I would prove next for A
 
-I would start with the diagonal case on Eⁿ. The result for
-one factor, including negative degrees, is now proved. The next step is
-to pass to external products of these line bundles. In this case the predicted index for a diagonal ample
-direction counts the negative degrees. The current [external product
-proof](PicardComparison/ProductEuler.lean) only handles Euler characteristics
-when the factors have vanishing higher cohomology. The mixed signs need
-a stronger result.
+The [external product formula](PicardComparison/RowProduct.lean) now covers
+arbitrary cohomological degrees, including mixed signs. It uses OpenAI's
+[identification of the entire row](https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/OAI/AlgebraicGeometry/AbelianModuli/HilbertConstruction/Field/ExternalAllCechTensor.lean)
+and a [dimension-shifting argument](PicardComparison/SingleRow.lean).
+A common splitting of the two classes after an odd étale self-isogeny
+suffices to reduce the index assertion to smaller powers. Diagonalizing
+L alone would require a comparison for different ample directions.
 
-A possible second step is to diagonalize a polarization by an isogeny.
 There is a specific difficulty at 2. If the isogeny is inseparable,
 dividing the trace by its degree is unavailable. A useful separate lemma
 would handle a finite flat map f for which the direct image $f_*\mathcal O$ has a
