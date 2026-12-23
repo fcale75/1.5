@@ -1,3 +1,4 @@
+import OriginEulerValue
 import CubicDilation
 import OriginInduction
 import MatrixComplement
@@ -5,7 +6,7 @@ import PowerFan
 import PrincipalReduction
 import ACSP.AmpleCubicData
 
-/-! # From the Euler number of the origin on the cubic to all ample classes -/
+/-! # The index theorem on the powers implies all the geometric inputs for Theorem A -/
 namespace ACSP.Polarization
 open AlgebraicGeometry CategoryTheory CategoryTheory.Limits MonObj MonoidalCategory
 open Arithmetic.HamiltonSplit TateQuotient CurveMap FiniteDegree
@@ -17,15 +18,8 @@ variable {k : Type} [Field k] [CharP k 2] [IsAlgClosed k]
 local notation "Var" => Over (Spec (CommRingCat.of k))
 local notation "pt" => Over.mk (𝟙 (Spec (CommRingCat.of k)))
 
-structure CubicLaws (E : Var) : Prop where
-  index : IndexOnPowers E
-  origin : ∀ [GrpObj E] [IsProper E.hom] [AlgebraicGeometry.IsIntegral E.left]
-    (u : Multiplicative (Points k) ≃* (pt ⟶ E)) {C : Type} [AddCommGroup C]
-    (R : PicardSystem E.left C) (O : OriginClass u R),
-    curveCharts u R.rep O.base → chi R O.base ^ 2 = 1
-
-theorem CubicLaws.products {E : Var} [GrpObj E] [IsProper E.hom]
-    [AlgebraicGeometry.IsIntegral E.left] (r : CubicLaws E)
+theorem IndexOnPowers.products {E : Var} [GrpObj E] [IsProper E.hom]
+    [AlgebraicGeometry.IsIntegral E.left] (r : IndexOnPowers E)
     {u : Multiplicative (Points k) ≃* (pt ⟶ E)} {C : Type} [AddCommGroup C]
     {R : PicardSystem E.left C} (O : OriginClass u R)
     (pol : (invariants k).principal (X := E) (R.rep O.base))
@@ -39,15 +33,15 @@ theorem CubicLaws.products {E : Var} [GrpObj E] [IsProper E.hom]
       exact Category.comp_id _
     · intro s m hm
       simpa using hm ()
-  have ie := r.index E single ⟨_,pol.1⟩
-  have unit := r.origin u R O charts
+  have ie := r E single ⟨_,pol.1⟩
   obtain ⟨F⟩ := PicardDual.hasDual_proved R T
+  have unit : chi R O.base ^ 2 = 1 := by rw [origin_value O F ie dim pol.1 charts,one_pow]
   have degrees := cubic_degrees u F ie dim O.base pol.1
-    (by intro z; rw [z] at unit; norm_num at unit) square
+    (by rw [origin_value O F ie dim pol.1 charts]; exact one_ne_zero) square
   constructor
   ·
     intro Y _ _ _ pow amp
-    have idx := r.index Y pow amp
+    have idx := r Y pow amp
     obtain ⟨J,_,p,⟨pr⟩⟩ := pow
     obtain ⟨q,hq,⟨lim⟩⟩ := translate_projections p pr
     have := PrimeProduct.commutes Y 2
@@ -64,8 +58,8 @@ theorem CubicLaws.products {E : Var} [GrpObj E] [IsProper E.hom]
     intro A _ Q S D a am _
     have prY : (invariants k).principal (X := Y) (Q.rep (powerOrigin O Q q)) :=
       (product q lim).principal R Q O.base pol
-    exact rr_from_principal D idx (fun {_} {_} => r.index _ sq) dg comp _ prY
-      (powerOrigin_symmetric O Q q symm) (origin_product O pol ie unit r.index models J Q q lim) a am
+    exact rr_from_principal D idx (fun {_} {_} => r _ sq) dg comp _ prY
+      (powerOrigin_symmetric O Q q symm) (origin_product O pol ie unit r models J Q q lim) a am
 
 end
 end ACSP.Polarization
@@ -92,7 +86,7 @@ theorem ample_cubic_of_curve (E : Over (Spec (CommRingCat.of k))) [g : GrpObj E]
     (hbase : j ≫ E.hom = Spec.map (CommRingCat.ofHom (Pole.scalar k)))
     (pts : ∀ x y h, Spec.map (CommRingCat.ofHom (Pole.value h)) ≫ j =
       (u (.ofAdd (.some x y h))).left)
-    (r : CubicLaws E) (univ : poincareExistence k) : polarizedCubic k := by
+    (r : IndexOnPowers E) (univ : poincareExistence k) : polarizedCubic k := by
   have integ := GeometricallyIntegral.isIntegral_of_subsingleton E.hom
   let H := affineModel u j hbase pts
   refine ⟨E,g,pr,integ,u,j,op,hbase,pts,integral_powers E,?_⟩
@@ -117,5 +111,5 @@ theorem ample_cubic_of_curve (E : Over (Spec (CommRingCat.of k))) [g : GrpObj E]
 
 end
 end ACSP.Inversion.ProjectivePair.Cech
-#print axioms ACSP.Polarization.CubicLaws.products
+#print axioms ACSP.Polarization.IndexOnPowers.products
 #print axioms ACSP.Inversion.ProjectivePair.Cech.ample_cubic_of_curve

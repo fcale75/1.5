@@ -56,10 +56,10 @@ CUBIC_LOCAL = ("RankFunctions", "FlatLower", "IndexMonomial", "IndexHomogeneous"
                "EulerLower", "EulerComplement", "EulerContinuation", "EulerSelfMap",
                "SquareDegree", "PrincipalReduction", "RankComplement", "MatrixComplement",
                "PowerFan", "SplitCoordinate", "OriginExternal", "OriginInduction",
-               "CubicMultiplication", "CubicDilation", "CubicLaws")
-CUBIC_TARGETS = ("ACSP.Polarization.CubicLaws.products",
+               "CubicMultiplication", "CubicDilation", "OriginEulerValue", "CubicLaws")
+CUBIC_TARGETS = ("ACSP.Polarization.IndexOnPowers.products",
                  "ACSP.Inversion.ProjectivePair.Cech.ample_cubic_of_curve")
-CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_with_cubic_laws",)
+CUBIC_A_TARGETS = ("ACSP.Arithmetic.TheoremA.all_levels_from_index",)
 STANDARD = {"propext", "Classical.choice", "Quot.sound"}
 
 
@@ -136,6 +136,8 @@ def compile_sources(directory, sources, targets=TARGETS):
             audit(result.stdout, ("ACSP.Polarization.origin_product",))
         if name == "CubicDilation.lean":
             audit(result.stdout, ("ACSP.Polarization.Snapper.cubic_degrees",))
+        if name == "OriginEulerValue.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.origin_value",))
         if name == sources[-1]:
             audit(result.stdout, targets)
 

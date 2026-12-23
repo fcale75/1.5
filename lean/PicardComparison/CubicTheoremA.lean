@@ -3,7 +3,7 @@ import CubicLaws
 import WeierstrassBridge
 import TheoremALifts
 
-/-! # Theorem A assuming index on powers and the Euler number of one point on the cubic -/
+/-! # Theorem A assuming only the index theorem on powers of the cubic -/
 namespace ACSP.Arithmetic
 open Hermitian Hermitian.QuaternionModel Module Topology NumberField IsDedekindDomain
 open Kernel HamiltonSplit Inversion.ProjectivePair.Cech IntegralRows Principal
@@ -25,9 +25,9 @@ local notation "k₂" => ResidueField (O)
 attribute [local instance] residualTwo residualClosed residualAlgebra
 
 open WeierstrassBridge
-theorem all_levels_with_cubic_laws (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
+theorem all_levels_from_index (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
     (fix : ScalarFixed F D) (ham : Hamilton F D)
-    (laws : Polarization.CubicLaws (projectiveCurve (Inversion.HamiltonCurve.E k₂)))
+    (laws : Polarization.IndexOnPowers (projectiveCurve (Inversion.HamiltonCurve.E k₂)))
     (R : Type) [CommRing R] [HopfAlgebra ℤ R] [Algebra.FiniteType ℤ R]
     (matrix : AffineGroup.faithfulModel R (definingAction H.left)) :
     classicalIntegralModel H R σ ∧ realizedIntegralModel H R σ ∧
@@ -51,4 +51,4 @@ end TheoremA
 end
 end ACSP.Arithmetic
 
-#print axioms ACSP.Arithmetic.TheoremA.all_levels_with_cubic_laws
+#print axioms ACSP.Arithmetic.TheoremA.all_levels_from_index

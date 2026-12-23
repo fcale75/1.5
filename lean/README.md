@@ -6,7 +6,7 @@ Page 1 maps the proofs of A, B and C. Click a bracket for the external results a
 
 | Result | Lean statement | Inputs and scope |
 |---|---|---|
-| Theorem A | [All integral levels](PicardComparison/CubicTheoremA.lean) | Only the [index theorem on powers and the Euler number of the origin on the cubic](PicardComparison/CubicLaws.lean). The combined check proves Picard representability, existence of the dual, Riemann–Roch on powers, descent to the quotients, and the classical Weil lift. |
+| Theorem A | [All integral levels](PicardComparison/CubicTheoremA.lean) | Only the [index theorem on powers of the cubic](PicardComparison/OriginInduction.lean). The combined check proves Picard representability, existence of the dual, Riemann–Roch on powers, descent to the quotients, and the classical Weil lift. |
 | Theorem B | [faithful_matching](ACSP/TheoremBMatching.lean) | [Odd ramification and exceptional groups](ACSP/TheoremBEpsilon.lean) use the comparison of local constants. [When all odd places split](ACSP/TheoremBQuaternionicCases.lean), Lean derives the conductor formula from [matching of exponents](ACSP/InfiniteSplitTransfers.lean) using the [newvector theorem proved here](ACSP/WhittakerConductor.lean). |
 | Hurwitz group | [Presentations](ACSP/HurwitzPresentationTheorem.lean) and [simple connectivity](ACSP/HurwitzSimplyConnected.lean) | Lean assumes the open horoball cover and intersection bounds. The [covering calculation](../verification/verify-cover.cpp) is separate. |
 | Cohomology towers | [Powers of 3 and 5](ACSP/HurwitzExactBinary.lean) and [Section 4](ACSP/RightOddTowerMatching.lean) | Exact dimensions also use centrality, the surface results and transfer at odd places. |

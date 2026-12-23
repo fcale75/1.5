@@ -4,10 +4,12 @@ The most promising source is [OpenAI’s Lean library](https://github.com/openai
 [AllLevels.lean](PicardComparison/AllLevels.lean) combines the local Weil
 construction, the Weierstrass curve, and the universal Poincaré bundle.
 [DualExistence.lean](PicardComparison/DualExistence.lean) proves the rest of I.3.
-The [strongest version of Theorem A](PicardComparison/PowerTheoremA.lean)
-uses the index theorem and Riemann–Roch for symmetric polarizations on
-powers of the projective cubic y² + y = x³. It requires neither statement
-on quotients.
+The [strongest version of Theorem A](PicardComparison/CubicTheoremA.lean)
+uses only the index theorem on powers of the projective cubic y² + y = x³.
+It requires no input on quotients. The proof of Riemann–Roch uses
+[the value at the origin](PicardComparison/OriginEulerValue.lean) and
+[the formula for pullback by endomorphisms](PicardComparison/EulerSelfMap.lean).
+This includes inseparable isogenies.
 The letters below refer to the [hypotheses](Assumptions.tex).
 
 ## Theorem A
@@ -82,8 +84,7 @@ the last copy as a quotient. The long exact sequences then give the
 assertion by induction. This would descend concentration in one degree.
 
 This is a plan. We still need the actual filtration for the relevant
-2-power factors, diagonalization, the degree comparison for inseparable
-maps, and a comparison of the root count for different ample directions.
+2-power factors, diagonalization, and a comparison of the root count for different ample directions.
 In particular, diagonalizing one form does not diagonalize a second
 arbitrary form.
 
