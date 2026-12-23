@@ -13,6 +13,32 @@ algebraic closure of ℚ₂. The hypothesis is [ProductLaws](PowerIndex.lean).
 hypotheses. L may be nonample. No assumption is needed on an étale
 quotient. The statement about faithful models is unchanged.
 
+## A step towards proving Riemann–Roch on the powers
+
+Write B(L) = m*L − p₁*L − p₂*L on X × X, where m is addition.
+For symmetric L the map (x,y) ↦ (x+ny,y) adds 2n p₂*L to B(L).
+Since this map is an automorphism, the Euler characteristic stays
+constant. It is polynomial in the coefficient of p₂*L, so we may
+also add p₂*L once. Changing coordinates to (x+y,x) then gives the
+external product of L and its inverse.
+
+[ShearEuler](ShearEuler.lean) proves the resulting identity assuming
+eventual vanishing on the ample ray. [ShearSquare](ShearSquare.lean)
+uses the index input and one symmetric ample class with nonzero Euler
+characteristic to deduce
+
+    χ(B(L))² = χ(L)⁴
+
+for every symmetric ample L, including when χ(L) vanishes.
+
+Take a symmetric principal H and define g by φ_H ∘ g = φ_L.
+[CrossPull](CrossPull.lean) proves B(L) = (1 × g)*B(H) by the see-saw
+principle. [CrossDegree](CrossDegree.lean) deduces Riemann–Roch if
+χ(H)² = 1 and χ((1 × g)*B(H)) = deg(g) χ(B(H)) for every endomorphism g,
+using degree zero for a nonfinite map. The last two statements remain
+to be proved. The previous scaling result for odd étale maps uses
+Riemann–Roch on the source, so using it here would be circular.
+
 ## Why Riemann–Roch descends
 
 Let f from Eⁿ to Y be a finite étale surjection of degree d. The key new

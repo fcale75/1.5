@@ -43,7 +43,8 @@ SQUARE_LOCAL = ("TensorComparison", "ProductEuler", "SquareMonomial", "SquareCha
                 "EulerGrid", "SquareFormula", "SquareGeometry", "ShiftedMonomials",
                 "HighVanishing", "MonomialScale", "SquareHomogeneity", "SymmetricScale",
                 "EulerScale", "OneValue", "CharacterBound", "OddComplement",
-                "DualBound", "DualDegree", "ImageRR", "PowerIndex")
+                "DualBound", "DualDegree", "ImageRR", "ShearEuler", "CrossPull",
+                "ShearSquare", "CrossDegree", "PowerIndex")
 SQUARE_TARGETS = ("ACSP.Polarization.ProductLaws.toInputs",
                   "ACSP.Polarization.NormalizedPowers.toInputs",
                   "ACSP.Polarization.PowerLaws.toInputs")
@@ -109,6 +110,10 @@ def compile_sources(directory, sources, targets=TARGETS):
         result.check_returncode()
         if name == "UniversalFibre.lean":
             audit(result.stdout, ("ACSP.Inversion.ProjectivePair.Cech.PicardFunctor.universalAt.identify",))
+        if name == "ShearSquare.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.cross_square",))
+        if name == "CrossDegree.lean":
+            audit(result.stdout, ("ACSP.Polarization.Snapper.rr_from_cross",))
         if name == "DualDegree.lean":
             audit(result.stdout, ("ACSP.Polarization.dual_degree",))
         if name == "ImageRR.lean":
@@ -175,4 +180,3 @@ if __name__ == "__main__":
                 compile_sources(directory, variant, DUAL_A_TARGETS)
                 restricted = stage_local(directory, here, ("PowerTheoremA",))
                 compile_sources(directory, restricted, POWER_A_TARGETS)
-

@@ -59,28 +59,31 @@ theorem SymmetricRR.ample (r : SymmetricRR X) : ampleRR D := by
   rw [polar_fixed_add D a b f,add_comm a,chi_fixed D ⟨_,amp⟩ a b f] at eq
   exact eq
 
-theorem SymmetricLaws.ample (r : SymmetricLaws X) : AmpleLaws X := by
-  constructor
-  · intro A _ P h amp a p hp nz i ne
-    have := QuasiCompact.compactSpace_of_compactSpace X.hom
-    have := PrimeProduct.commutes X 2
-    obtain ⟨B,_,Q,⟨S⟩⟩ := LineHom.picardGroupFunctor.varieties (poincare_proved k) X
-    obtain ⟨D⟩ := PicardDual.hasDual_proved P S
-    obtain ⟨b,f,sym,am⟩ := symmetric_choice D h
-    obtain ⟨m,hm,gen,_⟩ := generate_twist P (h+b) 0 (am amp)
-    let H := m • (h+b)
-    obtain ⟨q,hq⟩ := euler_line (P := P) ⟨_,amp⟩ H a
-    have same (t : ℕ) : p.eval ((m*t:ℕ):ℝ) = q.eval ((1*t:ℕ):ℝ) := by
-      rw [hp,Nat.one_mul,hq,show H = m • (h+b) from rfl,← mul_smul,Nat.mul_comm t m,nsmul_add]
-      rw [show (m*t) • h + (m*t) • b + a = (m*t) • b + ((m*t) • h + a) by abel]
-      rw [chi_fixed D ⟨_,amp⟩ _ _ (fun x => by rw [map_nsmul,f])]
-      rfl
-    have z : p.eval 0 = q.eval 0 := by simpa using same 0
-    rw [equal_dilations hm (by decide) same] at ne
-    exact r.indexLaw.index P H (ample_power P _ (am amp) m hm)
-      (by unfold H; rw [map_nsmul,sym]) gen a q hq (z ▸ nz) i ne
-  · intro A _ P S D
-    exact r.rrLaw.ample D
+theorem SymmetricIndex.unrestricted (r : SymmetricIndex X)
+    (P : PicardSystem X.left A) (h : A) (amp : ample (P.rep h)) (a : A)
+    (p : Polynomial ℝ) (hp : ∀ n : ℕ, p.eval (n:ℝ) = (Euler.chi P (n • h + a) : ℝ))
+    (nz : p.eval 0 ≠ 0) (i : ℕ) (ne : i ≠ positiveRoots p) :
+    Subsingleton (sheafCohomology (P.rep a) i) := by
+  have := QuasiCompact.compactSpace_of_compactSpace X.hom
+  have := PrimeProduct.commutes X 2
+  obtain ⟨B,_,Q,⟨S⟩⟩ := LineHom.picardGroupFunctor.varieties (poincare_proved k) X
+  obtain ⟨D⟩ := PicardDual.hasDual_proved P S
+  obtain ⟨b,f,sym,am⟩ := symmetric_choice D h
+  obtain ⟨m,hm,gen,_⟩ := generate_twist P (h+b) 0 (am amp)
+  let H := m • (h+b)
+  obtain ⟨q,hq⟩ := euler_line (P := P) ⟨_,amp⟩ H a
+  have same (t : ℕ) : p.eval ((m*t:ℕ):ℝ) = q.eval ((1*t:ℕ):ℝ) := by
+    rw [hp,Nat.one_mul,hq,show H = m • (h+b) from rfl,← mul_smul,Nat.mul_comm t m,nsmul_add]
+    rw [show (m*t) • h + (m*t) • b + a = (m*t) • b + ((m*t) • h + a) by abel]
+    rw [chi_fixed D ⟨_,amp⟩ _ ((m*t) • b) (fun x => by rw [map_nsmul,f])]
+  have z : p.eval 0 = q.eval 0 := by simpa using same 0
+  rw [equal_dilations hm (by decide) same] at ne
+  exact r.index P H (ample_power P _ (am amp) m hm)
+    (by unfold H; rw [map_nsmul,sym]) gen a q hq (z ▸ nz) i ne
+
+theorem SymmetricLaws.ample (r : SymmetricLaws X) : AmpleLaws X where
+  index P := r.indexLaw.unrestricted P
+  rr _ _ D := r.rrLaw.ample D
 
 end
 end ACSP.Polarization.Snapper
