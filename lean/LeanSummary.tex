@@ -7,13 +7,13 @@
 \usetikzlibrary{arrows.meta,calc}
 \usepackage[hidelinks,pdftitle={The congruence kernel in Lean. A guide to Theorems A, B and C}]{hyperref}
 \pdfstringdefDisableCommands{\def\quad{ }}
-\newcommand{\revision}{a719d9bc4dbc3abf096d02cb877d5f2d2abf051f}
+\newcommand{\revision}{c959ba143206c67adf169954c1cff67d4aaddb9b}
 \newcommand{\git}[2]{\href{https://github.com/fcale75/1.5/blob/\revision/lean/#1}{#2}}
 \newcommand{\file}[1]{\git{ACSP/#1.lean}{\texttt{\fontsize{10.7}{13}\selectfont #1}}}
 \newcommand{\pg}[2]{\hyperlink{pg#1}{#2}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\bfseries THE CONGRUENCE KERNEL\qquad / \qquad LEAN}
-\fancyhead[R]{\small Lean source\qquad\href{https://github.com/fcale75/1.5/tree/\revision/lean}{\texttt{a719d9b}}\qquad 23 December 2026}
+\fancyhead[R]{\small Lean source\qquad\href{https://github.com/fcale75/1.5/tree/\revision/lean}{\texttt{c959ba1}}\qquad 23 December 2026}
 \fancyfoot[L]{\small\pg{1}{\textbf{1}\enspace Proof map}\qquad\pg{2}{\textbf{2}\enspace Assumptions}\qquad\pg{3}{\textbf{3}\enspace Lean statements and checks}}
 \fancyfoot[R]{\small\thepage\enspace/\enspace3}
 \setlength{\parindent}{0pt}\setlength{\parskip}{0pt}\setlength{\emergencystretch}{1em}
@@ -107,7 +107,7 @@ edge/.style={line width=1pt,-{Latex[length=6.5pt,width=6pt]}}}
 \bottomrule
 \end{tabular*}
 \vspace{12pt}
-\textbf{Now proved in A.}\enspace \git{PicardComparison/DualExistence.lean}{Lean constructs the dual variety} using the \git{PicardComparison/Poincare.lean}{universal bundle} (formerly I.3). At every odd place it also \git{WeilComparison/TheoremALifts.lean}{constructs the classical Weil action} on a double cover and identifies its reduction. These proofs use the OpenAI library.
+\textbf{Now proved in A.}\enspace Lean constructs the \git{PicardComparison/DualExistence.lean}{dual and universal bundle} (I.3) and the \git{WeilComparison/TheoremALifts.lean}{classical Weil lift}. For I.1, a \git{PicardComparison/CrossDegree.lean}{shear on the square} reduces Riemann--Roch to normalizing one principal class and proving how the Euler characteristic of its universal bundle changes under pullback. Both steps remain open.
 \sep
 \step{}{Independent checks and applications}
 \pair{\textbf{Hurwitz presentations and simple connectivity.}\par
