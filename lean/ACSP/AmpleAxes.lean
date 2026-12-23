@@ -26,7 +26,7 @@ variable [IsAlgClosed k] [IsProper P.hom] [AlgebraicGeometry.IsIntegral P.left]
 
 variable [CharP k 2] [IsProper Z.hom] [AlgebraicGeometry.IsIntegral Z.left]
     {U : PicardProducts P} (D : DualVariety Q U)
-    (laws : AmpleInputs k) (symm : R.pullClass R (inverseMap E) O.base = O.base)
+    (laws : AmpleOn P) (symm : R.pullClass R (inverseMap E) O.base = O.base)
 
 include pol dim D laws symm in
 theorem ample_degree_from_axes [IsCommMonObj P]

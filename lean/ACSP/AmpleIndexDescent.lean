@@ -21,7 +21,7 @@ variable [IsProper Y.hom] [AlgebraicGeometry.IsIntegral Y.left]
 open Inversion.Index
 
 omit [GrpObj X] [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left] in
-theorem AmpleInputs.compare_index (laws : AmpleInputs k) (P : PicardSystem X.left A)
+theorem AmpleLaws.compare_index (laws : AmpleLaws Y) (P : PicardSystem X.left A)
     (Q : PicardSystem Y.left B) (f : X ⟶ Y) (fin : IsFinite f.left) (et : Etale f.left)
     (sur : Surjective f.left) (scale : ∀ b : B,
       coherentEuler X.hom (numericalDimension X) (P.rep (Q.pullClass P f.left b)) =
@@ -45,11 +45,11 @@ theorem AmpleInputs.compare_index (laws : AmpleInputs k) (P : PicardSystem X.lef
   have e := same 0
   simp only [Nat.mul_zero,Nat.cast_zero] at e
   rw [equal_dilations hn hm same] at ne
-  exact (laws.laws Y ⟨_,amp⟩).index Q a amp b q hq (e ▸ nz) i ne
+  exact laws.index Q a amp b q hq (e ▸ nz) i ne
 
-def AmpleInputs.descent [IsCommMonObj X] {I R : Type} [Fintype I] [DecidableEq I]
+def AmpleOn.descent [IsCommMonObj X] {I R : Type} [Fintype I] [DecidableEq I]
     [Ring R] {incl : Matrix I I ℤ →+* R}
-    (laws : AmpleInputs k) (P : PicardSystem X.left A) (Q : PicardSystem Y.left B)
+    (laws : AmpleOn X) (P : PicardSystem X.left A) (Q : PicardSystem Y.left B)
     (univ : poincareExistence k) (S : PicardProducts X) (M : PowerRR incl A)
     (dim : numericalDimension X = Fintype.card I)
     (pr : (invariants k).principal (X := X) (P.rep M.principal))
@@ -87,7 +87,9 @@ def AmpleInputs.descent [IsCommMonObj X] {I R : Type} [Fintype I] [DecidableEq I
       have eq : numericalDimension X = numericalDimension Y := congrArg
         (fun a : WithBot ℕ∞ => (a.unbotD 0).toNat) (finite_dimension f.left)
       rw [← dim,eq] at eval
-      exact laws.compare_index P Q f fin et sur (scale f) _ a n hn hamp ha c m hm hc b p eval nz i ne }
+      exact (laws.laws P S cx _ pr sym f hy).compare_index P Q f fin et sur (scale f)
+        _ a n hn hamp ha c m hm hc b p eval nz i ne }
 
 end
 end ACSP.Polarization
+

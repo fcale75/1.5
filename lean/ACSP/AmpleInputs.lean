@@ -37,10 +37,31 @@ structure AmpleInputs (k : Type) [Field k] [CharP k 2] [IsAlgClosed k] : Prop wh
     [AlgebraicGeometry.IsIntegral X.left], HasAmple X → AmpleLaws X
   dual : HasDual k
 
-theorem AmpleInputs.principal (laws : AmpleInputs k) (P : PicardSystem X.left A)
+/-- The proof on X uses I.1 only on X and finite étale images of X. -/
+structure AmpleOn (X : Over (Spec (CommRingCat.of k))) [CharP k 2] [IsAlgClosed k] : Prop where
+  here : ∀ [GrpObj X] [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left],
+    HasAmple X → AmpleLaws X
+  laws : ∀ [GrpObj X] [IsProper X.hom] [AlgebraicGeometry.IsIntegral X.left]
+    {A : Type} [AddCommGroup A] (P : PicardSystem X.left A) (_S : PicardProducts X),
+    ClassicalCohomology X → ∀ a : A, (invariants k).principal (X := X) (P.rep a) →
+    P.pullClass P (inverseMap X) a = a →
+    ∀ {Y : Over (Spec (CommRingCat.of k))} [GrpObj Y] [IsProper Y.hom]
+    [AlgebraicGeometry.IsIntegral Y.left] (f : X ⟶ Y) [IsFinite f.left] [Etale f.left]
+    [Surjective f.left], HasAmple Y → AmpleLaws Y
+  dual : HasDual k
+
+theorem AmpleInputs.restrictTo (laws : AmpleInputs k) (X : Over (Spec (CommRingCat.of k))) :
+    AmpleOn X where
+  here := by intros; apply laws.laws; assumption
+  laws := by
+    intro _ _ _ _ _ _ _ _ _ _ _ Y _ _ _ f _ _ _
+    exact laws.laws Y
+  dual := laws.dual
+
+theorem AmpleOn.principal (laws : AmpleOn X) (P : PicardSystem X.left A)
     (a : A) (pr : (invariants k).principal (X := X) (P.rep a))
     (deg : dilation X) : ClassicalCohomology X := by
-  have u := laws.laws X ⟨_,pr.1⟩
+  have u := laws.here ⟨_,pr.1⟩
   refine IndexCohomology.classical ⟨Finiteness.line_finite X pr.1,u.index,?_⟩
   intro B _ Q T E b
   obtain ⟨h,⟨e⟩⟩ := Q.onto _ (P.line a)
@@ -50,7 +71,7 @@ theorem AmpleInputs.principal (laws : AmpleInputs k) (P : PicardSystem X.left A)
     exact pr.2 R c ⟨e ≪≫ i.some⟩
   exact principal_rr E (u.rr Q T E) deg h q b
 
-theorem AmpleInputs.principal_law (laws : AmpleInputs k) (univ : poincareExistence k)
+theorem AmpleOn.principal_law (laws : AmpleOn X) (univ : poincareExistence k)
     (P : PicardSystem X.left A) (a : A) (pr : (invariants k).principal (X := X) (P.rep a))
     (deg : dilation X) : AbelianIndexLaw (invariants k) X where
   finite := (laws.principal P a pr deg).finite
@@ -64,5 +85,16 @@ theorem AmpleInputs.principal_law (laws : AmpleInputs k) (univ : poincareExisten
     obtain ⟨D⟩ := laws.dual Q S
     exact (laws.principal P a pr deg).relative D h pol
 
+theorem AmpleInputs.principal (laws : AmpleInputs k) (P : PicardSystem X.left A)
+    (a : A) (pr : (invariants k).principal (X := X) (P.rep a))
+    (deg : dilation X) : ClassicalCohomology X :=
+  (laws.restrictTo X).principal P a pr deg
+
+theorem AmpleInputs.principal_law (laws : AmpleInputs k) (univ : poincareExistence k)
+    (P : PicardSystem X.left A) (a : A) (pr : (invariants k).principal (X := X) (P.rep a))
+    (deg : dilation X) : AbelianIndexLaw (invariants k) X :=
+  (laws.restrictTo X).principal_law univ P a pr deg
+
 end
 end ACSP.Polarization
+

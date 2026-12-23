@@ -4,7 +4,8 @@ import ACSP.InertiaBasis
 
 /-! # Inertial types of principal series at auxiliary primes
 
-Only a local statement about the complex correspondence is needed.
+The formula on inertia is used only at degree-one places away from 2.
+The rational prime is the one below the place.
 The half-modulus is trivial on units. Monodromy need not vanish. -/
 namespace ACSP.LocalGroups
 open Topology Filter NumberField IsDedekindDomain Matrix ClassSet FiniteIdeles Hecke
@@ -28,10 +29,10 @@ local notation "M" => Matrix (Fin 2) (Fin 2) ℂ
 open Arithmetic.FiniteIsometries.AtOdd
 
 def PrincipalInertia (ll : Correspondence F) : Prop :=
-  ∀ (w : Pl) (π : GLFactor w) (χ : (Fin 2 → (w.adicCompletion F)ˣ) →* ℂˣ),
+  ∀ (w : Pl), degreeOne w → ∀ (π : GLFactor w) (χ : (Fin 2 → (w.adicCompletion F)ˣ) →* ℂˣ),
     IsLocallyConstant χ →
     Picard.Principal.Embeds (upperOnes (Fin 2) (w.adicCompletion F)) diagGL χ π.act →
-    ∀ (p : ℕ) [Fact p.Prime] (e : w.adicCompletion F ≃+* ℚ_[p]),
+    ∀ [Fact (below w).Prime] (e : w.adicCompletion F ≃+* ℚ_[below w]),
       Continuous e → Continuous e.symm →
       ∃ u : G, ∀ g : inertia (w.adicCompletion F),
         (u * (ll w π).inertial g * u⁻¹).val = Matrix.diagonal
@@ -52,11 +53,11 @@ theorem PrincipalInertia.auxiliary {η : GL (Fin 2) (v.adicCompletion F) →* Y 
     (tor : ∀ t y, b (η (diagGL t) y) = (χ t).val * b y) :
     complexInertia ι v χ ρ :=
   Exists.elim degree.2.2.1 fun hp hex => Exists.elim hex fun e ce =>
-    Exists.elim (@h v π χ lc
+    Exists.elim (@h v degree π χ lc
       (Picard.Principal.embeds_of_functional (π := π.act) (η := η)
         (U := upperOnes (Fin 2) (v.adicCompletion F)) (χ := χ) (τ := diagGL)
         π.smooth π.simple b nz u act unip tor)
-      (below v) hp e ce.1 ce.2) fun d eq =>
+      hp e ce.1 ce.2) fun d eq =>
       ⟨hp,e,ce.1,ce.2,_,_,compat.inertia_eq.conjugate d,eq⟩
 
 end

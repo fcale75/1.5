@@ -20,8 +20,23 @@ variable {C : Type} [AddCommGroup C]
     {R : PicardSystem E.left C} (O : OriginClass u R) (T : PicardProducts E)
 
 
+/-- I.1 is used on the cubic, its finite powers, and their finite étale images. -/
+structure AmpleOnPowers (E : Over (Spec (CommRingCat.of k))) [GrpObj E] : Prop where
+  curve : AmpleOn E
+  power : ∀ {J : Type} [Fintype J] [DecidableEq J]
+    {Y : Over (Spec (CommRingCat.of k))} [GrpObj Y] [IsProper Y.hom]
+    [AlgebraicGeometry.IsIntegral Y.left] (p : J → (Y ⟶ E)) [∀ i, IsMonHom (p i)],
+    IsLimit (Fan.mk (f := fun _ : J => E) Y p) → AmpleOn Y
+
+theorem AmpleInputs.onPowers (laws : AmpleInputs k) (E : Over (Spec (CommRingCat.of k))) [GrpObj E] :
+    AmpleOnPowers E where
+  curve := laws.restrictTo E
+  power := by
+    intro J _ _ Y _ _ _ p _ prod
+    exact laws.restrictTo Y
+
 include T in
-theorem ample_cubic_index (law : AmpleInputs k)
+theorem ample_cubic_index_on_powers (law : AmpleOnPowers E)
     (univ : poincareExistence k) (one : numericalDimension E = 1)
     (pol : (invariants k).principal (X := E) (R.rep O.base)) (charts : curveCharts u R.rep O.base) :
     projectiveIndexLaws O := by
@@ -38,20 +53,20 @@ theorem ample_cubic_index (law : AmpleInputs k)
     (group_power_dimension E p prod).trans (by rw [show ((Order.krullDim E.left).unbotD 0).toNat = 1 from one,_root_.mul_one])
   have principal : (invariants k).principal (X := Y) (Q.rep (powerOrigin O Q p)) :=
     (product p prod).principal R Q O.base pol
-  obtain ⟨D₀⟩ := law.dual R T
-  have dil := Snapper.cubic_dilation D₀ u ((law.laws E ⟨_,pol.1⟩).rr R T D₀) _ pol one
-  let degrees := power_degree O T (law.principal_law univ R _ pol dil) one pol p prod
+  obtain ⟨D₀⟩ := law.curve.dual R T
+  have dil := Snapper.cubic_dilation D₀ u ((law.curve.here ⟨_,pol.1⟩).rr R T D₀) _ pol one
+  let degrees := power_degree O T (law.curve.principal_law univ R _ pol dil) one pol p prod
   refine ⟨?_,fun amp => ?_⟩
   · intro f fin et sur
     obtain ⟨a,_,_,h,_⟩ := reverse_ample Q W products _ principal.1
       (powerOrigin_symmetric O Q p symm) (finite_multiplication p degrees rfl) f
     exact ⟨_,h⟩
-  obtain ⟨H,deg,agree⟩ := ACSP.Polarization.ample_product_index O Q p prod e T law univ dim principal symm
+  obtain ⟨H,deg,agree⟩ := ACSP.Polarization.ample_product_index O Q p prod e T (law.power p prod) univ dim principal symm
     degrees rfl products W amp
   refine ⟨H,?_⟩
   intro f _ fin et sur M _ P S
-  obtain ⟨L⟩ := law.dual P S
-  obtain ⟨D⟩ := law.dual Q products
+  obtain ⟨L⟩ := law.curve.dual P S
+  obtain ⟨D⟩ := law.curve.dual Q products
   have iso := (predicates k).isogenies
   obtain ⟨A₁,a₁,⟨R₁⟩⟩ := pic.classes L.B.left
   obtain ⟨A₂,a₂,⟨R₂⟩⟩ := pic.classes (E ⨯ L.B).left
@@ -74,8 +89,15 @@ theorem ample_cubic_index (law : AmpleInputs k)
     exact iso.comp dimZ L.dimension.symm a ha b hb
   · intro a ha fin' et' sur' g _ ax
     rw [deg]
-    exact ample_degree_from_axes O Q p prod L principal dimZ D law symm
+    exact ample_degree_from_axes O Q p prod L principal dimZ D (law.power p prod) symm
       (power_dilation p degrees rfl dim) (finite_multiplication p degrees rfl) a fin' et' sur' g ax
+
+include T in
+theorem ample_cubic_index (law : AmpleInputs k)
+    (univ : poincareExistence k) (one : numericalDimension E = 1)
+    (pol : (invariants k).principal (X := E) (R.rep O.base)) (charts : curveCharts u R.rep O.base) :
+    projectiveIndexLaws O :=
+  ample_cubic_index_on_powers O T (law.onPowers E) univ one pol charts
 
 end
 end ACSP.Polarization

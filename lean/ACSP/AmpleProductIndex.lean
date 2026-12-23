@@ -21,7 +21,7 @@ variable {I : Type} [Fintype I] [DecidableEq I] (e : J ≃ I)
     [IsProper P.hom] [AlgebraicGeometry.IsIntegral P.left] [IsCommMonObj P] (T : PicardProducts E)
 variable {Z : Over (Spec (CommRingCat.of k))} [GrpObj Z]
     [IsProper Z.hom] [AlgebraicGeometry.IsIntegral Z.left]
-    (laws : AmpleInputs k) (univ : poincareExistence k)
+    (laws : AmpleOn P) (univ : poincareExistence k)
     (dim : (invariants k).dim P = Fintype.card J)
     (pol : (invariants k).principal (X := P) (Q.rep (powerOrigin O Q p)))
     (symm : R.pullClass R (inverseMap E) O.base = O.base)

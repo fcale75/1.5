@@ -38,13 +38,13 @@ theorem power_dilation [IsCommMonObj X] {J : Type} [Fintype J] (p : J → (X ⟶
   exact_mod_cast e
 
 include D in
-theorem AmpleInputs.quotient (laws : AmpleInputs k) (cx : ClassicalCohomology X)
+theorem AmpleOn.quotient (laws : AmpleOn X) (cx : ClassicalCohomology X)
     (f : X ⟶ Y) [IsFinite f.left] [Etale f.left] [Surjective f.left]
     (a : A) (pr : (invariants k).principal (X := X) (P.rep a))
     (sym : P.pullClass P (inverseMap X) a = a)
     (finite : ∀ n : ℕ, 0 < n → IsFinite ((𝟙 X)^n : X ⟶ X).left)
     (amp : HasAmple Y) : ClassicalCohomology Y := by
-  have cy := laws.laws Y amp
+  have cy := laws.laws P S cx a pr sym f amp
   have := PrimeProduct.commutes Y 2
   obtain ⟨_,h⟩ := amp
   refine IndexCohomology.classical ⟨Finiteness.line_finite Y h,cy.index,?_⟩
@@ -53,3 +53,4 @@ theorem AmpleInputs.quotient (laws : AmpleInputs k) (cx : ClassicalCohomology X)
 
 end
 end ACSP.Polarization
+

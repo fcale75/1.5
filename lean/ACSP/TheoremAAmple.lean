@@ -25,17 +25,10 @@ local notation "k₂" => ResidueField (O)
 attribute [local instance] residualTwo residualClosed residualAlgebra
 
 
-theorem from_ample_rr (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
+theorem from_polarized_data (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
     (fix : ScalarFixed F D) (ham : Hamilton F D)
-    (laws : Polarization.AmpleInputs k₂)
-    (model : weierstrassModel (Polarization.invariants k₂))
-    (univ : poincareExistence k₂) :
-    occurrence H σ k₂ ∧ infiniteModels H := by
+    (geometry : PolarizedData k₂) : occurrence H σ k₂ ∧ infiniteModels H := by
   let := residue_algebraic
-  have geometry : PolarizedData k₂ :=
-    ⟨ample_cubic laws model univ,
-      (FreeAction.proved_separable_quotients k₂).affine,
-      LineHom.picardGroupFunctor.varieties univ,laws.dual⟩
   have hz : CharZero Dᵐᵒᵖ := (RingHom.charZero_iff (algebraMap F Dᵐᵒᵖ).injective).mp inferInstance
   have fd : FiniteDimensional Dᵐᵒᵖ W := FiniteDimensional.of_finrank_pos (by omega)
   obtain ⟨m,hm⟩ := Nat.exists_eq_add_of_le size
@@ -48,6 +41,19 @@ theorem from_ample_rr (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
   refine ⟨⟨hz,fd,m,hm.symm,x,c,h,B,hamilton_positive_norm ha hb σ,S,h₁,h₂⟩,?_⟩
   intro R _ _ _ model
   exact AffineGroup.matrixModel.infinite model inf
+
+theorem from_ample_rr (sig : H.signature σ) (size : 3 ≤ finrank Dᵐᵒᵖ W)
+    (fix : ScalarFixed F D) (ham : Hamilton F D)
+    (laws : Polarization.AmpleInputs k₂)
+    (model : weierstrassModel (Polarization.invariants k₂))
+    (univ : poincareExistence k₂) :
+    occurrence H σ k₂ ∧ infiniteModels H := by
+  let := residue_algebraic
+  have geometry : PolarizedData k₂ :=
+    ⟨ample_cubic laws model univ,
+      (FreeAction.proved_separable_quotients k₂).affine,
+      LineHom.picardGroupFunctor.varieties univ,laws.dual⟩
+  exact from_polarized_data H sig size fix ham geometry
 
 variable (R : Type) [CommRing R] [HopfAlgebra ℤ R] [Algebra.FiniteType ℤ R]
 
@@ -66,5 +72,3 @@ theorem all_levels_of_ample_rr (sig : H.signature σ) (size : 3 ≤ finrank Dᵐ
 end TheoremA
 end
 end ACSP.Arithmetic
-
-

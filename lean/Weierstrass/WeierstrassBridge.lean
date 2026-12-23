@@ -26,9 +26,20 @@ type over the field enter the abelian variety laws. -/
 def geometric (D : AbelianInvariants k) : AbelianInvariants k :=
   krullInvariants D
 
-theorem model (D : AbelianInvariants k) : weierstrassModel (geometric D) := by
+/-- Keep the actual projective model visible in the conclusion. -/
+def projectiveCurve (W : WeierstrassCurve k) : Over (Spec (CommRingCat.of k)) :=
+  Over.mk (projModelStrCR W.toProjective)
+
+open scoped Classical CategoryTheory.MonObj in
+theorem on_projectiveCurve (D : AbelianInvariants k) (W : WeierstrassCurve k) [W.IsElliptic] :
+    let E := projectiveCurve W
+    ∃ (_ : GrpObj E) (_ : IsProper E.hom) (_ : GeometricallyIntegral E.hom)
+      (u : Multiplicative W.toAffine.Point ≃* (Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ E))
+      (j : Spec (CommRingCat.of W.toAffine.CoordinateRing) ⟶ E.left) (_ : IsOpenImmersion j),
+      (geometric D).dim E = 1 ∧ j ≫ E.hom = Spec.map (CommRingCat.ofHom (affineScalars W)) ∧
+      ∀ x y h, Spec.map (CommRingCat.ofHom (affineEvaluation W h)) ≫ j =
+        (u (.ofAdd (.some x y h))).left := by
   classical
-  intro W ell
   let V := W.toProjective
   let E := Over.mk (projModelStrCR V)
   have proper : IsProper E.hom := projModelStrCR_isProper V
@@ -42,10 +53,14 @@ theorem model (D : AbelianInvariants k) : weierstrassModel (geometric D) := by
   have h : Spec.map (CommRingCat.ofHom (algebraMap k k)) = 𝟙 _ := Spec.map_id _
   let := groupScheme G
   obtain ⟨u,j,imm,base,pts⟩ := eval_chart W G _ h (ev k) (hev.1 k) (coord k)
-  refine ⟨E,groupScheme G,proper,integral,u,j,imm,?_,base,pts⟩
+  refine ⟨groupScheme G,proper,integral,u,j,imm,?_,base,pts⟩
   change ((Order.krullDim E.left).unbotD 0).toNat = 1
   rw [weierstrass_dimension (X := E) W j]
   rfl
+
+theorem model (D : AbelianInvariants k) : weierstrassModel (geometric D) := by
+  intro W _
+  exact ⟨projectiveCurve W,on_projectiveCurve D W⟩
 
 end
 end ACSP.WeierstrassBridge
