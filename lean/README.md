@@ -2,7 +2,7 @@
 
 [Guide to the proofs](LeanSummary.pdf) · [LaTeX source](LeanSummary.tex) · [Detailed notes](Notes.md)
 
-The diagrams in the guide distinguish the inputs from the deductions checked in Lean. Pages 1–2 give the hypotheses and the proof outline for A and B. Page 9 covers the Hurwitz results, the towers and Theorem C.
+Page 1 maps the proofs of A, B and C. Click a numbered step to read its argument on pages 3–4 or a bracket to see the external inputs on page 2. Page 5 links to the Lean statements and covers the Hurwitz results and the cohomology towers.
 
 | Result | Lean statement | Inputs and scope |
 |---|---|---|
